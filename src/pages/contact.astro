@@ -1,0 +1,17 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE, waLink } from "../config/site";
+---
+<Base title="Contact" description="Call, email or WhatsApp THURSTECH Nigeria Limited for quotes, installation and service." crumbs={[{ name: "Contact", path: "/contact/" }]}>
+  <div class="container-page max-w-3xl py-10">
+    <h1>Contact &amp; quotes</h1>
+    <p class="mt-2">For a quote, browse our <a class="font-bold text-brand underline" href="/products/">products</a> and send an enquiry, or reach us directly:</p>
+    <ul class="mt-6 space-y-3">
+      <li><a class="btn btn-primary w-full sm:w-auto" href={waLink("Hello THURSTECH, I would like a quote.")} target="_blank" rel="noopener">WhatsApp us</a></li>
+      {SITE.phones.map((p) => <li><a class="btn btn-outline w-full sm:w-auto" href={`tel:${p.tel}`}>Call {p.display}</a></li>)}
+      <li><a class="btn btn-outline w-full sm:w-auto" href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+    </ul>
+    <p class="mt-6 text-sm text-slate-600">{SITE.legalName} · {SITE.rc}</p>
+    <!-- TODO (U-04/U-13): physical address or service-area statement, business hours, response-time promise. -->
+  </div>
+</Base>

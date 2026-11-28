@@ -1,0 +1,16 @@
+---
+import Base from "../../layouts/Base.astro";
+const services = [
+  ["AC installation", "Professional installation and commissioning of residential and commercial air conditioners."],
+  ["AC repairs", "Fault finding and repair for air conditioning and cooling equipment."],
+  ["Maintenance", "Preventive maintenance to keep equipment efficient and reliable."],
+  ["Commercial & industrial HVAC", "Supply and installation of cooling and ventilation systems for larger sites."],
+];
+---
+<Base title="HVAC Services" description="AC installation, repairs, preventive maintenance and commercial HVAC from THURSTECH." crumbs={[{ name: "Services", path: "/services/" }]}>
+  <div class="container-page py-10">
+    <h1>Services</h1>
+    <div class="mt-6 grid gap-4 md:grid-cols-2">{services.map(([t, d]) => <div class="rounded-xl border border-slate-200 p-5"><h2 class="text-xl">{t}</h2><p class="mt-1">{d}</p></div>)}</div>
+    <p class="mt-8"><a class="btn btn-primary" href="/contact/">Request a quote</a></p>
+  </div>
+</Base>

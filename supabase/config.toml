@@ -1,0 +1,14 @@
+# Minimal config. If the CLI asks for more keys, run `supabase init` in a scratch folder and merge.
+project_id = "thurstech"
+
+[auth]
+enable_signup = false                # invite-only staff (Blueprint H.2)
+minimum_password_length = 12
+site_url = "http://localhost:4321"
+
+[auth.mfa.totp]
+enroll_enabled = true
+verify_enabled = true
+
+[functions.submit-enquiry]
+verify_jwt = false                   # public endpoint; protected by CORS lock + Turnstile + rate limit + idempotency

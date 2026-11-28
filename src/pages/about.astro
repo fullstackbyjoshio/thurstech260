@@ -1,0 +1,13 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE } from "../config/site";
+---
+<Base title="About Us" description="THURSTECH Nigeria Limited sells, installs and services HVAC systems, air conditioners and electronics." crumbs={[{ name: "About", path: "/about/" }]}>
+  <div class="container-page prose-page max-w-3xl py-10">
+    <h1>About THURSTECH</h1>
+    <p><strong>{SITE.legalName}</strong> ({SITE.rc}) · {SITE.slogan}</p>
+    <p>We supply HVAC equipment, air conditioners and electronics, and provide installation, repair and maintenance services for homes, businesses and industrial clients.</p>
+    <!-- TODO (blueprint U-15): replace with the official company profile, address/service-area statement and verified project list. -->
+    <p><a class="btn btn-primary" href="/contact/">Get in touch</a></p>
+  </div>
+</Base>

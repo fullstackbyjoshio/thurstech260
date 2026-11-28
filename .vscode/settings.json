@@ -1,0 +1,11 @@
+{
+  "editor.formatOnSave": true,
+  "editor.defaultFormatter": "esbenp.prettier-vscode",
+  "[astro]": { "editor.defaultFormatter": "astro-build.astro-vscode" },
+  "typescript.tsdk": "node_modules/typescript/lib",
+  "eslint.validate": ["javascript", "typescript", "typescriptreact", "astro"],
+  "tailwindCSS.includeLanguages": { "astro": "html" },
+  "files.associations": { "*.css": "tailwindcss" },
+  "deno.enablePaths": ["supabase/functions"],
+  "deno.lint": false
+}

@@ -1,0 +1,40 @@
+---
+export const prerender = false;
+import Base from "../layouts/Base.astro";
+import ProductCard from "../components/ProductCard.astro";
+import { listProducts, listCategories } from "../lib/catalog";
+import { SITE, waLink } from "../config/site";
+Astro.response.headers.set("Cache-Control", "public, max-age=60, s-maxage=300, stale-while-revalidate=600");
+const [{ products }, categories] = await Promise.all([listProducts({ featured: true, limit: 8 }), listCategories()]);
+const site = Astro.site!.origin;
+const websiteLd = { "@context": "https://schema.org", "@type": "WebSite", name: SITE.name, url: site };
+const services = [
+  ["Sell", "HVAC equipment and electronics from multiple manufacturers.", "/products/"],
+  ["Install", "Installation and commissioning for homes, businesses and industry.", "/services/"],
+  ["Service", "Repairs, troubleshooting and preventive maintenance.", "/services/"],
+];
+---
+<Base title="THURSTECH | HVAC, Air Conditioning & Electronics in Nigeria" description="THURSTECH Nigeria Limited sells, installs and services HVAC systems, air conditioners and electronics. Request a quote or enquire on WhatsApp." jsonLd={[websiteLd]}>
+  <section class="bg-navy text-white">
+    <div class="container-page py-12 md:py-20">
+      <p class="mb-2 font-bold tracking-widest text-sky">{SITE.slogan}</p>
+      <h1 class="max-w-2xl !text-white">HVAC, air conditioning and electronics, supplied and serviced.</h1>
+      <p class="mt-4 max-w-xl text-lg text-slate-100">Browse products, add them to an enquiry and send it to us on WhatsApp. We confirm stock and pricing with you.</p>
+      <div class="mt-6 flex flex-wrap gap-3">
+        <a href="/products/" class="btn btn-primary">Browse products</a>
+        <a href="/contact/" class="btn bg-white text-navy hover:bg-sky">Request a quote</a>
+      </div>
+    </div>
+  </section>
+  <section class="container-page py-10">
+    <div class="grid gap-4 md:grid-cols-3">
+      {services.map(([t, d, h]) => <a href={h} class="rounded-xl border border-slate-200 p-5 hover:bg-sky"><h2 class="text-xl">{t}</h2><p class="mt-1">{d}</p></a>)}
+    </div>
+  </section>
+  {categories.length > 0 && <section class="container-page pb-4"><h2 class="mb-3">Shop by category</h2>
+    <div class="flex flex-wrap gap-2">{categories.map((c) => <a class="btn btn-outline" href={`/products/?category=${c.slug}`}>{c.name}</a>)}</div></section>}
+  {products.length > 0 && <section class="container-page py-8"><h2 class="mb-4">Featured products</h2>
+    <div class="grid grid-cols-1 gap-4 min-[380px]:grid-cols-2 lg:grid-cols-4">{products.map((p) => <ProductCard p={p} />)}</div></section>}
+  <section class="container-page py-8"><div class="rounded-xl bg-sky p-6"><h2>Need help choosing?</h2><p class="mt-1">Talk to our team.</p>
+    <div class="mt-4 flex flex-wrap gap-3"><a class="btn btn-brand" href={waLink()} target="_blank" rel="noopener">WhatsApp us</a><a class="btn btn-outline" href={`tel:${SITE.phones[0].tel}`}>Call {SITE.phones[0].display}</a></div></div></section>
+</Base>

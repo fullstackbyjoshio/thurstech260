@@ -1,0 +1,17 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE } from "../config/site";
+---
+<Base title="Terms and Conditions" description="Terms for using the THURSTECH website and submitting enquiries." crumbs={[{ name: "Terms", path: "/terms/" }]}>
+  <div class="container-page prose-page max-w-3xl py-10">
+    <h1>Terms and Conditions</h1>
+    <p>Last updated: 28 November 2026</p>
+    <h2>Enquiries are not orders</h2>
+    <p>Submitting an enquiry does not create a sale. {SITE.legalName} confirms availability, final pricing, delivery and installation charges before any order is accepted.</p>
+    <h2>Prices and stock</h2>
+    <p>Prices shown are in Nigerian Naira and may change. Subtotals are estimates. Stock levels are indicative until confirmed by us.</p>
+    <!-- TODO (U-14): warranty, returns and VAT wording to be supplied by the owner and reviewed by a Nigerian lawyer. -->
+    <h2>Contact</h2>
+    <p><a class="font-bold text-brand underline" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+  </div>
+</Base>

@@ -1,0 +1,12 @@
+node_modules
+dist
+.astro
+.wrangler
+.env
+.env.*
+!.env.example
+supabase/functions/.env.local
+supabase/.temp
+supabase/.branches
+*.log
+reference/

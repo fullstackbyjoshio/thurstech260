@@ -1,0 +1,27 @@
+---
+import { SITE, waLink } from "../config/site";
+---
+<footer class="mt-16 bg-navy text-white">
+  <div class="container-page grid gap-8 py-10 md:grid-cols-3">
+    <div>
+      <img src="/brand/wordmark.png" alt="THURSTECH Nigeria Limited" width="240" height="72" class="mb-3 h-auto w-48 rounded bg-white p-2" loading="lazy" />
+      <p class="font-bold">{SITE.slogan}</p>
+      <p class="mt-1 text-sm text-slate-200">{SITE.legalName} · {SITE.rc}</p>
+    </div>
+    <div>
+      <h2 class="mb-2 text-lg !text-white">Contact</h2>
+      <ul class="space-y-1">
+        {SITE.phones.map((p) => <li><a class="inline-flex min-h-[44px] items-center underline" href={`tel:${p.tel}`}>{p.display}</a></li>)}
+        <li><a class="inline-flex min-h-[44px] items-center underline" href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
+        <li><a class="inline-flex min-h-[44px] items-center underline" href={waLink()} target="_blank" rel="noopener">Chat on WhatsApp</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="mb-2 text-lg !text-white">Company</h2>
+      <ul>
+        {[["/products/", "Products"], ["/services/", "Services"], ["/about/", "About"], ["/contact/", "Contact"], ["/privacy-policy/", "Privacy Policy"], ["/terms/", "Terms"]].map(([h, l]) => <li><a class="inline-flex min-h-[44px] items-center underline" href={h}>{l}</a></li>)}
+      </ul>
+    </div>
+  </div>
+  <p class="border-t border-white/20 py-4 text-center text-sm text-slate-200">© {new Date().getFullYear()} {SITE.legalName}. All rights reserved.</p>
+</footer>

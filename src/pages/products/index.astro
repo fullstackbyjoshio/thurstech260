@@ -1,0 +1,31 @@
+---
+export const prerender = false;
+import Base from "../../layouts/Base.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import { listProducts, listCategories, listBrands } from "../../lib/catalog";
+Astro.response.headers.set("Cache-Control", "public, max-age=60, s-maxage=300, stale-while-revalidate=600");
+const sp = Astro.url.searchParams;
+const q = sp.get("q")?.trim() || undefined, category = sp.get("category") || undefined, brand = sp.get("brand") || undefined;
+const page = Math.max(1, Number(sp.get("page")) || 1);
+const [res, categories, brands] = await Promise.all([listProducts({ q, category, brand, page }), listCategories(), listBrands()]);
+const link = (p: number) => { const u = new URLSearchParams(); if (q) u.set("q", q); if (category) u.set("category", category); if (brand) u.set("brand", brand); if (p > 1) u.set("page", String(p)); const s = u.toString(); return `/products/${s ? `?${s}` : ""}`; };
+const filtered = !!(q || category || brand);
+---
+<Base title="Products" description="Browse air conditioners, HVAC equipment and electronics from THURSTECH. Add items to an enquiry and get a quote on WhatsApp." path={page > 1 && !filtered ? `/products/?page=${page}` : "/products/"} noindex={!!q} crumbs={[{ name: "Products", path: "/products/" }]}>
+  <div class="container-page py-8">
+    <h1>Products</h1>
+    <form method="get" action="/products/" class="my-4 grid gap-3 sm:grid-cols-4" role="search">
+      <div class="sm:col-span-2"><label class="label" for="q">Search</label><input id="q" name="q" type="search" class="field" value={q ?? ""} placeholder="e.g. split AC" /></div>
+      <div><label class="label" for="category">Category</label><select id="category" name="category" class="field"><option value="">All</option>{categories.map((c) => <option value={c.slug} selected={c.slug === category}>{c.name}</option>)}</select></div>
+      <div><label class="label" for="brand">Brand</label><select id="brand" name="brand" class="field"><option value="">All</option>{brands.map((b) => <option value={b.slug} selected={b.slug === brand}>{b.name}</option>)}</select></div>
+      <button class="btn btn-brand sm:col-span-4 sm:w-fit">Apply</button>
+    </form>
+    {res.products.length === 0 ? <p class="py-10">No products found. <a class="font-bold text-brand underline" href="/contact/">Contact us</a> and we will help you find what you need.</p> :
+      <div class="grid grid-cols-1 gap-4 min-[380px]:grid-cols-2 lg:grid-cols-4">{res.products.map((p) => <ProductCard p={p} />)}</div>}
+    {res.pages > 1 && <nav class="mt-8 flex items-center justify-between" aria-label="Pagination">
+      {page > 1 ? <a class="btn btn-outline" rel="prev" href={link(page - 1)}>Previous</a> : <span />}
+      <span>Page {page} of {res.pages}</span>
+      {page < res.pages ? <a class="btn btn-outline" rel="next" href={link(page + 1)}>Next</a> : <span />}
+    </nav>}
+  </div>
+</Base>

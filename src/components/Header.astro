@@ -1,0 +1,28 @@
+---
+import EnquiryCart from "./EnquiryCart";
+import { SITE } from "../config/site";
+const here = Astro.url.pathname;
+const active = (h: string) => (h === "/" ? here === "/" : here.startsWith(h));
+---
+<header class="sticky top-0 z-40 border-b border-slate-200 bg-white" style="padding-top: env(safe-area-inset-top)">
+  <div class="container-page flex min-h-[64px] items-center gap-2">
+    <a href="/" class="flex min-h-[44px] items-center gap-2" aria-label="THURSTECH home">
+      <img src="/brand/logo-icon.png" alt="" width="48" height="27" class="h-7 w-auto" />
+      <span class="text-xl font-bold tracking-tight text-navy">THURSTECH</span>
+    </a>
+    <nav class="ml-6 hidden items-center gap-1 md:flex" aria-label="Primary">
+      {SITE.nav.map((n) => <a href={n.href} class:list={["rounded px-3 py-2 font-bold hover:bg-sky", active(n.href) ? "text-brand underline" : "text-navy"]} aria-current={active(n.href) ? "page" : undefined}>{n.label}</a>)}
+    </nav>
+    <div class="ml-auto flex items-center gap-2">
+      <a href="/contact/" class="btn btn-primary hidden sm:inline-flex">Request a Quote</a>
+      <EnquiryCart client:idle />
+      <details class="relative md:hidden">
+        <summary class="btn btn-outline cursor-pointer list-none px-3" aria-label="Menu">☰</summary>
+        <nav class="absolute right-0 mt-2 w-56 rounded-lg border border-slate-200 bg-white p-2 shadow-lg" aria-label="Mobile">
+          {SITE.nav.map((n) => <a href={n.href} class="flex min-h-[44px] items-center rounded px-3 font-bold text-navy hover:bg-sky">{n.label}</a>)}
+          <a href="/contact/" class="btn btn-primary mt-1 w-full">Request a Quote</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>

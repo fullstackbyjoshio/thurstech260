@@ -1,0 +1,32 @@
+@import "@fontsource/inter/latin-400.css";
+@import "@fontsource/inter/latin-700.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { font-size: 16px; -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
+  body { @apply bg-white font-sans text-base text-slate-800 antialiased; overflow-x: hidden; }
+  h1, h2, h3 { @apply font-bold text-navy; }
+  h1 { @apply text-3xl leading-tight md:text-4xl; }
+  h2 { @apply text-2xl leading-snug; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-brand; }
+  img { max-width: 100%; height: auto; }
+}
+@layer components {
+  .btn { @apply inline-flex min-h-[44px] min-w-[44px] items-center justify-center gap-2 rounded-lg px-4 py-2 text-base font-bold transition-colors duration-150; }
+  .btn-primary { @apply bg-accent text-navy hover:bg-[#FF8A3D]; }
+  .btn-brand { @apply bg-brand text-white hover:bg-navy; }
+  .btn-outline { @apply border-2 border-brand bg-white text-brand hover:bg-sky; }
+  .btn:disabled { @apply cursor-not-allowed opacity-60; }
+  .field { @apply block min-h-[44px] w-full rounded-lg border border-slate-400 bg-white px-3 py-2 text-base text-slate-900; }
+  .label { @apply mb-1 block text-sm font-bold text-navy; }
+  .container-page { @apply mx-auto w-full max-w-6xl px-4; }
+  .badge { @apply inline-block rounded-full px-2.5 py-0.5 text-xs font-bold; }
+  .prose-page p { @apply mb-4 leading-relaxed; }
+  .prose-page h2 { @apply mb-2 mt-8; }
+  .prose-page ul { @apply mb-4 list-disc pl-6; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}

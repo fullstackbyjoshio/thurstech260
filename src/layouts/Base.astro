@@ -1,0 +1,53 @@
+---
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { SITE } from "../config/site";
+
+interface Props { title: string; description: string; path?: string; image?: string; noindex?: boolean; jsonLd?: object[]; crumbs?: { name: string; path: string }[]; bare?: boolean }
+const { title, description, noindex = false, jsonLd = [], crumbs, bare = false } = Astro.props;
+const site = Astro.site!.origin;
+const path = Astro.props.path ?? Astro.url.pathname;
+const canonical = new URL(path, site).href;
+const image = new URL(Astro.props.image ?? "/brand/logo-icon.png", site).href;
+const fullTitle = title.includes("THURSTECH") ? title : `${title} | THURSTECH`;
+
+const org = {
+  "@context": "https://schema.org", "@type": "Organization", name: SITE.name, legalName: SITE.legalName, url: site,
+  logo: new URL("/brand/logo-icon.png", site).href, slogan: SITE.slogan, identifier: SITE.rc, email: SITE.email,
+  telephone: SITE.phones.map((p) => p.tel),
+};
+const crumbLd = crumbs && {
+  "@context": "https://schema.org", "@type": "BreadcrumbList",
+  itemListElement: [{ name: "Home", path: "/" }, ...crumbs].map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: new URL(c.path, site).href })),
+};
+const ld = [org, ...(crumbLd ? [crumbLd] : []), ...jsonLd];
+---
+<!doctype html>
+<html lang="en-NG">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/png" href="/favicon.png" />
+    <meta name="theme-color" content="#0B2D50" />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:locale" content="en_NG" />
+    <meta name="twitter:card" content="summary" />
+    {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o).replace(/</g, "\\u003c")} />)}
+  </head>
+  <body class="flex min-h-screen flex-col">
+    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:p-3">Skip to content</a>
+    {!bare && <Header />}
+    <main id="main" class="flex-1"><slot /></main>
+    {!bare && <Footer />}
+  </body>
+</html>
