@@ -1,8 +1,7 @@
 ---
 import EnquiryCart from "./EnquiryCart";
+import DesktopNav from "./DesktopNav.astro";
 import { SITE } from "../config/site";
-const here = Astro.url.pathname;
-const active = (h: string) => (h === "/" ? here === "/" : here.startsWith(h));
 ---
 <header class="sticky top-0 z-40 border-b border-slate-200 bg-white" style="padding-top: env(safe-area-inset-top)">
   <div class="container-page flex min-h-[64px] items-center gap-2">
@@ -10,11 +9,9 @@ const active = (h: string) => (h === "/" ? here === "/" : here.startsWith(h));
       <img src="/brand/logo-icon.png" alt="" width="48" height="27" class="h-7 w-auto" />
       <span class="text-xl font-bold tracking-tight text-navy">THURSTECH</span>
     </a>
-    <nav class="ml-6 hidden items-center gap-1 md:flex" aria-label="Primary">
-      {SITE.nav.map((n) => <a href={n.href} class:list={["rounded px-3 py-2 font-bold hover:bg-sky", active(n.href) ? "text-brand underline" : "text-navy"]} aria-current={active(n.href) ? "page" : undefined}>{n.label}</a>)}
-    </nav>
-    <div class="ml-auto flex items-center gap-2">
-      <a href="/contact/" class="btn btn-primary hidden sm:inline-flex">Request a Quote</a>
+    <DesktopNav />
+    <div class="header-actions ml-auto flex items-center gap-2">
+      <a href="/contact/" class="btn btn-primary hidden lg:inline-flex">Request a Quote</a>
       <EnquiryCart client:idle />
       <details class="relative md:hidden">
         <summary class="btn btn-outline cursor-pointer list-none px-3" aria-label="Menu">☰</summary>
@@ -26,3 +23,11 @@ const active = (h: string) => (h === "/" ? here === "/" : here.startsWith(h));
     </div>
   </div>
 </header>
+
+<style>
+  @media (min-width: 768px) and (max-width: 1023.98px) {
+    .header-actions :global(astro-island[component-url*="EnquiryCart"] button > span.hidden) {
+      display: none;
+    }
+  }
+</style>

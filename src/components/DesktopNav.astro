@@ -1,0 +1,479 @@
+---
+import ArrowRight from "lucide-react/dist/esm/icons/arrow-right";
+import Building2 from "lucide-react/dist/esm/icons/building-2";
+import CalendarCheck from "lucide-react/dist/esm/icons/calendar-check";
+import ChevronDown from "lucide-react/dist/esm/icons/chevron-down";
+import Factory from "lucide-react/dist/esm/icons/factory";
+import FileText from "lucide-react/dist/esm/icons/file-text";
+import Info from "lucide-react/dist/esm/icons/info";
+import Phone from "lucide-react/dist/esm/icons/phone";
+import Plug from "lucide-react/dist/esm/icons/plug";
+import Refrigerator from "lucide-react/dist/esm/icons/refrigerator";
+import Settings from "lucide-react/dist/esm/icons/settings";
+import ShieldCheck from "lucide-react/dist/esm/icons/shield-check";
+import Snowflake from "lucide-react/dist/esm/icons/snowflake";
+import Tv from "lucide-react/dist/esm/icons/tv";
+import WashingMachine from "lucide-react/dist/esm/icons/washing-machine";
+import Wrench from "lucide-react/dist/esm/icons/wrench";
+import { NAV } from "../config/site";
+
+type IconName =
+  | "snowflake" | "factory" | "refrigerator" | "tv" | "washing-machine" | "plug"
+  | "wrench" | "settings" | "calendar-check" | "building-2" | "info" | "phone"
+  | "shield-check" | "file-text";
+type IconComponent = typeof Snowflake;
+
+const icons: Record<IconName, IconComponent> = {
+  snowflake: Snowflake,
+  factory: Factory,
+  refrigerator: Refrigerator,
+  tv: Tv,
+  "washing-machine": WashingMachine,
+  plug: Plug,
+  wrench: Wrench,
+  settings: Settings,
+  "calendar-check": CalendarCheck,
+  "building-2": Building2,
+  info: Info,
+  phone: Phone,
+  "shield-check": ShieldCheck,
+  "file-text": FileText,
+};
+
+const currentPath = Astro.url.pathname;
+const pathMatches = (href: string) => {
+  const target = new URL(href, Astro.url);
+  return currentPath === target.pathname
+    && (!target.search || Astro.url.search === target.search)
+    && (!target.hash || Astro.url.hash === target.hash);
+};
+const dropdownIsCurrent = (item: (typeof NAV)[number]) =>
+  (item.href === "/" ? currentPath === "/" : currentPath.startsWith(item.href))
+  || (item.columns?.some((column) =>
+    column.items.some((entry) => pathMatches(entry.href))));
+---
+
+<nav class="desktop-nav ml-6 hidden md:block" aria-label="Primary">
+  <ul class="nav-list relative flex items-center gap-1 rounded-full border border-[#D3DCE8] bg-white p-1">
+    <span class="nav-pill" aria-hidden="true"></span>
+    {NAV.map((item, index) => {
+      const current = dropdownIsCurrent(item);
+      const panelId = `nav-panel-${index}`;
+      return (
+        <li class="nav-item" data-nav-item>
+          {"columns" in item && item.columns ? (
+            <>
+              <button
+                type="button"
+                class:list={["nav-trigger", current && "is-current"]}
+                aria-expanded="false"
+                aria-controls={panelId}
+                aria-haspopup="true"
+                aria-current={current ? "page" : undefined}
+                data-nav-button
+              >
+                {item.label}
+                <ChevronDown className="nav-chevron" size={16} aria-hidden="true" />
+              </button>
+              <div
+                id={panelId}
+                class:list={["nav-panel", item.label === "Company" && "nav-panel-right"]}
+                role="group"
+                aria-label={`${item.label} navigation`}
+                aria-hidden="true"
+                data-nav-panel
+              >
+                <div class:list={["nav-panel-card", item.columns.length > 1 && "nav-panel-card-wide"]}>
+                  <div class:list={["nav-columns", item.columns.length > 1 && "nav-columns-wide"]}>
+                    {item.columns.map((column) => (
+                      <section class="nav-column">
+                        <h3>{column.title}</h3>
+                        <ul>
+                          {column.items.map((entry) => {
+                            const Icon = icons[entry.icon as IconName];
+                            const entryCurrent = pathMatches(entry.href);
+                            return (
+                              <li>
+                                <a
+                                  href={entry.href}
+                                  class:list={["nav-entry", entryCurrent && "is-current"]}
+                                  aria-current={entryCurrent ? "page" : undefined}
+                                >
+                                  <span class="nav-icon-box" aria-hidden="true">
+                                    <Icon size={20} strokeWidth={1.8} />
+                                  </span>
+                                  <span class="nav-entry-copy">
+                                    <span class="nav-entry-label">{entry.label}</span>
+                                    <span class="nav-entry-description">{entry.desc}</span>
+                                  </span>
+                                </a>
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </section>
+                    ))}
+                  </div>
+                  {"footerLink" in item && item.footerLink && (
+                    <a class="nav-footer-link" href={item.footerLink.href}>
+                      {item.footerLink.label}
+                      <ArrowRight size={18} aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
+              </div>
+            </>
+          ) : (
+            <a
+              href={item.href}
+              class:list={["nav-trigger", current && "is-current"]}
+              aria-current={current ? "page" : undefined}
+              data-nav-link
+            >
+              {item.label}
+            </a>
+          )}
+        </li>
+      );
+    })}
+  </ul>
+</nav>
+
+<script>
+  const nav = document.querySelector<HTMLElement>(".desktop-nav");
+  const list = nav?.querySelector<HTMLElement>(".nav-list");
+  const items = list ? Array.from(list.querySelectorAll<HTMLElement>("[data-nav-item]")) : [];
+  let closeTimer = 0;
+  let lastInput: "mouse" | "touch" | "pen" | "keyboard" | null = null;
+
+  const closeItem = (item: HTMLElement) => {
+    const button = item.querySelector<HTMLButtonElement>("[data-nav-button]");
+    const panel = item.querySelector<HTMLElement>("[data-nav-panel]");
+    item.dataset.open = "false";
+    button?.setAttribute("aria-expanded", "false");
+    panel?.setAttribute("aria-hidden", "true");
+  };
+
+  const closeAll = (except?: HTMLElement) => {
+    items.forEach((item) => {
+      if (item !== except) closeItem(item);
+    });
+  };
+
+  const openItem = (item: HTMLElement) => {
+    window.clearTimeout(closeTimer);
+    closeAll(item);
+    item.dataset.open = "true";
+    item.querySelector<HTMLButtonElement>("[data-nav-button]")?.setAttribute("aria-expanded", "true");
+    item.querySelector<HTMLElement>("[data-nav-panel]")?.setAttribute("aria-hidden", "false");
+  };
+
+  const setPill = (item: HTMLElement) => {
+    if (!list) return;
+    list.style.setProperty("--x", `${item.offsetLeft}px`);
+    list.style.setProperty("--w", `${item.offsetWidth}px`);
+    list.dataset.pillVisible = "true";
+  };
+
+  items.forEach((item) => {
+    const button = item.querySelector<HTMLButtonElement>("[data-nav-button]");
+    const panel = item.querySelector<HTMLElement>("[data-nav-panel]");
+
+    button?.addEventListener("pointerdown", (event) => {
+      lastInput = event.pointerType === "mouse" || event.pointerType === "touch" || event.pointerType === "pen"
+        ? event.pointerType
+        : null;
+    });
+
+    item.addEventListener("pointerenter", (event) => {
+      setPill(item);
+      if (event.pointerType === "mouse" && panel) openItem(item);
+    });
+
+    item.addEventListener("pointerleave", (event) => {
+      if (event.pointerType !== "mouse" || !panel) return;
+      closeTimer = window.setTimeout(() => closeItem(item), 90);
+    });
+
+    item.addEventListener("focusin", () => setPill(item));
+    item.addEventListener("focusout", (event) => {
+      if (!item.contains(event.relatedTarget as Node | null)) closeItem(item);
+    });
+
+    button?.addEventListener("click", () => {
+      if (lastInput === "mouse") return;
+      if (item.dataset.open === "true") closeItem(item);
+      else openItem(item);
+    });
+
+    button?.addEventListener("keydown", (event) => {
+      lastInput = "keyboard";
+      if (event.key === "ArrowDown" && panel) {
+        event.preventDefault();
+        openItem(item);
+        panel.querySelector<HTMLAnchorElement>("a")?.focus();
+      }
+    });
+
+    item.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && item.dataset.open === "true") {
+        closeItem(item);
+        button?.focus();
+      }
+    });
+  });
+
+  list?.addEventListener("pointerleave", () => {
+    list.dataset.pillVisible = "false";
+  });
+
+  list?.addEventListener("focusout", (event) => {
+    if (!list.contains(event.relatedTarget as Node | null)) {
+      list.dataset.pillVisible = "false";
+    }
+  });
+
+  document.addEventListener("click", (event) => {
+    if (nav && !nav.contains(event.target as Node)) closeAll();
+  });
+</script>
+
+<style>
+  .nav-list {
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+
+  .nav-pill {
+    position: absolute;
+    z-index: 0;
+    top: 4px;
+    bottom: 4px;
+    left: 0;
+    width: var(--w, 0);
+    transform: translateX(var(--x, 0));
+    border: 1px solid #1557a6;
+    border-radius: 9999px;
+    background: #e9f2fc;
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 110ms ease-out, width 110ms ease-out, opacity 80ms linear;
+  }
+
+  .nav-list[data-pill-visible="true"] .nav-pill {
+    opacity: 1;
+  }
+
+  .nav-item {
+    position: static;
+    flex: none;
+  }
+
+  .nav-trigger {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    min-height: 45px;
+    align-items: center;
+    justify-content: center;
+    gap: 0.375rem;
+    border: 1px solid transparent;
+    border-radius: 9999px;
+    padding: 0 0.75rem;
+    color: #0b2d50;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.25;
+    white-space: nowrap;
+    transition: color 100ms ease-out, border-color 100ms ease-out, background-color 100ms ease-out;
+  }
+
+  .nav-trigger.is-current,
+  .nav-trigger[aria-current="page"] {
+    border-color: #1557a6;
+    background-color: #e9f2fc;
+    color: #1557a6;
+  }
+
+  .nav-trigger:focus-visible,
+  .nav-entry:focus-visible,
+  .nav-footer-link:focus-visible {
+    outline: 2px solid #1557a6;
+    outline-offset: 2px;
+  }
+
+  .nav-chevron {
+    flex: none;
+    transition: transform 120ms ease-out;
+  }
+
+  .nav-item[data-open="true"] .nav-chevron {
+    transform: rotate(180deg);
+  }
+
+  .nav-panel {
+    position: absolute;
+    z-index: 50;
+    top: 100%;
+    left: 0;
+    padding-top: 8px;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-4px);
+    transition: opacity 80ms ease-in, transform 80ms ease-in, visibility 0s linear 80ms;
+  }
+
+  .nav-panel-right {
+    right: 0;
+    left: auto;
+  }
+
+  .nav-item[data-open="true"] .nav-panel {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+    transition: opacity 120ms ease-out, transform 120ms ease-out, visibility 0s;
+  }
+
+  .nav-panel-card {
+    width: max-content;
+    max-width: min(calc(100vw - 2rem), 22rem);
+    border: 1px solid #d3dce8;
+    border-radius: 1rem;
+    background: #fff;
+    padding: 1rem;
+    box-shadow: 0 10px 15px -3px rgb(15 23 42 / 0.12), 0 4px 6px -4px rgb(15 23 42 / 0.12);
+  }
+
+  .nav-panel-card-wide {
+    max-width: min(calc(100vw - 2rem), 34rem);
+  }
+
+  .nav-columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .nav-columns-wide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .nav-column {
+    min-width: 0;
+  }
+
+  .nav-column h3 {
+    margin: 0 0 0.5rem;
+    color: #475569;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+
+  .nav-column ul {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .nav-column li {
+    min-width: 0;
+  }
+
+  .nav-entry {
+    display: flex;
+    width: 100%;
+    min-height: 45px;
+    min-width: 0;
+    align-items: center;
+    gap: 0.75rem;
+    border-radius: 0.5rem;
+    padding: 0.375rem;
+    color: #0b2d50;
+    transition: background-color 100ms ease-out, color 100ms ease-out;
+  }
+
+  .nav-entry:hover,
+  .nav-entry:focus-visible,
+  .nav-entry.is-current {
+    background: #e9f2fc;
+  }
+
+  .nav-icon-box {
+    display: flex;
+    width: 2.5rem;
+    height: 2.5rem;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #1557a6;
+    border-radius: 0.5rem;
+    color: #1557a6;
+    transition: color 100ms ease-out, background-color 100ms ease-out;
+  }
+
+  .nav-entry:hover .nav-icon-box,
+  .nav-entry:focus-visible .nav-icon-box {
+    background: #1557a6;
+    color: #fff;
+  }
+
+  .nav-entry-copy {
+    display: grid;
+    min-width: 0;
+  }
+
+  .nav-entry-label {
+    color: #0b2d50;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.25;
+  }
+
+  .nav-entry-description {
+    color: #475569;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    white-space: normal;
+  }
+
+  .nav-footer-link {
+    display: flex;
+    min-height: 45px;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+    border-radius: 0.5rem;
+    background: #e9f2fc;
+    padding: 0.5rem 0.75rem;
+    color: #1557a6;
+    font-size: 1rem;
+    font-weight: 700;
+  }
+
+  @media (min-width: 1024px) {
+    .nav-trigger {
+      padding-right: 1rem;
+      padding-left: 1rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-pill,
+    .nav-trigger,
+    .nav-chevron,
+    .nav-panel,
+    .nav-entry,
+    .nav-icon-box {
+      transition: none;
+    }
+  }
+</style>

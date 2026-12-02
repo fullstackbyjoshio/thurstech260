@@ -1,11 +1,10 @@
 {
   "extends": "astro/tsconfigs/strict",
   "include": [".astro/types.d.ts", "src/**/*", "tests/**/*"],
-  "exclude": ["dist", "supabase/functions/submit-enquiry"],
+  "exclude": ["dist", "reference", "supabase/functions/submit-enquiry"],
   "compilerOptions": {
     "jsx": "react-jsx",
     "jsxImportSource": "react",
-    "baseUrl": ".",
     "paths": { "@/*": ["src/*"], "@shared/*": ["supabase/functions/_shared/*"] }
   }
 }
