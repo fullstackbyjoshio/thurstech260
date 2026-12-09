@@ -1,6 +1,31 @@
 ---
+export const prerender = false;
 import Base from "../layouts/Base.astro";
+import NotFoundPage from "../components/ui/page-not-found";
 ---
-<Base title="Page not found" description="This page could not be found." noindex>
-  <div class="container-page py-20 text-center"><h1>Page not found</h1><p class="mt-2">The page you want is not here.</p><p class="mt-6"><a class="btn btn-primary" href="/products/">Browse products</a></p></div>
+<Base title="Page not found" description="This page could not be found." noindex bare>
+  <div class="relative min-h-[560px]">
+    <a
+      href="/"
+      aria-label="THURSTECH home"
+      class="absolute left-4 top-4 z-[120] flex min-h-[45px] items-center rounded-lg bg-white p-2"
+    >
+      <img src="/brand/logo-icon.png" alt="" width="48" height="27" class="h-7 w-auto" />
+    </a>
+    <NotFoundPage client:load />
+    <noscript>
+      <section class="absolute inset-0 z-[100] flex min-h-[560px] flex-col items-center justify-center bg-white px-4 text-center text-navy">
+        <div class="flex w-full max-w-lg flex-col items-center gap-4 rounded-2xl bg-white/95 px-6 py-8 shadow-lg md:gap-6 md:px-10 md:py-10">
+          <h1 class="order-2 text-2xl font-bold md:text-4xl">Page not found</h1>
+          <p class="order-1 text-7xl font-extrabold leading-none tracking-tight md:text-9xl">404</p>
+          <p class="order-3 max-w-md text-base leading-relaxed text-slate-700 md:text-lg">The page you are looking for could not be found.</p>
+          <nav class="flex flex-wrap justify-center gap-6" aria-label="Helpful links">
+          <a class="flex min-h-[45px] items-center text-brand underline underline-offset-2" href="/">Home</a>
+          <a class="flex min-h-[45px] items-center text-brand underline underline-offset-2" href="/products/">Browse products</a>
+          <a class="flex min-h-[45px] items-center text-brand underline underline-offset-2" href="/contact/">Contact us</a>
+          </nav>
+        </div>
+      </section>
+    </noscript>
+  </div>
 </Base>

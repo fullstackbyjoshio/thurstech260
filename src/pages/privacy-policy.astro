@@ -2,25 +2,106 @@
 import Base from "../layouts/Base.astro";
 import { SITE } from "../config/site";
 ---
-<Base title="Privacy Policy" description="How THURSTECH Nigeria Limited collects, uses, keeps and protects your personal data under the Nigeria Data Protection Act 2023." crumbs={[{ name: "Privacy Policy", path: "/privacy-policy/" }]}>
-  <div class="container-page prose-page max-w-3xl py-10">
+<Base title="Privacy Policy" description="How THURSTECH Nigeria Limited handles personal data in line with the Nigeria Data Protection Act 2023." crumbs={[{ name: "Privacy Policy", path: "/privacy-policy/" }]}>
+  <article class="container-page prose-page max-w-3xl py-10 text-base">
     <h1>Privacy Policy</h1>
-    <p>Last updated: 28 November 2026</p>
-    <h2>Who we are</h2>
-    <p>{SITE.legalName} ({SITE.rc}) is the data controller. Contact: <a class="font-bold text-brand underline" href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
-    <h2>What we collect and why</h2>
-    <ul><li>Name, phone number, state, city and optional email and notes, to respond to your enquiry, confirm stock and price, and arrange delivery or service.</li>
-      <li>A hashed (not readable) form of your IP address, to prevent spam and abuse.</li>
-      <li>The products and quantities in your enquiry.</li></ul>
-    <h2>Lawful basis</h2>
-    <p>Your explicit consent, given by ticking the consent box before sending an enquiry. We record when you consent. You may withdraw consent at any time.</p>
-    <h2>Who receives your data</h2>
-    <p>Our hosting and database providers (Cloudflare and Supabase) process data for us. If you open WhatsApp, the message you send is handled by WhatsApp under its own terms. We do not sell personal data.</p>
-    <h2>How long we keep it</h2>
-    <p>Enquiry details are kept for up to 12 months. After that, closed enquiries are anonymised (name, phone, email, city and notes are removed).</p>
-    <h2>Your rights</h2>
-    <p>Under the Nigeria Data Protection Act 2023 you may ask us to access, correct or delete your data, object to or restrict processing, and withdraw consent. Email us and we will respond promptly. You may also complain to the Nigeria Data Protection Commission.</p>
-    <h2>Security and breaches</h2>
-    <p>We use access controls, encryption in transit and role-based access. If a breach affects your data, we will notify the Commission within 72 hours and tell affected people where required.</p>
-  </div>
+    <p>Last updated: 2 December 2026</p>
+    <nav aria-label="Contents" class="my-6">
+      <h2 class="mt-0">Contents</h2>
+      <ol class="grid list-decimal gap-x-6 gap-y-1 pl-6 sm:grid-cols-2">
+        <li><a class="flex min-h-[44px] items-center text-brand underline" href="#privacy-1">Who we are</a></li>
+        <li><a class="flex min-h-[44px] items-center text-brand underline" href="#privacy-2">Data we collect</a></li>
+        <li><a class="flex min-h-[44px] items-center text-brand underline" href="#privacy-3">Why we use data and lawful basis</a></li>
+        <li><a class="flex min-h-[44px] items-center text-brand underline" href="#privacy-4">WhatsApp</a></li>
+        <li><a class="flex min-h-[44px] items-center text-brand underline" href="#privacy-5">Cookies and local storage</a></li>
+        <li><a class="flex min-h-[44px] items-center text-brand underline" href="#privacy-6">Processors and transfers</a></li>
+        <li><a class="flex min-h-[44px] items-center text-brand underline" href="#privacy-7">Retention</a></li>
+        <li><a class="flex min-h-[44px] items-center text-brand underline" href="#privacy-8">Security</a></li>
+        <li><a class="flex min-h-[44px] items-center text-brand underline" href="#privacy-9">Data breaches</a></li>
+        <li><a class="flex min-h-[44px] items-center text-brand underline" href="#privacy-10">Your rights</a></li>
+        <li><a class="flex min-h-[44px] items-center text-brand underline" href="#privacy-11">Children</a></li>
+        <li><a class="flex min-h-[44px] items-center text-brand underline" href="#privacy-12">Complaints</a></li>
+        <li><a class="flex min-h-[44px] items-center text-brand underline" href="#privacy-13">Changes</a></li>
+        <li><a class="flex min-h-[44px] items-center text-brand underline" href="#privacy-14">Contact</a></li>
+      </ol>
+    </nav>
+
+    <section>
+      <h2 id="privacy-1" class="scroll-mt-24">1. Who we are</h2>
+      <p>THURSTECH Nigeria Limited ({SITE.rc}) is the organisation this notice refers to. Contact us at <a class="font-bold text-brand underline" href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    </section>
+    <section>
+      <h2 id="privacy-2" class="scroll-mt-24">2. Data we collect</h2>
+      <p>If you contact us or submit an enquiry, we may collect the information you choose to provide and information needed to handle your request. <!-- OWNER TO CONFIRM --></p>
+      <p>If the website uses technical information to operate or protect its forms, that information may also be processed. <!-- OWNER TO CONFIRM --></p>
+    </section>
+    <section>
+      <h2 id="privacy-3" class="scroll-mt-24">3. Why we use data and lawful basis</h2>
+      <p>The table below describes possible purposes and lawful bases. The actual purposes, data used and lawful basis must be confirmed before this notice is final. <!-- OWNER TO CONFIRM --></p>
+      <div class="overflow-x-auto">
+        <table class="w-full table-fixed border-collapse text-left">
+          <thead>
+            <tr class="border-b border-slate-300">
+              <th class="break-words p-2 align-top">Possible purpose</th>
+              <th class="break-words p-2 align-top">Possible lawful basis</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-b border-slate-200">
+              <td class="break-words p-2 align-top">Responding to an enquiry you send.</td>
+              <td class="break-words p-2 align-top">Steps taken at your request before an agreement, or consent where it is requested. <!-- OWNER TO CONFIRM --></td>
+            </tr>
+            <tr class="border-b border-slate-200">
+              <td class="break-words p-2 align-top">Operating and protecting website forms.</td>
+              <td class="break-words p-2 align-top">The lawful basis that applies to the specific processing. <!-- OWNER TO CONFIRM --></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+    <section>
+      <h2 id="privacy-4" class="scroll-mt-24">4. WhatsApp</h2>
+      <p>If you choose to contact us through WhatsApp, the information in that conversation will be handled through the WhatsApp service. <!-- OWNER TO CONFIRM --></p>
+    </section>
+    <section>
+      <h2 id="privacy-5" class="scroll-mt-24">5. Cookies and local storage</h2>
+      <p>The product enquiry cart is saved in local storage on your device. Cloudflare Turnstile is used on the enquiry form. If it stores or reads cookies or other device information, those details will depend on its configuration. <!-- OWNER TO CONFIRM --></p>
+    </section>
+    <section>
+      <h2 id="privacy-6" class="scroll-mt-24">6. Who processes data for us and transfers outside Nigeria</h2>
+      <p>Cloudflare and Supabase provide services used by this website and may process information for us. Depending on service configuration, information may be processed outside Nigeria. The applicable transfer safeguards would need to be confirmed. <!-- OWNER TO CONFIRM --></p>
+    </section>
+    <section>
+      <h2 id="privacy-7" class="scroll-mt-24">7. Retention</h2>
+      <p>Enquiry information is kept for up to 12 months and then anonymised.</p>
+    </section>
+    <section>
+      <h2 id="privacy-8" class="scroll-mt-24">8. Security</h2>
+      <p>We may use technical and organisational safeguards to protect personal data. The specific safeguards in use should be confirmed by THURSTECH. <!-- OWNER TO CONFIRM --></p>
+    </section>
+    <section>
+      <h2 id="privacy-9" class="scroll-mt-24">9. Data breaches</h2>
+      <p>If a personal data breach occurs, we will notify the Nigeria Data Protection Commission (NDPC) within 72 hours.</p>
+    </section>
+    <section>
+      <h2 id="privacy-10" class="scroll-mt-24">10. Your rights under the NDPA 2023 and how to use them</h2>
+      <p>You may contact us at <a class="font-bold text-brand underline" href={`mailto:${SITE.email}`}>{SITE.email}</a> to ask about exercising your rights under the NDPA 2023. The rights, identity checks and request-handling process should be confirmed. <!-- OWNER TO CONFIRM --></p>
+    </section>
+    <section>
+      <h2 id="privacy-11" class="scroll-mt-24">11. Children</h2>
+      <p>If the website is not intended for children, the age guidance and steps for handling a child's information should be confirmed here. <!-- OWNER TO CONFIRM --></p>
+    </section>
+    <section>
+      <h2 id="privacy-12" class="scroll-mt-24">12. Complaints to the NDPC</h2>
+      <p>If you have a concern about how your information is handled, you may contact the NDPC. The preferred contact route and any internal complaint process should be confirmed. <!-- OWNER TO CONFIRM --></p>
+    </section>
+    <section>
+      <h2 id="privacy-13" class="scroll-mt-24">13. Changes</h2>
+      <p>If this notice changes, an updated version may be published on this page with a revised date. <!-- OWNER TO CONFIRM --></p>
+    </section>
+    <section>
+      <h2 id="privacy-14" class="scroll-mt-24">14. Contact</h2>
+      <p>For privacy questions, contact THURSTECH Nigeria Limited at <a class="font-bold text-brand underline" href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    </section>
+  </article>
 </Base>

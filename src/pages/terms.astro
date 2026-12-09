@@ -3,15 +3,84 @@ import Base from "../layouts/Base.astro";
 import { SITE } from "../config/site";
 ---
 <Base title="Terms and Conditions" description="Terms for using the THURSTECH website and submitting enquiries." crumbs={[{ name: "Terms", path: "/terms/" }]}>
-  <div class="container-page prose-page max-w-3xl py-10">
+  <article class="container-page prose-page max-w-3xl py-10 text-base">
     <h1>Terms and Conditions</h1>
-    <p>Last updated: 28 November 2026</p>
-    <h2>Enquiries are not orders</h2>
-    <p>Submitting an enquiry does not create a sale. {SITE.legalName} confirms availability, final pricing, delivery and installation charges before any order is accepted.</p>
-    <h2>Prices and stock</h2>
-    <p>Prices shown are in Nigerian Naira and may change. Subtotals are estimates. Stock levels are indicative until confirmed by us.</p>
-    <!-- TODO (U-14): warranty, returns and VAT wording to be supplied by the owner and reviewed by a Nigerian lawyer. -->
-    <h2>Contact</h2>
-    <p><a class="font-bold text-brand underline" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
-  </div>
+    <p>Last updated: 2 December 2026</p>
+    <nav aria-label="Contents" class="my-6">
+      <h2 class="mt-0">Contents</h2>
+      <ol class="grid list-decimal gap-x-6 gap-y-1 pl-6 sm:grid-cols-2">
+        <li><a class="flex min-h-[44px] items-center text-brand underline" href="#terms-1">About these terms</a></li>
+        <li><a class="flex min-h-[44px] items-center text-brand underline" href="#terms-2">Using the website</a></li>
+        <li><a class="flex min-h-[44px] items-center text-brand underline" href="#terms-3">Enquiries are not orders</a></li>
+        <li><a class="flex min-h-[44px] items-center text-brand underline" href="#terms-4">Prices, VAT and stock</a></li>
+        <li><a class="flex min-h-[44px] items-center text-brand underline" href="#terms-5">Quotations</a></li>
+        <li><a class="flex min-h-[44px] items-center text-brand underline" href="#terms-6">Delivery and installation</a></li>
+        <li><a class="flex min-h-[44px] items-center text-brand underline" href="#terms-7">Warranty and returns</a></li>
+        <li><a class="flex min-h-[44px] items-center text-brand underline" href="#terms-8">WhatsApp and third-party services</a></li>
+        <li><a class="flex min-h-[44px] items-center text-brand underline" href="#terms-9">Intellectual property</a></li>
+        <li><a class="flex min-h-[44px] items-center text-brand underline" href="#terms-10">Acceptable use</a></li>
+        <li><a class="flex min-h-[44px] items-center text-brand underline" href="#terms-11">Limitation of liability</a></li>
+        <li><a class="flex min-h-[44px] items-center text-brand underline" href="#terms-12">Governing law</a></li>
+        <li><a class="flex min-h-[44px] items-center text-brand underline" href="#terms-13">Changes</a></li>
+        <li><a class="flex min-h-[44px] items-center text-brand underline" href="#terms-14">Contact</a></li>
+      </ol>
+    </nav>
+
+    <section>
+      <h2 id="terms-1" class="scroll-mt-24">1. About these terms</h2>
+      <p>These terms relate to use of the THURSTECH website. THURSTECH Nigeria Limited ({SITE.rc}) follows the business description: {SITE.slogan}</p>
+    </section>
+    <section>
+      <h2 id="terms-2" class="scroll-mt-24">2. Using the website</h2>
+      <p>You may use the website to view information and, where available, send an enquiry about products or services. <!-- OWNER TO CONFIRM --></p>
+    </section>
+    <section>
+      <h2 id="terms-3" class="scroll-mt-24">3. Enquiries are not orders</h2>
+      <p>Submitting an enquiry does not by itself create an order. <!-- OWNER TO CONFIRM --></p>
+    </section>
+    <section>
+      <h2 id="terms-4" class="scroll-mt-24">4. Prices, VAT and stock</h2>
+      <p>If prices, VAT details or stock information are shown, they may need to be confirmed before a purchase is agreed. <!-- OWNER TO CONFIRM --></p>
+    </section>
+    <section>
+      <h2 id="terms-5" class="scroll-mt-24">5. Quotations</h2>
+      <p>If we provide a quotation, its scope, price, validity and any conditions would be stated in that quotation. <!-- OWNER TO CONFIRM --></p>
+    </section>
+    <section>
+      <h2 id="terms-6" class="scroll-mt-24">6. Delivery and installation</h2>
+      <p>If delivery or installation is offered, the arrangements, availability and any charges would be confirmed for the relevant enquiry. <!-- OWNER TO CONFIRM --></p>
+    </section>
+    <section>
+      <h2 id="terms-7" class="scroll-mt-24">7. Warranty and returns</h2>
+      <p>If a product or service is supplied, any applicable warranty and return terms would be confirmed for that supply. No warranty period or return window is stated here. <!-- OWNER TO CONFIRM --></p>
+    </section>
+    <section>
+      <h2 id="terms-8" class="scroll-mt-24">8. WhatsApp and third-party services</h2>
+      <p>The website may provide a link to contact THURSTECH on WhatsApp. If you follow that link, your use of WhatsApp is subject to its own terms and privacy information. <!-- OWNER TO CONFIRM --></p>
+    </section>
+    <section>
+      <h2 id="terms-9" class="scroll-mt-24">9. Intellectual property</h2>
+      <p>If website text, images, branding or other materials are owned by or licensed to THURSTECH, you would need permission to reuse them except where the law allows otherwise. <!-- OWNER TO CONFIRM --></p>
+    </section>
+    <section>
+      <h2 id="terms-10" class="scroll-mt-24">10. Acceptable use</h2>
+      <p>If THURSTECH adopts acceptable-use terms, they should explain that unlawful use or disruption of the website is not permitted. <!-- OWNER TO CONFIRM --></p>
+    </section>
+    <section>
+      <h2 id="terms-11" class="scroll-mt-24">11. Limitation of liability</h2>
+      <p>Any limitation of liability and the exceptions that apply would need to be confirmed for these terms and reviewed for compliance with applicable law. <!-- OWNER TO CONFIRM --></p>
+    </section>
+    <section>
+      <h2 id="terms-12" class="scroll-mt-24">12. Governing law</h2>
+      <p>These terms are governed by the laws of Nigeria.</p>
+    </section>
+    <section>
+      <h2 id="terms-13" class="scroll-mt-24">13. Changes</h2>
+      <p>If these terms change, the revised version may be published on this page with an updated date. <!-- OWNER TO CONFIRM --></p>
+    </section>
+    <section>
+      <h2 id="terms-14" class="scroll-mt-24">14. Contact</h2>
+      <p>For questions about these terms, contact THURSTECH at <a class="font-bold text-brand underline" href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    </section>
+  </article>
 </Base>

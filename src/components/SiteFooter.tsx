@@ -1,8 +1,11 @@
 import { SITE, waLink } from "../config/site";
 import PushpinTearFooter from "./ui/pushpin-tear-footer";
 
+const FOOTER_WHATSAPP_MESSAGE =
+  "Hello THURSTECH, I love your website and I'd like a quotation for my installation. How can I get one?";
+
 export default function SiteFooter() {
-  const whatsapp = waLink();
+  const whatsapp = waLink(FOOTER_WHATSAPP_MESSAGE);
 
   return (
     <PushpinTearFooter

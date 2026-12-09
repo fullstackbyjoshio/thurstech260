@@ -427,7 +427,8 @@ const CSS =
   ".tpf-col li{list-style:none}" +
   ".tpf-col li a{display:flex;align-items:center;min-width:45px;min-height:45px;transition:transform .35s var(--ease),opacity .25s}" +
   ".tpf-col.l li a:hover{transform:translateX(4px)}.tpf-col.r li a:hover{transform:translateX(-4px)}" +
-  ".tpf-big{display:inline-flex;align-items:center;min-height:45px;margin-top:max(6px,1cqmin);font-size:max(26px,4.6cqmin);letter-spacing:-.025em;line-height:1;text-decoration:underline;text-decoration-thickness:max(1.5px,.04em);text-underline-offset:.12em;transition:text-underline-offset .35s var(--ease)}" +
+  ".tpf-big{display:inline-flex;align-items:center;min-height:45px;margin-top:max(6px,1cqmin);font-size:max(26px,4.6cqmin);letter-spacing:-.025em;line-height:1;color:transparent;-webkit-text-stroke:max(1.5px,.03em) var(--tpf-on-sheet);paint-order:stroke fill;text-decoration:underline;text-decoration-thickness:max(1.5px,.04em);text-underline-offset:.12em;transition:color .1s ease-out,text-underline-offset .35s var(--ease)}" +
+  ".tpf .tpf-big:hover,.tpf .tpf-big:focus-visible{color:var(--tpf-on-sheet)}" +
   ".tpf .tpf-big:hover{text-underline-offset:.22em}" +
   // pin
   ".tpf-pin{position:absolute;z-index:3;left:50%;top:64%;width:max(46px,9cqmin);height:max(92px,18cqmin);transform:translate(-50%,-100%);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}" +
@@ -441,8 +442,8 @@ const CSS =
   ".tpf-shadow::before{right:0;width:100%;height:24%;background:linear-gradient(90deg,transparent,rgba(9,22,48,.26) 60%,rgba(9,22,48,.42));filter:blur(2px)}" +
   ".tpf-shadow::after{left:-6%;width:60%;height:100%;background:radial-gradient(closest-side,rgba(9,22,48,.22),transparent);filter:blur(3px)}" +
   ".tpf:not(.s2) .tpf-pin{opacity:0;pointer-events:none}" +
-  ".tpf.s2 .tpf-drop{animation:tpf-drop .62s cubic-bezier(.5,0,.75,0) both}" +
-  ".tpf.s2 .tpf-shadow{animation:tpf-shade .62s cubic-bezier(.5,0,.75,0) both}" +
+  ".tpf.s2 .tpf-drop{animation:tpf-drop .4s cubic-bezier(.5,0,.75,0) both}" +
+  ".tpf.s2 .tpf-shadow{animation:tpf-shade .4s cubic-bezier(.5,0,.75,0) both}" +
   ".tpf-pin:hover .tpf-body{transform:translateY(-3%)}" +
   ".tpf-pin:hover .tpf-shadow{transform:rotate(16deg) translateX(-5%) scaleX(1.06)}" +
   ".tpf-pin[data-pin=lift] .tpf-body{transform:translateY(-22%) rotate(-10deg);transition-duration:.3s}" +
@@ -459,7 +460,7 @@ const CSS =
   ".tpf-bub b{font-weight:500;max-width:0;opacity:0;white-space:nowrap;transition:max-width .5s var(--ease),opacity .3s}" +
   ".tpf-bub:hover,.tpf-bub:focus-visible{padding:0 .8em}" +
   ".tpf-bub:hover b,.tpf-bub:focus-visible b{max-width:8em;opacity:1}" +
-  ".tpf-word{display:block;overflow:hidden;padding:0 .04em .14em;font-size:max(44px,min(12.4cqmin,16cqw));font-weight:500;letter-spacing:-.055em;line-height:.98;white-space:nowrap}" +
+  ".tpf-word{display:block;min-height:45px;overflow:hidden;padding:0 .04em .14em;font-size:max(32px,min(10cqmin,13cqw));font-weight:800;letter-spacing:-.055em;line-height:.98;white-space:nowrap}" +
   ".tpf-word span{display:block;position:relative;transition:transform 1s var(--ease) .5s}" +
   ".tpf-word span::after{content:'';position:absolute;left:.02em;right:.04em;bottom:-.02em;height:max(2px,.045em);background:currentColor;transform-origin:0 50%;transition:transform .9s var(--ease) 1.05s,height .3s var(--ease)}" +
   ".tpf:not(.s3) .tpf-word span{transform:translateY(125%);transition-delay:0s}" +
@@ -491,6 +492,7 @@ const CSS =
   "@keyframes tpf-dot{0%,60%,100%{transform:translateY(0);opacity:.55}30%{transform:translateY(-2.5px);opacity:1}}" +
   "@keyframes tpf-blink{0%{opacity:1}50%{opacity:.25}}" +
   "@keyframes tpf-ping{0%{transform:scale(1);opacity:.9}80%,100%{transform:scale(2.6);opacity:0}}" +
+  "@media (forced-colors:active){.tpf .tpf-big{color:LinkText;-webkit-text-stroke:0}}" +
   "@media (prefers-reduced-motion: reduce){.tpf *,.tpf *::before,.tpf *::after{animation:none!important;transition-duration:.01s!important;transition-delay:0s!important}}"
 
 function A({ href, className, label, children, style }: { href?: string; className?: string; label?: string; children: React.ReactNode; style?: React.CSSProperties }) {
@@ -704,15 +706,15 @@ export default function PushpinTearFooter({
       return
     }
     setStage(1)
-    later(() => setStage(2), 640)
+    later(() => setStage(2), 300)
     later(() => {
       setHit(true)
       setStage(3)
       s.mode = "intro"
       s.t0 = performance.now()
-      s.dur = 1550
+      s.dur = 800
       kick()
-    }, 1140)
+    }, 520)
     later(() => setHit(false), 1480)
   }, [visible, stage, still, s, kick])
 
@@ -775,7 +777,7 @@ export default function PushpinTearFooter({
       swap()
       s.mode = "morph"
       s.t0 = performance.now()
-      s.dur = 1150
+      s.dur = 700
       kick()
     }, 300)
     later(() => setPin("stab"), 1280)

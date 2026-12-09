@@ -357,8 +357,8 @@ const dropdownIsCurrent = (item: (typeof NAV)[number]) =>
   }
 
   .nav-columns-wide {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1rem;
+    grid-template-columns: repeat(2, minmax(15rem, 1fr));
+    gap: 2rem;
   }
 
   .nav-column {
@@ -431,16 +431,20 @@ const dropdownIsCurrent = (item: (typeof NAV)[number]) =>
   }
 
   .nav-entry-label {
+    overflow-wrap: anywhere;
     color: #0b2d50;
     font-size: 1rem;
     font-weight: 700;
     line-height: 1.25;
+    white-space: normal;
   }
 
   .nav-entry-description {
+    overflow-wrap: anywhere;
     color: #475569;
     font-size: 0.875rem;
     line-height: 1.25rem;
+    min-width: 0;
     white-space: normal;
   }
 
@@ -463,6 +467,17 @@ const dropdownIsCurrent = (item: (typeof NAV)[number]) =>
     .nav-trigger {
       padding-right: 1rem;
       padding-left: 1rem;
+    }
+  }
+
+  @media (max-width: 899.98px) {
+    .nav-panel-card {
+      max-height: calc(100svh - 6rem);
+      overflow-y: auto;
+    }
+
+    .nav-columns-wide {
+      grid-template-columns: minmax(0, 1fr);
     }
   }
 
