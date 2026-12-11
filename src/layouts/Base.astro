@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import SplashScreen from "../components/SplashScreen.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { SITE } from "../config/site";
@@ -46,6 +47,7 @@ const ld = [org, ...(crumbLd ? [crumbLd] : []), ...jsonLd];
     {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o).replace(/</g, "\\u003c")} />)}
   </head>
   <body class="flex min-h-screen flex-col">
+    <SplashScreen />
     <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:left-2 focus:top-2 focus:z-50 focus:rounded focus:bg-white focus:p-3">Skip to content</a>
     {!bare && <Header />}
     <main id="main" class="flex-1"><slot /></main>

@@ -1,0 +1,295 @@
+---
+import logoOutline from "../assets/logo-outline-interim.svg?raw";
+---
+
+<script is:inline>
+  (() => {
+    const root = document.documentElement;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (location.pathname !== "/" || location.hash || reducedMotion || (document.referrer && new URL(document.referrer).origin === location.origin)) return;
+    try {
+      if (sessionStorage.getItem("tt_splash")) return;
+    } catch {
+      // Storage is optional.
+    }
+
+    const scrollbarProbe = document.createElement("div");
+    scrollbarProbe.style.cssText = "position:absolute;top:-9999px;left:-9999px;width:100px;height:100px;overflow:scroll";
+    document.body.appendChild(scrollbarProbe);
+    const scrollbarWidth = scrollbarProbe.offsetWidth - scrollbarProbe.clientWidth;
+    scrollbarProbe.remove();
+
+    const previousScrollbarWidth = root.style.getPropertyValue("--splash-scrollbar-width");
+    const previousScrollbarPriority = root.style.getPropertyPriority("--splash-scrollbar-width");
+    root.style.setProperty("--splash-scrollbar-width", `${scrollbarWidth}px`);
+    root.classList.add("splash-on");
+    const started = performance.now();
+    const scrollX = window.scrollX;
+    const scrollY = window.scrollY;
+    const pageNodes = [];
+    let timedOut = false;
+    let loaded = document.readyState === "complete";
+    let overlay;
+    let counter;
+    let lastValue = -1;
+    let finishingAt = 0;
+    let exitingAt = 0;
+    let finished = false;
+
+    const timeout = window.setTimeout(() => {
+      timedOut = true;
+    }, 1400);
+    const onLoad = () => {
+      loaded = true;
+      window.clearTimeout(timeout);
+    };
+    const onKeydown = (event) => {
+      if (event.key === "Escape") finishNow();
+    };
+
+    function restorePage() {
+      pageNodes.forEach(([node, inert, ariaHidden]) => {
+        node.inert = inert;
+        if (ariaHidden === null) node.removeAttribute("aria-hidden");
+        else node.setAttribute("aria-hidden", ariaHidden);
+      });
+      root.classList.remove("splash-on");
+      if (previousScrollbarWidth) {
+        root.style.setProperty("--splash-scrollbar-width", previousScrollbarWidth, previousScrollbarPriority);
+      } else {
+        root.style.removeProperty("--splash-scrollbar-width");
+      }
+      window.scrollTo(scrollX, scrollY);
+      try {
+        sessionStorage.setItem("tt_splash", "1");
+      } catch {
+        // Storage is optional.
+      }
+      window.removeEventListener("load", onLoad);
+      document.removeEventListener("keydown", onKeydown);
+      window.clearTimeout(timeout);
+    }
+
+    function finishNow() {
+      if (finished) return;
+      finished = true;
+      if (counter) counter.textContent = "100";
+      if (overlay) {
+        overlay.style.setProperty("--p", "1");
+        overlay.remove();
+      }
+      restorePage();
+    }
+
+    window.addEventListener("load", onLoad, { once: true });
+    document.addEventListener("keydown", onKeydown);
+
+    function frame(now) {
+      if (finished) return;
+      overlay ||= document.querySelector(".splash-overlay");
+      if (!overlay) {
+        requestAnimationFrame(frame);
+        return;
+      }
+      if (!counter) {
+        counter = overlay.querySelector(".splash-counter");
+        overlay.querySelector(".splash-skip").addEventListener("click", finishNow);
+        [...document.body.children].forEach((node) => {
+          if (node === overlay || node.tagName === "SCRIPT") return;
+          pageNodes.push([node, node.inert, node.getAttribute("aria-hidden")]);
+          node.inert = true;
+          node.setAttribute("aria-hidden", "true");
+        });
+      }
+
+      const elapsed = now - started;
+      let progress;
+      if (elapsed < 600) {
+        progress = 0.9 * (1 - (1 - elapsed / 600) ** 3);
+      } else if (loaded || timedOut) {
+        finishingAt ||= now;
+        progress = 0.9 + 0.1 * Math.min(1, (now - finishingAt) / 180);
+      } else {
+        progress = 0.9;
+      }
+      overlay.style.setProperty("--p", String(progress));
+      const value = Math.round(progress * 100);
+      if (value !== lastValue) {
+        counter.textContent = String(value).padStart(3, "0");
+        lastValue = value;
+      }
+
+      if (progress === 1) {
+        if (!overlay.classList.contains("is-complete")) {
+          overlay.classList.add("is-complete");
+          finishingAt = now;
+        } else if (!exitingAt && now - finishingAt >= 270) {
+          overlay.classList.add("is-exiting");
+          exitingAt = now;
+        } else if (exitingAt && now - exitingAt >= 320) {
+          finished = true;
+          overlay.remove();
+          restorePage();
+          return;
+        }
+      }
+      requestAnimationFrame(frame);
+    }
+
+    requestAnimationFrame(frame);
+  })();
+</script>
+
+<div class="splash-overlay" role="status" aria-live="polite" aria-atomic="true" style="--p: 0">
+  <span class="splash-sr-only">Loading THURSTECH</span>
+  <button class="splash-skip" type="button">Skip</button>
+  <div class="splash-content">
+    <div class="splash-logo">
+      <div class="splash-outline" set:html={logoOutline} />
+      <img class="splash-real-logo" src="/brand/logo-icon.png" alt="" width="256" height="145" />
+    </div>
+    <span class="splash-counter" aria-hidden="true">000</span>
+    <span class="splash-caption" aria-hidden="true">THURSTECH</span>
+  </div>
+</div>
+
+<style>
+  :global(html.splash-on) {
+    overflow: hidden;
+  }
+
+  :global(html.splash-on body) {
+    padding-right: var(--splash-scrollbar-width, 0px);
+  }
+
+  .splash-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: none;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #0b2d50;
+    color: #fff;
+    transform: translateY(0);
+  }
+
+  :global(html.splash-on) .splash-overlay {
+    display: flex;
+  }
+
+  .splash-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .splash-logo {
+    position: relative;
+    width: min(62vw, 300px);
+    aspect-ratio: 680 / 386;
+  }
+
+  .splash-outline,
+  .splash-real-logo {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  :global(.splash-outline svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    fill: none;
+    stroke: #fff;
+    color: #fff;
+  }
+
+  :global(.splash-outline path) {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 5;
+    stroke-dasharray: 1;
+    stroke-dashoffset: calc(1 - var(--p));
+    vector-effect: non-scaling-stroke;
+  }
+
+  .splash-real-logo {
+    object-fit: contain;
+    opacity: 0;
+    transition: opacity 150ms linear;
+  }
+
+  .splash-counter {
+    display: block;
+    width: 3ch;
+    color: #fff;
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    font-size: 3.75rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.025em;
+    line-height: 1;
+    text-align: center;
+  }
+
+  .splash-caption {
+    color: #f47721;
+    font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.3em;
+  }
+
+  .splash-skip {
+    position: absolute;
+    top: max(0.75rem, env(safe-area-inset-top));
+    right: max(0.75rem, env(safe-area-inset-right));
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0.5rem;
+    color: rgb(255 255 255 / 80%);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .splash-sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .splash-overlay.is-complete .splash-real-logo {
+    opacity: 1;
+  }
+
+  .splash-overlay.is-complete .splash-outline {
+    opacity: 0;
+    transition: opacity 150ms linear;
+  }
+
+  .splash-overlay.is-exiting {
+    transform: translateY(-100%);
+    transition: transform 320ms ease-in-out;
+  }
+
+  @media (min-width: 768px) {
+    .splash-counter {
+      font-size: 4.5rem;
+    }
+  }
+</style>
