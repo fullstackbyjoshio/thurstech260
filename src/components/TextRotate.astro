@@ -1,0 +1,74 @@
+---
+interface Props {
+  texts: string[];
+  interval?: number;
+  stagger?: number;
+  staggerFrom?: "last" | "first";
+  pillClass?: string;
+  charClass?: string;
+}
+
+const {
+  texts,
+  interval = 2000,
+  stagger = 25,
+  staggerFrom = "last",
+  pillClass = "",
+  charClass = "",
+} = Astro.props;
+const words = texts.map((text) => Array.from(text));
+const maxStagger = Math.max(0, ...words.map((word) => (word.length - 1) * stagger));
+const cycleDuration = words.length * interval;
+const exitStart = Math.max(240, interval - 200 - maxStagger);
+const exitEnd = exitStart + 200;
+const enterEnd = 240;
+const toPercent = (ms: number) => `${(ms / cycleDuration) * 100}%`;
+const animationName = `text-rotate-${words.length}-${interval}-${stagger}`;
+const generatedStyles = words.length > 1
+  ? `
+    .${animationName} { display: inline-grid; vertical-align: baseline; align-items: center; }
+    .${animationName} .rot-clip { display: inline-flex; grid-area: 1 / 1; justify-content: center; overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; }
+    .${animationName} .rot-word { display: inline-flex; justify-content: center; white-space: nowrap; }
+    .${animationName} .rot-char { display: inline-block; animation-duration: ${cycleDuration}ms; animation-iteration-count: infinite; animation-fill-mode: both; animation-timing-function: linear; animation-delay: calc(var(--w) * ${interval}ms - 0ms + var(--c) * ${stagger}ms); }
+    @keyframes ${animationName}-first {
+      0%, ${toPercent(exitStart)} { opacity: 1; transform: translateY(0); animation-timing-function: cubic-bezier(.4, 0, 1, 1); }
+      ${toPercent(exitEnd)} { opacity: 0; transform: translateY(-120%); }
+      100% { opacity: 0; transform: translateY(100%); }
+    }
+    @keyframes ${animationName}-next {
+      0% { opacity: 0; transform: translateY(100%); animation-timing-function: cubic-bezier(.22, 1.25, .36, 1); }
+      ${toPercent(enterEnd)} { opacity: 1; transform: translateY(0); }
+      ${toPercent(exitStart)} { opacity: 1; transform: translateY(0); animation-timing-function: cubic-bezier(.4, 0, 1, 1); }
+      ${toPercent(exitEnd)} { opacity: 0; transform: translateY(-120%); }
+      100% { opacity: 0; transform: translateY(100%); }
+    }
+    .${animationName} .rot-char-first { animation-name: ${animationName}-first; }
+    .${animationName} .rot-char-next { animation-name: ${animationName}-next; }
+    @media (prefers-reduced-motion: reduce) {
+      .${animationName} .rot-char { animation: none; }
+      .${animationName} .rot-char-next { visibility: hidden; }
+      .${animationName} .rot-char-first { visibility: visible; opacity: 1; transform: none; }
+    }
+  `
+  : "";
+---
+<span class:list={["rotator", animationName, pillClass]} aria-hidden="true">
+  {words.map((characters, wordIndex) => (
+    <span class="rot-clip">
+      <span class="rot-word">
+        {characters.map((character, characterIndex) => {
+          const staggerIndex = staggerFrom === "last"
+            ? characters.length - 1 - characterIndex
+            : characterIndex;
+          return (
+            <span
+              class:list={["rot-char", wordIndex === 0 ? "rot-char-first" : "rot-char-next", charClass]}
+              style={`--w:${wordIndex};--c:${staggerIndex}`}
+            >{character}</span>
+          );
+        })}
+      </span>
+    </span>
+  ))}
+</span>
+{generatedStyles && <style set:html={generatedStyles} />}
