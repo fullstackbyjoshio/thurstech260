@@ -1,0 +1,641 @@
+THIS IS FOR THE TESTIMONIAL FOR THURSTECH
+
+
+You are given a task to integrate an existing React component in the codebase
+
+The codebase should support:
+- shadcn project structure  
+- Tailwind CSS
+- Typescript
+
+If it doesn't, provide instructions on how to setup project via shadcn CLI, install Tailwind or Typescript.
+
+Determine the default path for components and styles. 
+If default path for components is not /components/ui, provide instructions on why it's important to create this folder
+Copy-paste this component to /components/ui folder:
+```tsx
+stagger-testimonials.tsx
+"use client"
+
+import React, { useState, useEffect } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { cn } from '@/lib/utils';
+
+const SQRT_5000 = Math.sqrt(5000);
+
+const testimonials = [
+  {
+    tempId: 0,
+    testimonial: "My favorite solution in the market. We work 5x faster with COMPANY.",
+    by: "Alex, CEO at TechCorp",
+    imgSrc: "https://cdn.21st.dev/assets/mirror/f0/f02fed36023656a5b5df6f247c83c96c53bfa9db5b98085cdee93ffc938a5f37.jpg"
+  },
+  {
+    tempId: 1,
+    testimonial: "I'm confident my data is safe with COMPANY. I can't say that about other providers.",
+    by: "Dan, CTO at SecureNet",
+    imgSrc: "https://cdn.21st.dev/assets/mirror/5b/5b5b2f3487692d40f629010ea6448d150907f780d8c262c4ca194b7386115c2d.jpg"
+  },
+  {
+    tempId: 2,
+    testimonial: "I know it's cliche, but we were lost before we found COMPANY. Can't thank you guys enough!",
+    by: "Stephanie, COO at InnovateCo",
+    imgSrc: "https://cdn.21st.dev/assets/mirror/10/10e2bfa5446e5c116e269b649b5f5e0106d96643f0a903048f3a056e40c35cd8.jpg"
+  },
+  {
+    tempId: 3,
+    testimonial: "COMPANY's products make planning for the future seamless. Can't recommend them enough!",
+    by: "Marie, CFO at FuturePlanning",
+    imgSrc: "https://cdn.21st.dev/assets/mirror/fa/fae47bb0faba45d1e0696b6557ca36c551a738c7d6e3950e82bb69dd2f963a72.jpg"
+  },
+  {
+    tempId: 4,
+    testimonial: "If I could give 11 stars, I'd give 12.",
+    by: "Andre, Head of Design at CreativeSolutions",
+    imgSrc: "https://cdn.21st.dev/assets/mirror/4f/4fb45af36b546e069b72527fdf4d904855a2b11b301fa738c8bc4d235595c4df.jpg"
+  },
+  {
+    tempId: 5,
+    testimonial: "SO SO SO HAPPY WE FOUND YOU GUYS!!!! I'd bet you've saved me 100 hours so far.",
+    by: "Jeremy, Product Manager at TimeWise",
+    imgSrc: "https://cdn.21st.dev/assets/mirror/a4/a4dd47498f54944edb9cd8095fb751847193faac01d922bae494e68d0cf90f4f.jpg"
+  },
+  {
+    tempId: 6,
+    testimonial: "Took some convincing, but now that we're on COMPANY, we're never going back.",
+    by: "Pam, Marketing Director at BrandBuilders",
+    imgSrc: "https://cdn.21st.dev/assets/mirror/b2/b2cd3e4ad761fd9954c265df5f86090c4f17c388c07f78332e75edfd7420f66a.jpg"
+  },
+  {
+    tempId: 7,
+    testimonial: "I would be lost without COMPANY's in-depth analytics. The ROI is EASILY 100X for us.",
+    by: "Daniel, Data Scientist at AnalyticsPro",
+    imgSrc: "https://cdn.21st.dev/assets/mirror/9a/9a3f3f88dac2ceb807e98d4cbe99acc9813da6d0ce2859b1cf026747727e1667.jpg"
+  },
+  {
+    tempId: 8,
+    testimonial: "It's just the best. Period.",
+    by: "Fernando, UX Designer at UserFirst",
+    imgSrc: "https://cdn.21st.dev/assets/mirror/b7/b78f8c42f62ae61f6ebe5c4e79f3af27f49dc05c4f366d2be599d1e14318be86.jpg"
+  },
+  {
+    tempId: 9,
+    testimonial: "I switched 5 years ago and never looked back.",
+    by: "Andy, DevOps Engineer at CloudMasters",
+    imgSrc: "https://cdn.21st.dev/assets/mirror/45/45482403ecbfd4f326c4388ca63773a1fbe79376213456ae0f422eea1a94d589.jpg"
+  },
+  {
+    tempId: 10,
+    testimonial: "I've been searching for a solution like COMPANY for YEARS. So glad I finally found one!",
+    by: "Pete, Sales Director at RevenueRockets",
+    imgSrc: "https://cdn.21st.dev/assets/mirror/42/420c64d5e90b2ff05fc182e3d8c3df40076440cb684d927efed247855775ea9b.jpg"
+  },
+  {
+    tempId: 11,
+    testimonial: "It's so simple and intuitive, we got the team up to speed in 10 minutes.",
+    by: "Marina, HR Manager at TalentForge",
+    imgSrc: "https://cdn.21st.dev/assets/mirror/be/be1b67757a13dfec4386e8627236a7194c6bcfb07502dbd82f727f6ccac46bcd.jpg"
+  },
+  {
+    tempId: 12,
+    testimonial: "COMPANY's customer support is unparalleled. They're always there when we need them.",
+    by: "Olivia, Customer Success Manager at ClientCare",
+    imgSrc: "https://cdn.21st.dev/assets/mirror/b4/b48ca5758f41e9f512fa264f7fde87a13a6149e94230111e949268b4780279cc.jpg"
+  },
+  {
+    tempId: 13,
+    testimonial: "The efficiency gains we've seen since implementing COMPANY are off the charts!",
+    by: "Raj, Operations Manager at StreamlineSolutions",
+    imgSrc: "https://cdn.21st.dev/assets/mirror/84/84811a44ccc64660055b77ed641ae6617edb60314efcdbc945cb91fc27aed815.jpg"
+  },
+  {
+    tempId: 14,
+    testimonial: "COMPANY has revolutionized how we handle our workflow. It's a game-changer!",
+    by: "Lila, Workflow Specialist at ProcessPro",
+    imgSrc: "https://cdn.21st.dev/assets/mirror/f9/f99a76bee7ebb41a84ba63d00499ed81588a17e0f1bba07aa22d2c4e4d187a82.jpg"
+  },
+  {
+    tempId: 15,
+    testimonial: "The scalability of COMPANY's solution is impressive. It grows with our business seamlessly.",
+    by: "Trevor, Scaling Officer at GrowthGurus",
+    imgSrc: "https://cdn.21st.dev/assets/mirror/67/6734807085015478f70dc12be3669b8127939ec42f17aa6d995fe317d19971cc.jpg"
+  },
+  {
+    tempId: 16,
+    testimonial: "I appreciate how COMPANY continually innovates. They're always one step ahead.",
+    by: "Naomi, Innovation Lead at FutureTech",
+    imgSrc: "https://cdn.21st.dev/assets/mirror/fc/fc2eed941aa10f3a40167ab44dd42877152ec653470854dda5ffb04c048e05e6.jpg"
+  },
+  {
+    tempId: 17,
+    testimonial: "The ROI we've seen with COMPANY is incredible. It's paid for itself many times over.",
+    by: "Victor, Finance Analyst at ProfitPeak",
+    imgSrc: "https://cdn.21st.dev/assets/mirror/5e/5ee78465c1b6b6f94dcbf8dccba352fd9f4a3238557b93875887c55c72901927.jpg"
+  },
+  {
+    tempId: 18,
+    testimonial: "COMPANY's platform is so robust, yet easy to use. It's the perfect balance.",
+    by: "Yuki, Tech Lead at BalancedTech",
+    imgSrc: "https://cdn.21st.dev/assets/mirror/7e/7ee949310d79d96acce5be2c19f2e5b5b6f75e1c26e45a4cc3c38da71f83899c.jpg"
+  },
+  {
+    tempId: 19,
+    testimonial: "We've tried many solutions, but COMPANY stands out in terms of reliability and performance.",
+    by: "Zoe, Performance Manager at ReliableSystems",
+    imgSrc: "https://cdn.21st.dev/assets/mirror/90/90489abb7c7d9823bf203548ba1ed0ea5060abedcac65390a393c171f241eac7.jpg"
+  }
+];
+
+interface TestimonialCardProps {
+  position: number;
+  testimonial: typeof testimonials[0];
+  handleMove: (steps: number) => void;
+  cardSize: number;
+}
+
+const TestimonialCard: React.FC<TestimonialCardProps> = ({ 
+  position, 
+  testimonial, 
+  handleMove, 
+  cardSize 
+}) => {
+  const isCenter = position === 0;
+
+  return (
+    <div
+      onClick={() => handleMove(position)}
+      className={cn(
+        "absolute left-1/2 top-1/2 cursor-pointer border-2 p-8 transition-all duration-500 ease-in-out",
+        isCenter 
+          ? "z-10 bg-primary text-primary-foreground border-primary" 
+          : "z-0 bg-card text-card-foreground border-border hover:border-primary/50"
+      )}
+      style={{
+        width: cardSize,
+        height: cardSize,
+        clipPath: `polygon(50px 0%, calc(100% - 50px) 0%, 100% 50px, 100% 100%, calc(100% - 50px) 100%, 50px 100%, 0 100%, 0 0)`,
+        transform: `
+          translate(-50%, -50%) 
+          translateX(${(cardSize / 1.5) * position}px)
+          translateY(${isCenter ? -65 : position % 2 ? 15 : -15}px)
+          rotate(${isCenter ? 0 : position % 2 ? 2.5 : -2.5}deg)
+        `,
+        boxShadow: isCenter ? "0px 8px 0px 4px hsl(var(--border))" : "0px 0px 0px 0px transparent"
+      }}
+    >
+      <span
+        className="absolute block origin-top-right rotate-45 bg-border"
+        style={{
+          right: -2,
+          top: 48,
+          width: SQRT_5000,
+          height: 2
+        }}
+      />
+      <img
+        src={testimonial.imgSrc}
+        alt={`${testimonial.by.split(',')[0]}`}
+        className="mb-4 h-14 w-12 bg-muted object-cover object-top"
+        style={{
+          boxShadow: "3px 3px 0px hsl(var(--background))"
+        }}
+      />
+      <h3 className={cn(
+        "text-base sm:text-xl font-medium",
+        isCenter ? "text-primary-foreground" : "text-foreground"
+      )}>
+        "{testimonial.testimonial}"
+      </h3>
+      <p className={cn(
+        "absolute bottom-8 left-8 right-8 mt-2 text-sm italic",
+        isCenter ? "text-primary-foreground/80" : "text-muted-foreground"
+      )}>
+        - {testimonial.by}
+      </p>
+    </div>
+  );
+};
+
+export const StaggerTestimonials: React.FC = () => {
+  const [cardSize, setCardSize] = useState(365);
+  const [testimonialsList, setTestimonialsList] = useState(testimonials);
+
+  const handleMove = (steps: number) => {
+    const newList = [...testimonialsList];
+    if (steps > 0) {
+      for (let i = steps; i > 0; i--) {
+        const item = newList.shift();
+        if (!item) return;
+        newList.push({ ...item, tempId: Math.random() });
+      }
+    } else {
+      for (let i = steps; i < 0; i++) {
+        const item = newList.pop();
+        if (!item) return;
+        newList.unshift({ ...item, tempId: Math.random() });
+      }
+    }
+    setTestimonialsList(newList);
+  };
+
+  useEffect(() => {
+    const updateSize = () => {
+      const { matches } = window.matchMedia("(min-width: 640px)");
+      setCardSize(matches ? 365 : 290);
+    };
+
+    updateSize();
+    window.addEventListener("resize", updateSize);
+    return () => window.removeEventListener("resize", updateSize);
+  }, []);
+
+  return (
+    <div
+      className="relative w-full overflow-hidden bg-muted/30"
+      style={{ height: 600 }}
+    >
+      {testimonialsList.map((testimonial, index) => {
+        const position = testimonialsList.length % 2
+          ? index - (testimonialsList.length + 1) / 2
+          : index - testimonialsList.length / 2;
+        return (
+          <TestimonialCard
+            key={testimonial.tempId}
+            testimonial={testimonial}
+            handleMove={handleMove}
+            position={position}
+            cardSize={cardSize}
+          />
+        );
+      })}
+      <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-2">
+        <button
+          onClick={() => handleMove(-1)}
+          className={cn(
+            "flex h-14 w-14 items-center justify-center text-2xl transition-colors",
+            "bg-background border-2 border-border hover:bg-primary hover:text-primary-foreground",
+            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          )}
+          aria-label="Previous testimonial"
+        >
+          <ChevronLeft />
+        </button>
+        <button
+          onClick={() => handleMove(1)}
+          className={cn(
+            "flex h-14 w-14 items-center justify-center text-2xl transition-colors",
+            "bg-background border-2 border-border hover:bg-primary hover:text-primary-foreground",
+            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          )}
+          aria-label="Next testimonial"
+        >
+          <ChevronRight />
+        </button>
+      </div>
+    </div>
+  );
+};
+
+demo.tsx
+import { StaggerTestimonials } from "@/components/ui/stagger-testimonials";
+
+const DemoOne = () => {
+  return (
+    <div className="flex w-full h-screen justify-center items-center">
+      <StaggerTestimonials />
+    </div>
+  );
+};
+
+export { DemoOne };
+
+```
+
+Install NPM dependencies:
+```bash
+lucide-react
+```
+
+Implementation Guidelines
+ 1. Analyze the component structure and identify all required dependencies
+ 2. Review the component's argumens and state
+ 3. Identify any required context providers or hooks and install them
+ 4. Questions to Ask
+ - What data/props will be passed to this component?
+ - Are there any specific state management requirements?
+ - Are there any required assets (images, icons, etc.)?
+ - What is the expected responsive behavior?
+ - What is the best place to use this component in the app?
+
+Steps to integrate
+ 0. Copy paste all the code above in the correct directories
+ 1. Install external dependencies
+ 2. Fill image assets with Unsplash stock images you know exist
+ 3. Use lucide-react icons for svgs or logos if component requires them
+
+
+
+
+
+
+
+"use client"
+
+import React, { useState, useEffect } from 'react';
+import { ChevronLeft, ChevronRight } from 'lucide-react';
+import { cn } from '@/lib/utils';
+
+const SQRT_5000 = Math.sqrt(5000);
+
+const testimonials = [
+  {
+    tempId: 0,
+    testimonial: "My favorite solution in the market. We work 5x faster with COMPANY.",
+    by: "Alex, CEO at TechCorp",
+    imgSrc: "https://cdn.21st.dev/assets/mirror/f0/f02fed36023656a5b5df6f247c83c96c53bfa9db5b98085cdee93ffc938a5f37.jpg"
+  },
+  {
+    tempId: 1,
+    testimonial: "I'm confident my data is safe with COMPANY. I can't say that about other providers.",
+    by: "Dan, CTO at SecureNet",
+    imgSrc: "https://cdn.21st.dev/assets/mirror/5b/5b5b2f3487692d40f629010ea6448d150907f780d8c262c4ca194b7386115c2d.jpg"
+  },
+  {
+    tempId: 2,
+    testimonial: "I know it's cliche, but we were lost before we found COMPANY. Can't thank you guys enough!",
+    by: "Stephanie, COO at InnovateCo",
+    imgSrc: "https://cdn.21st.dev/assets/mirror/10/10e2bfa5446e5c116e269b649b5f5e0106d96643f0a903048f3a056e40c35cd8.jpg"
+  },
+  {
+    tempId: 3,
+    testimonial: "COMPANY's products make planning for the future seamless. Can't recommend them enough!",
+    by: "Marie, CFO at FuturePlanning",
+    imgSrc: "https://cdn.21st.dev/assets/mirror/fa/fae47bb0faba45d1e0696b6557ca36c551a738c7d6e3950e82bb69dd2f963a72.jpg"
+  },
+  {
+    tempId: 4,
+    testimonial: "If I could give 11 stars, I'd give 12.",
+    by: "Andre, Head of Design at CreativeSolutions",
+    imgSrc: "https://cdn.21st.dev/assets/mirror/4f/4fb45af36b546e069b72527fdf4d904855a2b11b301fa738c8bc4d235595c4df.jpg"
+  },
+  {
+    tempId: 5,
+    testimonial: "SO SO SO HAPPY WE FOUND YOU GUYS!!!! I'd bet you've saved me 100 hours so far.",
+    by: "Jeremy, Product Manager at TimeWise",
+    imgSrc: "https://cdn.21st.dev/assets/mirror/a4/a4dd47498f54944edb9cd8095fb751847193faac01d922bae494e68d0cf90f4f.jpg"
+  },
+  {
+    tempId: 6,
+    testimonial: "Took some convincing, but now that we're on COMPANY, we're never going back.",
+    by: "Pam, Marketing Director at BrandBuilders",
+    imgSrc: "https://cdn.21st.dev/assets/mirror/b2/b2cd3e4ad761fd9954c265df5f86090c4f17c388c07f78332e75edfd7420f66a.jpg"
+  },
+  {
+    tempId: 7,
+    testimonial: "I would be lost without COMPANY's in-depth analytics. The ROI is EASILY 100X for us.",
+    by: "Daniel, Data Scientist at AnalyticsPro",
+    imgSrc: "https://cdn.21st.dev/assets/mirror/9a/9a3f3f88dac2ceb807e98d4cbe99acc9813da6d0ce2859b1cf026747727e1667.jpg"
+  },
+  {
+    tempId: 8,
+    testimonial: "It's just the best. Period.",
+    by: "Fernando, UX Designer at UserFirst",
+    imgSrc: "https://cdn.21st.dev/assets/mirror/b7/b78f8c42f62ae61f6ebe5c4e79f3af27f49dc05c4f366d2be599d1e14318be86.jpg"
+  },
+  {
+    tempId: 9,
+    testimonial: "I switched 5 years ago and never looked back.",
+    by: "Andy, DevOps Engineer at CloudMasters",
+    imgSrc: "https://cdn.21st.dev/assets/mirror/45/45482403ecbfd4f326c4388ca63773a1fbe79376213456ae0f422eea1a94d589.jpg"
+  },
+  {
+    tempId: 10,
+    testimonial: "I've been searching for a solution like COMPANY for YEARS. So glad I finally found one!",
+    by: "Pete, Sales Director at RevenueRockets",
+    imgSrc: "https://cdn.21st.dev/assets/mirror/42/420c64d5e90b2ff05fc182e3d8c3df40076440cb684d927efed247855775ea9b.jpg"
+  },
+  {
+    tempId: 11,
+    testimonial: "It's so simple and intuitive, we got the team up to speed in 10 minutes.",
+    by: "Marina, HR Manager at TalentForge",
+    imgSrc: "https://cdn.21st.dev/assets/mirror/be/be1b67757a13dfec4386e8627236a7194c6bcfb07502dbd82f727f6ccac46bcd.jpg"
+  },
+  {
+    tempId: 12,
+    testimonial: "COMPANY's customer support is unparalleled. They're always there when we need them.",
+    by: "Olivia, Customer Success Manager at ClientCare",
+    imgSrc: "https://cdn.21st.dev/assets/mirror/b4/b48ca5758f41e9f512fa264f7fde87a13a6149e94230111e949268b4780279cc.jpg"
+  },
+  {
+    tempId: 13,
+    testimonial: "The efficiency gains we've seen since implementing COMPANY are off the charts!",
+    by: "Raj, Operations Manager at StreamlineSolutions",
+    imgSrc: "https://cdn.21st.dev/assets/mirror/84/84811a44ccc64660055b77ed641ae6617edb60314efcdbc945cb91fc27aed815.jpg"
+  },
+  {
+    tempId: 14,
+    testimonial: "COMPANY has revolutionized how we handle our workflow. It's a game-changer!",
+    by: "Lila, Workflow Specialist at ProcessPro",
+    imgSrc: "https://cdn.21st.dev/assets/mirror/f9/f99a76bee7ebb41a84ba63d00499ed81588a17e0f1bba07aa22d2c4e4d187a82.jpg"
+  },
+  {
+    tempId: 15,
+    testimonial: "The scalability of COMPANY's solution is impressive. It grows with our business seamlessly.",
+    by: "Trevor, Scaling Officer at GrowthGurus",
+    imgSrc: "https://cdn.21st.dev/assets/mirror/67/6734807085015478f70dc12be3669b8127939ec42f17aa6d995fe317d19971cc.jpg"
+  },
+  {
+    tempId: 16,
+    testimonial: "I appreciate how COMPANY continually innovates. They're always one step ahead.",
+    by: "Naomi, Innovation Lead at FutureTech",
+    imgSrc: "https://cdn.21st.dev/assets/mirror/fc/fc2eed941aa10f3a40167ab44dd42877152ec653470854dda5ffb04c048e05e6.jpg"
+  },
+  {
+    tempId: 17,
+    testimonial: "The ROI we've seen with COMPANY is incredible. It's paid for itself many times over.",
+    by: "Victor, Finance Analyst at ProfitPeak",
+    imgSrc: "https://cdn.21st.dev/assets/mirror/5e/5ee78465c1b6b6f94dcbf8dccba352fd9f4a3238557b93875887c55c72901927.jpg"
+  },
+  {
+    tempId: 18,
+    testimonial: "COMPANY's platform is so robust, yet easy to use. It's the perfect balance.",
+    by: "Yuki, Tech Lead at BalancedTech",
+    imgSrc: "https://cdn.21st.dev/assets/mirror/7e/7ee949310d79d96acce5be2c19f2e5b5b6f75e1c26e45a4cc3c38da71f83899c.jpg"
+  },
+  {
+    tempId: 19,
+    testimonial: "We've tried many solutions, but COMPANY stands out in terms of reliability and performance.",
+    by: "Zoe, Performance Manager at ReliableSystems",
+    imgSrc: "https://cdn.21st.dev/assets/mirror/90/90489abb7c7d9823bf203548ba1ed0ea5060abedcac65390a393c171f241eac7.jpg"
+  }
+];
+
+interface TestimonialCardProps {
+  position: number;
+  testimonial: typeof testimonials[0];
+  handleMove: (steps: number) => void;
+  cardSize: number;
+}
+
+const TestimonialCard: React.FC<TestimonialCardProps> = ({ 
+  position, 
+  testimonial, 
+  handleMove, 
+  cardSize 
+}) => {
+  const isCenter = position === 0;
+
+  return (
+    <div
+      onClick={() => handleMove(position)}
+      className={cn(
+        "absolute left-1/2 top-1/2 cursor-pointer border-2 p-8 transition-all duration-500 ease-in-out",
+        isCenter 
+          ? "z-10 bg-primary text-primary-foreground border-primary" 
+          : "z-0 bg-card text-card-foreground border-border hover:border-primary/50"
+      )}
+      style={{
+        width: cardSize,
+        height: cardSize,
+        clipPath: `polygon(50px 0%, calc(100% - 50px) 0%, 100% 50px, 100% 100%, calc(100% - 50px) 100%, 50px 100%, 0 100%, 0 0)`,
+        transform: `
+          translate(-50%, -50%) 
+          translateX(${(cardSize / 1.5) * position}px)
+          translateY(${isCenter ? -65 : position % 2 ? 15 : -15}px)
+          rotate(${isCenter ? 0 : position % 2 ? 2.5 : -2.5}deg)
+        `,
+        boxShadow: isCenter ? "0px 8px 0px 4px hsl(var(--border))" : "0px 0px 0px 0px transparent"
+      }}
+    >
+      <span
+        className="absolute block origin-top-right rotate-45 bg-border"
+        style={{
+          right: -2,
+          top: 48,
+          width: SQRT_5000,
+          height: 2
+        }}
+      />
+      <img
+        src={testimonial.imgSrc}
+        alt={`${testimonial.by.split(',')[0]}`}
+        className="mb-4 h-14 w-12 bg-muted object-cover object-top"
+        style={{
+          boxShadow: "3px 3px 0px hsl(var(--background))"
+        }}
+      />
+      <h3 className={cn(
+        "text-base sm:text-xl font-medium",
+        isCenter ? "text-primary-foreground" : "text-foreground"
+      )}>
+        "{testimonial.testimonial}"
+      </h3>
+      <p className={cn(
+        "absolute bottom-8 left-8 right-8 mt-2 text-sm italic",
+        isCenter ? "text-primary-foreground/80" : "text-muted-foreground"
+      )}>
+        - {testimonial.by}
+      </p>
+    </div>
+  );
+};
+
+export const StaggerTestimonials: React.FC = () => {
+  const [cardSize, setCardSize] = useState(365);
+  const [testimonialsList, setTestimonialsList] = useState(testimonials);
+
+  const handleMove = (steps: number) => {
+    const newList = [...testimonialsList];
+    if (steps > 0) {
+      for (let i = steps; i > 0; i--) {
+        const item = newList.shift();
+        if (!item) return;
+        newList.push({ ...item, tempId: Math.random() });
+      }
+    } else {
+      for (let i = steps; i < 0; i++) {
+        const item = newList.pop();
+        if (!item) return;
+        newList.unshift({ ...item, tempId: Math.random() });
+      }
+    }
+    setTestimonialsList(newList);
+  };
+
+  useEffect(() => {
+    const updateSize = () => {
+      const { matches } = window.matchMedia("(min-width: 640px)");
+      setCardSize(matches ? 365 : 290);
+    };
+
+    updateSize();
+    window.addEventListener("resize", updateSize);
+    return () => window.removeEventListener("resize", updateSize);
+  }, []);
+
+  return (
+    <div
+      className="relative w-full overflow-hidden bg-muted/30"
+      style={{ height: 600 }}
+    >
+      {testimonialsList.map((testimonial, index) => {
+        const position = testimonialsList.length % 2
+          ? index - (testimonialsList.length + 1) / 2
+          : index - testimonialsList.length / 2;
+        return (
+          <TestimonialCard
+            key={testimonial.tempId}
+            testimonial={testimonial}
+            handleMove={handleMove}
+            position={position}
+            cardSize={cardSize}
+          />
+        );
+      })}
+      <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-2">
+        <button
+          onClick={() => handleMove(-1)}
+          className={cn(
+            "flex h-14 w-14 items-center justify-center text-2xl transition-colors",
+            "bg-background border-2 border-border hover:bg-primary hover:text-primary-foreground",
+            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          )}
+          aria-label="Previous testimonial"
+        >
+          <ChevronLeft />
+        </button>
+        <button
+          onClick={() => handleMove(1)}
+          className={cn(
+            "flex h-14 w-14 items-center justify-center text-2xl transition-colors",
+            "bg-background border-2 border-border hover:bg-primary hover:text-primary-foreground",
+            "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          )}
+          aria-label="Next testimonial"
+        >
+          <ChevronRight />
+        </button>
+      </div>
+    </div>
+  );
+};
+
+
+
+
+
+
+
+
+
+import { StaggerTestimonials } from "@/components/ui/stagger-testimonials";
+
+const DemoOne = () => {
+  return (
+    <div className="flex w-full h-screen justify-center items-center">
+      <StaggerTestimonials />
+    </div>
+  );
+};
+
+export { DemoOne };
