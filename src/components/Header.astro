@@ -25,6 +25,37 @@ import { SITE } from "../config/site";
 </header>
 
 <style>
+  @media (max-width: 380px) {
+    header > .container-page {
+      flex-wrap: wrap;
+      padding-block: 0.25rem;
+    }
+
+    header > .container-page > a {
+      flex: 1 1 100%;
+      min-width: 0;
+    }
+
+    header > .container-page > a > img {
+      height: 1.75rem;
+    }
+
+    header > .container-page > a > span {
+      font-size: clamp(0.875rem, 5vw, 1.25rem);
+      overflow-wrap: anywhere;
+    }
+
+    .header-actions {
+      flex: 1 1 100%;
+      justify-content: flex-end;
+      min-width: 0;
+    }
+
+    .header-actions details nav {
+      width: min(14rem, calc(100vw - 2rem));
+    }
+  }
+
   @media (min-width: 768px) and (max-width: 1023.98px) {
     .header-actions :global(astro-island[component-url*="EnquiryCart"] button > span.hidden) {
       display: none;

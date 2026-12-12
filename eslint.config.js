@@ -4,7 +4,7 @@ import astro from "eslint-plugin-astro";
 import globals from "globals";
 
 export default [
-  { ignores: ["dist", ".astro", "node_modules", "supabase/functions/submit-enquiry"] },
+  { ignores: ["dist", ".astro", ".wrangler", "node_modules", "supabase/functions/submit-enquiry"] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
   ...astro.configs.recommended,

@@ -29,13 +29,26 @@ const services = [
   <HomeHero />
   <section class="container-page py-10">
     <div class="grid gap-4 md:grid-cols-3">
-      {services.map(([t, d, h]) => <a href={h} class="rounded-xl border border-slate-200 p-5 hover:bg-sky"><h2 class="text-xl">{t}</h2><p class="mt-1">{d}</p></a>)}
+      {services.map(([t, d, h]) => <a href={h} class="min-w-0 break-words rounded-xl border border-slate-200 p-5 hover:bg-sky"><h2 class="text-xl">{t}</h2><p class="mt-1">{d}</p></a>)}
     </div>
   </section>
   {categories.length > 0 && <section class="container-page pb-4"><h2 class="mb-3">Shop by category</h2>
     <div class="flex flex-wrap gap-2">{categories.map((c) => <a class="btn btn-outline" href={`/products/?category=${c.slug}`}>{c.name}</a>)}</div></section>}
   {products.length > 0 && <section class="container-page py-8"><h2 class="mb-4">Featured products</h2>
     <div class="grid grid-cols-1 gap-4 min-[380px]:grid-cols-2 lg:grid-cols-4">{products.map((p) => <ProductCard p={p} />)}</div></section>}
-  <section class="container-page py-8"><div class="rounded-xl bg-sky p-6"><h2>Need help choosing?</h2><p class="mt-1">Talk to our team.</p>
+  <section class="container-page py-8"><div class="help-card rounded-xl bg-sky p-6"><h2>Need help choosing?</h2><p class="mt-1">Talk to our team.</p>
     <div class="mt-4 flex flex-wrap gap-3"><a class="btn btn-brand" href={waLink()} target="_blank" rel="noopener">WhatsApp us</a><a class="btn btn-outline" href={`tel:${SITE.phones[0].tel}`}>Call {SITE.phones[0].display}</a></div></div></section>
 </Base>
+
+<style>
+  .help-card,
+  .help-card h2,
+  .help-card .btn {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .help-card .btn {
+    white-space: normal;
+  }
+</style>

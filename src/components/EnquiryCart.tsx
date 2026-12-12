@@ -89,7 +89,7 @@ export default function EnquiryCart() {
         <span className="ml-1 min-w-[1.5rem] rounded-full bg-accent px-1.5 text-center text-sm font-bold text-navy">{count}</span>
       </button>
 
-      <div className={`fixed inset-0 z-50 ${cart.open ? "" : "pointer-events-none"}`} aria-hidden={!cart.open}>
+      <div className={`fixed inset-0 z-50 overflow-x-clip ${cart.open ? "" : "pointer-events-none"}`} aria-hidden={!cart.open}>
         <div className={`absolute inset-0 bg-navy/60 transition-opacity duration-200 ${cart.open ? "opacity-100" : "opacity-0"}`} onClick={closeCart} />
         <div ref={dialogRef} tabIndex={-1} role="dialog" aria-modal="true" aria-label="Enquiry cart"
           className={`absolute right-0 top-0 flex h-full w-full max-w-md flex-col bg-white shadow-xl outline-none transition-transform duration-200 ${cart.open ? "translate-x-0" : "translate-x-full"}`}>

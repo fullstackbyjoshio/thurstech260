@@ -1,21 +1,277 @@
 ---
-import { SITE } from "../config/site";
-import SiteFooter from "./SiteFooter";
+import { Picture } from "astro:assets";
+import footerLogo from "../assets/footer-logo.png";
+import { SITE, waLink } from "../config/site";
+
+const year = new Date().getFullYear();
+const whatsappMessage =
+  "Hello THURSTECH, I love your website and I'd like a quotation for my installation. How can I get one?";
 ---
-<SiteFooter client:visible />
-<noscript>
-  <section style="background:#1557A6;color:#FFFFFF;padding:2rem 1rem;text-align:center">
-    <p style="margin:0 0 .5rem;font-weight:700">{SITE.legalName} · {SITE.rc}</p>
-    <p style="margin:.5rem 0">
-      {SITE.phones.map((phone) => <a style="color:#FFFFFF;margin:0 .5rem;text-decoration:underline" href={`tel:${phone.tel}`}>{phone.display}</a>)}
+
+<footer class="site-footer">
+  <div class="footer-main">
+    <div class="footer-content">
+      <p class="footer-brand">{SITE.name}</p>
+      <p class="footer-slogan">{SITE.slogan}</p>
+      <p class="footer-description">
+        Air conditioning, HVAC and electronics: sales, installation, repairs and maintenance.
+      </p>
+
+      <nav class="footer-nav" aria-label="Footer">
+        <a href="/contact/">Contact Us</a>
+        <a href="/privacy-policy/">Privacy Policy</a>
+        <a href="/terms/">Terms &amp; Conditions</a>
+        <a href={waLink(whatsappMessage)} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </nav>
+
+      <address class="footer-contact" aria-label="Contact details">
+        {SITE.phones.map((phone) => <a href={`tel:${phone.tel}`}>{phone.display}</a>)}
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      </address>
+
+      <p class="footer-watermark" aria-hidden="true">{SITE.name}</p>
+
+      <a class="footer-logo" href="/" aria-label="THURSTECH home">
+        <Picture
+          src={footerLogo}
+          alt="THURSTECH logo"
+          width={240}
+          height={136}
+          formats={["avif", "webp"]}
+          fallbackFormat="png"
+          loading="lazy"
+          decoding="async"
+          class="footer-logo-image"
+        />
+      </a>
+    </div>
+    <div class="footer-divider" aria-hidden="true"></div>
+  </div>
+
+  <div class="footer-bottom">
+    <p class="footer-legal">
+      <span>© {year} {SITE.legalName}. All rights reserved.</span>
+      <span aria-hidden="true">·</span>
+      <span>{SITE.rc}</span>
     </p>
-    <p style="margin:.5rem 0"><a style="color:#FFFFFF;text-decoration:underline" href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
-    <p style="margin:.5rem 0">
-      <a style="color:#FFFFFF;margin:0 .5rem;text-decoration:underline" href="/privacy-policy/">Privacy</a>
-      <a style="color:#FFFFFF;margin:0 .5rem;text-decoration:underline" href="/terms/">Terms</a>
+    <p class="footer-credit">
+      Website by
+      <a href="https://fullstackbyjosh.io" target="_blank" rel="noopener noreferrer">fullstackbyjosh.io</a>
+      · powered by JCL STUDIO
     </p>
-    <p style="margin:1rem 0 0">
-      Website by <a style="color:#FFFFFF;text-decoration:underline" href="https://fullstackbyjosh.io" target="_blank" rel="noopener noreferrer">fullstackbyjosh.io</a> · powered by JCL STUDIO
-    </p>
-  </section>
-</noscript>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    color: #fff;
+    background: #f4f6f9;
+  }
+
+  .footer-main {
+    background: linear-gradient(155deg, #1557a6 0%, #0b2d50 100%);
+  }
+
+  .footer-content {
+    display: flex;
+    width: min(100% - 2rem, 72rem);
+    flex-direction: column;
+    align-items: center;
+    margin-inline: auto;
+    padding-block: clamp(2.5rem, 8vw, 4.5rem) 2rem;
+    text-align: center;
+  }
+
+  .footer-brand,
+  .footer-slogan,
+  .footer-description,
+  .footer-watermark,
+  .footer-legal,
+  .footer-credit {
+    margin: 0;
+  }
+
+  .footer-brand {
+    max-width: 100%;
+    font-size: clamp(1rem, 7vw, 2.25rem);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+  }
+
+  .footer-slogan {
+    margin-top: 0.5rem;
+    font-size: 0.875rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .footer-description {
+    max-width: 38rem;
+    margin-top: 0.75rem;
+    color: #f4f6f9;
+    font-size: 1rem;
+    line-height: 1.6;
+    text-wrap: balance;
+  }
+
+  .footer-nav,
+  .footer-contact {
+    display: flex;
+    max-width: 100%;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .footer-nav a,
+  .footer-contact a,
+  .footer-credit a {
+    display: inline-flex;
+    min-width: 44px;
+    min-height: 46px;
+    align-items: center;
+    justify-content: center;
+    padding: 0.5rem;
+    border-radius: 0.375rem;
+    color: inherit;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    text-align: center;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+    overflow-wrap: anywhere;
+    transition: color 150ms ease;
+  }
+
+  .footer-nav a:hover,
+  .footer-contact a:hover,
+  .footer-credit a:hover {
+    color: #e9f2fc;
+  }
+
+  .footer-nav a:focus-visible,
+  .footer-contact a:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+
+  .footer-contact {
+    max-width: 42rem;
+    margin: 0.5rem 0 0;
+    font-style: normal;
+  }
+
+  .footer-watermark {
+    max-width: 100%;
+    margin-top: 1rem;
+    color: rgb(255 255 255 / 12%);
+    font-size: clamp(1rem, 10vw, 8rem);
+    font-weight: 800;
+    letter-spacing: -0.06em;
+    line-height: 1;
+    overflow-wrap: anywhere;
+  }
+
+  .footer-logo {
+    display: grid;
+    width: 8rem;
+    min-height: 5.5rem;
+    place-items: center;
+    margin-top: 1.25rem;
+    padding: 0.75rem;
+    border: 1px solid #d3dce8;
+    border-radius: 1rem;
+    background: #fff;
+    box-shadow: 0 3px 12px rgb(11 45 80 / 14%);
+  }
+
+  .footer-logo:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 3px;
+  }
+
+  .footer-logo-image {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .footer-divider {
+    width: min(100% - 2rem, 72rem);
+    height: 1px;
+    margin-inline: auto;
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 70%), transparent);
+  }
+
+  .footer-bottom {
+    display: flex;
+    width: min(100% - 2rem, 72rem);
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem 1rem;
+    margin-inline: auto;
+    padding-block: 0.75rem calc(0.75rem + env(safe-area-inset-bottom, 0px));
+    color: #0b2d50;
+    text-align: center;
+  }
+
+  .footer-legal,
+  .footer-credit {
+    font-size: 0.875rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .footer-legal {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem 0.5rem;
+  }
+
+  .footer-credit {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 0 0.25rem;
+  }
+
+  .footer-credit a {
+    color: #1557a6;
+  }
+
+  .footer-credit a:hover {
+    color: #0b2d50;
+  }
+
+  .footer-credit a:focus-visible {
+    outline: 2px solid #1557a6;
+    outline-offset: 2px;
+  }
+
+  @media (min-width: 48rem) {
+    .footer-content {
+      padding-bottom: 2.5rem;
+    }
+
+    .footer-bottom {
+      justify-content: space-between;
+      text-align: left;
+    }
+
+    .footer-legal,
+    .footer-credit {
+      justify-content: flex-start;
+    }
+  }
+</style>
