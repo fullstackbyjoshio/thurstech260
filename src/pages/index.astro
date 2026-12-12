@@ -3,18 +3,23 @@ export const prerender = false;
 import Base from "../layouts/Base.astro";
 import ProductCard from "../components/ProductCard.astro";
 import HomeHero from "../components/HomeHero.astro";
+import WhatWeDo from "../components/home/WhatWeDo.astro";
+import ShopByCategory from "../components/home/ShopByCategory.astro";
+import WhyChoose from "../components/home/WhyChoose.astro";
+import HowItWorks from "../components/home/HowItWorks.astro";
+import ServiceArea from "../components/home/ServiceArea.astro";
+import CustomerFeedback from "../components/home/CustomerFeedback.astro";
+import Faq from "../components/home/Faq.astro";
+import FinalCta from "../components/home/FinalCta.astro";
 import { hero } from "../config/hero";
-import { listProducts, listCategories } from "../lib/catalog";
-import { SITE, waLink } from "../config/site";
+import { homeCopy } from "../config/home";
+import { listProducts } from "../lib/catalog";
+import { SITE } from "../config/site";
 Astro.response.headers.set("Cache-Control", "public, max-age=60, s-maxage=300, stale-while-revalidate=600");
-const [{ products }, categories] = await Promise.all([listProducts({ featured: true, limit: 8 }), listCategories()]);
+const { products } = await listProducts({ featured: true, limit: 8 });
+const displayProducts = products.filter((product) => !product.name.startsWith("[SAMPLE]") && product.product_images.length > 0);
 const site = Astro.site!.origin;
 const websiteLd = { "@context": "https://schema.org", "@type": "WebSite", name: SITE.name, url: site };
-const services = [
-  ["Sell", "HVAC equipment and electronics from multiple manufacturers.", "/products/"],
-  ["Install", "Installation and commissioning for homes, businesses and industry.", "/services/"],
-  ["Service", "Repairs, troubleshooting and preventive maintenance.", "/services/"],
-];
 ---
 <Base title="THURSTECH | HVAC, Air Conditioning & Electronics in Nigeria" description="THURSTECH Nigeria Limited sells, installs and services HVAC systems, air conditioners and electronics. Request a quote or enquire on WhatsApp." jsonLd={[websiteLd]}>
   <link
@@ -27,28 +32,20 @@ const services = [
     fetchpriority="high"
   />
   <HomeHero />
-  <section class="container-page py-10">
-    <div class="grid gap-4 md:grid-cols-3">
-      {services.map(([t, d, h]) => <a href={h} class="min-w-0 break-words rounded-xl border border-slate-200 p-5 hover:bg-sky"><h2 class="text-xl">{t}</h2><p class="mt-1">{d}</p></a>)}
-    </div>
-  </section>
-  {categories.length > 0 && <section class="container-page pb-4"><h2 class="mb-3">Shop by category</h2>
-    <div class="flex flex-wrap gap-2">{categories.map((c) => <a class="btn btn-outline" href={`/products/?category=${c.slug}`}>{c.name}</a>)}</div></section>}
-  {products.length > 0 && <section class="container-page py-8"><h2 class="mb-4">Featured products</h2>
-    <div class="grid grid-cols-1 gap-4 min-[380px]:grid-cols-2 lg:grid-cols-4">{products.map((p) => <ProductCard p={p} />)}</div></section>}
-  <section class="container-page py-8"><div class="help-card rounded-xl bg-sky p-6"><h2>Need help choosing?</h2><p class="mt-1">Talk to our team.</p>
-    <div class="mt-4 flex flex-wrap gap-3"><a class="btn btn-brand" href={waLink()} target="_blank" rel="noopener">WhatsApp us</a><a class="btn btn-outline" href={`tel:${SITE.phones[0].tel}`}>Call {SITE.phones[0].display}</a></div></div></section>
+  <WhatWeDo />
+  <ShopByCategory />
+  {displayProducts.length > 0 && (
+    <section aria-labelledby="featured-products-title" class="container-page py-14 lg:py-[5.5rem]">
+      <h2 id="featured-products-title" class="mb-6 font-display text-[2rem] leading-tight lg:text-5xl">{homeCopy.featuredProducts.heading}</h2>
+      <div class="grid grid-cols-1 gap-4 min-[380px]:grid-cols-2 lg:grid-cols-4">
+        {displayProducts.map((product) => <ProductCard p={product} />)}
+      </div>
+    </section>
+  )}
+  <WhyChoose />
+  <HowItWorks />
+  <ServiceArea />
+  <CustomerFeedback />
+  <Faq />
+  <FinalCta />
 </Base>
-
-<style>
-  .help-card,
-  .help-card h2,
-  .help-card .btn {
-    min-width: 0;
-    overflow-wrap: anywhere;
-  }
-
-  .help-card .btn {
-    white-space: normal;
-  }
-</style>

@@ -1,0 +1,53 @@
+---
+import ChevronLeft from "lucide-react/dist/esm/icons/chevron-left";
+import ChevronRight from "lucide-react/dist/esm/icons/chevron-right";
+import { homeCopy, testimonials } from "../../config/home";
+---
+
+{testimonials.length > 0 && (
+  <section aria-labelledby="feedback-title" class="py-14 lg:py-[5.5rem]">
+    <div class="container-page">
+      <div class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+        <div>
+          <p class="text-sm font-bold uppercase tracking-[0.12em] text-brand">{homeCopy.feedback.eyebrow}</p>
+          <h2 id="feedback-title" class="mt-3 font-display text-[2rem] leading-tight lg:text-5xl">{homeCopy.feedback.heading}</h2>
+        </div>
+        {testimonials.length > 1 && (
+          <div class="flex justify-end gap-3">
+            <button type="button" data-feedback-direction="-1" class="grid min-h-12 min-w-12 place-items-center rounded-lg border border-brand bg-white text-brand transition-colors duration-[120ms] hover:bg-sky" aria-label="Previous testimonial">
+              <ChevronLeft size={22} aria-hidden="true" />
+            </button>
+            <button type="button" data-feedback-direction="1" class="grid min-h-12 min-w-12 place-items-center rounded-lg border border-brand bg-white text-brand transition-colors duration-[120ms] hover:bg-sky" aria-label="Next testimonial">
+              <ChevronRight size={22} aria-hidden="true" />
+            </button>
+          </div>
+        )}
+      </div>
+      <div data-feedback class="mt-8">
+        {testimonials.map((item, index) => (
+          <figure data-feedback-card hidden={index !== 0} class="grid min-h-64 gap-6 rounded-2xl bg-brand p-6 text-white sm:p-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
+            <blockquote class="font-display text-2xl leading-snug sm:text-3xl">“{item.quote}”</blockquote>
+            <figcaption class="flex items-center gap-3 text-base font-bold">
+              {item.image && <img src={item.image} alt={item.imageAlt ?? ""} width="56" height="56" loading="lazy" decoding="async" class="h-14 w-14 rounded-full object-cover" />}
+              <span>{item.name}</span>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+{testimonials.length > 1 && (
+  <script is:inline>
+    const feedback = document.querySelector("[data-feedback]");
+    const feedbackCards = feedback ? Array.from(feedback.querySelectorAll("[data-feedback-card]")) : [];
+    let feedbackIndex = 0;
+    feedback?.addEventListener("click", (event) => {
+      const button = event.target.closest("[data-feedback-direction]");
+      if (!button) return;
+      feedbackIndex = (feedbackIndex + Number(button.dataset.feedbackDirection) + feedbackCards.length) % feedbackCards.length;
+      feedbackCards.forEach((card, index) => { card.hidden = index !== feedbackIndex; });
+    });
+  </script>
+)}
