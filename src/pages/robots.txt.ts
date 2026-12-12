@@ -1,3 +1,11 @@
 import type { APIRoute } from "astro";
-export const GET: APIRoute = ({ site }) =>
-  new Response(`User-agent: *\nAllow: /\nDisallow: /admin/\n\nSitemap: ${new URL("/sitemap.xml", site).href}\n`, { headers: { "content-type": "text/plain" } });
+import { SEO } from "../lib/seo";
+
+export const GET: APIRoute = () => {
+  const sitemapLines = SEO.siteUrl
+    ? `\nSitemap: ${SEO.siteUrl}/sitemap-index.xml\nSitemap: ${SEO.siteUrl}/sitemap-products.xml`
+    : "";
+  return new Response(`User-agent: *\nAllow: /${sitemapLines}\n`, {
+    headers: { "content-type": "text/plain; charset=utf-8" },
+  });
+};

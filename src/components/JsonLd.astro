@@ -1,0 +1,57 @@
+---
+import { faqs } from "../config/home";
+import { SEO, absoluteSeoUrl } from "../lib/seo";
+
+interface Props {
+  path: string;
+  crumbs?: { name: string; path: string }[];
+  schemas?: Record<string, unknown>[];
+}
+
+const { path, crumbs, schemas = [] } = Astro.props;
+const business = {
+  "@type": "HVACBusiness",
+  "@id": SEO.businessId,
+  name: SEO.siteName,
+  legalName: SEO.legalName,
+  identifier: { "@type": "PropertyValue", propertyID: "CAC registration", value: SEO.rc },
+  telephone: SEO.phones,
+  email: SEO.email,
+  ...(SEO.siteUrl ? { logo: absoluteSeoUrl("/brand/logo-icon.png") } : {}),
+  areaServed: [
+    { "@type": "City", name: "Sagamu" },
+    { "@type": "AdministrativeArea", name: "Ogun State" },
+  ],
+  ...(SEO.siteUrl ? { url: SEO.siteUrl } : {}),
+};
+const website = {
+  "@type": "WebSite",
+  "@id": "urn:thurstech:website",
+  name: SEO.siteName,
+  inLanguage: "en-NG",
+  publisher: { "@id": SEO.businessId },
+  ...(SEO.siteUrl ? { url: SEO.siteUrl } : {}),
+};
+const breadcrumb = crumbs?.length && SEO.siteUrl
+  ? {
+      "@type": "BreadcrumbList",
+      itemListElement: [{ name: "Home", path: "/" }, ...crumbs].map((crumb, index) => ({
+        "@type": "ListItem",
+        position: index + 1,
+        name: crumb.name,
+        item: absoluteSeoUrl(crumb.path),
+      })).filter((item) => item.item),
+    }
+  : undefined;
+const faq = path === "/" ? {
+  "@type": "FAQPage",
+  mainEntity: faqs.map(({ question, answer }) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+} : undefined;
+const graph = [business, website, breadcrumb, faq, ...schemas].filter(Boolean);
+---
+
+<script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@graph": graph }).replace(/</g, "\\u003c")} />

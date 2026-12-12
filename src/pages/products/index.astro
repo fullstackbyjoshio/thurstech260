@@ -11,7 +11,7 @@ const [res, categories, brands] = await Promise.all([listProducts({ q, category,
 const link = (p: number) => { const u = new URLSearchParams(); if (q) u.set("q", q); if (category) u.set("category", category); if (brand) u.set("brand", brand); if (p > 1) u.set("page", String(p)); const s = u.toString(); return `/products/${s ? `?${s}` : ""}`; };
 const filtered = !!(q || category || brand);
 ---
-<Base title="Products" description="Browse air conditioners, HVAC equipment and electronics from THURSTECH. Add items to an enquiry and get a quote on WhatsApp." path={page > 1 && !filtered ? `/products/?page=${page}` : "/products/"} noindex={!!q} crumbs={[{ name: "Products", path: "/products/" }]}>
+<Base title="Air Conditioners & HVAC Products | THURSTECH" description="Browse air conditioners, HVAC equipment and electronics from THURSTECH. Send an enquiry to request a quote." path={page > 1 && !filtered ? `/products/?page=${page}` : "/products/"} noindex={!!q} crumbs={[{ name: "Products", path: "/products/" }]}>
   <div class="container-page py-8">
     <h1>Products</h1>
     <form method="get" action="/products/" class="my-4 grid gap-3 sm:grid-cols-4" role="search">
