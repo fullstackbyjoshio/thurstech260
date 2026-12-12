@@ -1,0 +1,61 @@
+TASK: Rebuild the ADMIN area (src/components/AdminApp.tsx and new files under src/components/admin/) on top of my collapsible-sidebar dashboard reference, add a 6-box authenticator code screen, a sign-out confirmation, Home buttons, and a product manager where adding a product REQUIRES at least 3 images. Branch feature/admin-v2 (`git status` must be clean, otherwise STOP). Do NOT commit or push. NO SQL and NO changes to supabase/ (migrations, functions, config), no service-role key, no changes to CSP/security headers, Header, Footer, public pages or the cart. No new dependencies. Staff-only security stays exactly as is: all writes go through the existing RLS policies and the adjust_product_stock RPC.
+
+STEP 0 - SOURCE CHECK (twice)
+Confirm reference/dashboard-with-collapsible-sidebar.tsx exists with 435 lines, first line `"use client"`, last line `export default Example;`. Re-read it in a SECOND separate command and show both results. If it differs or is missing, STOP. Use it as the visual/structural source: Sidebar (collapsible, w-64 / w-16), Option rows with icons and notification badges, TitleSection, ToggleClose, top header with bell, theme toggle and user button, stat cards grid, "Recent Activity" card and quick-stats card. Do not edit the reference file.
+
+STEP 1 - SHELL (src/components/admin/AdminShell.tsx)
+ - Recreate the reference layout with typed props (strict TypeScript, no implicit any). Imports from lucide-react ONLY per icon ("lucide-react/dist/esm/icons/<name>"). No cn/clsx; write class strings.
+ - Brand colours instead of the reference's blue/gray: brand blue #1557A6 (selected state, badges), sky #E9F2FC (selected background), navy #0B2D50 (text, dark surfaces), accent orange #F47721 (primary buttons, navy text on it). Dark mode toggle kept: add class "dark" ONLY to the admin wrapper div (never <html>), persisted in localStorage "tt_admin_theme" inside try/catch, default light. Dark surfaces: page #071E36, panels #0B2D50, borders #1D4570, muted text #B9CDE3. Add the needed colours with Tailwind arbitrary values (do NOT edit tailwind.config or global.css). Make sure `dark:` variants work: if Tailwind's darkMode is the default "media", use explicit classes conditioned in JS (e.g. isDark ? "bg-[#0B2D50]" : "bg-white") instead of dark: variants; do not change the config.
+ - Logo: <img src="/brand/logo-icon.png" width=40 height=23 alt=""> instead of the reference's SVG. Title "THURSTECH Admin"; subtitle = the signed-in role (owner/staff).
+ - Sidebar items: Overview, Inventory (products), Enquiries (badge = number of status "new"), Requests ("Not built yet" card), Catalogue ("Not built yet"), Staff (owner only, "Not built yet"), Home (link to "/"), then bottom group: Theme toggle + Sign out. NO fake sections, NO fake numbers.
+ - MOBILE FIRST: below md the sidebar is an off-canvas drawer opened by a menu button in the top bar (backdrop, Esc closes, focus trap while open, items min-h-[48px], h-dvh, safe-area padding). From md up it is the reference's sidebar (w-64 / w-16 collapse). Stat grid 1 -> 2 -> 4 columns; p-4 on phones; lists as stacked cards (no wide tables on phones). Header icon buttons >= 44x44. Section state kept in React state AND mirrored in the URL hash (#inventory, #enquiries ... plain letters only) so a refresh keeps the section.
+ - Top bar has a visible "Home" button (icon + text on md+, icon with aria-label on phones) linking to "/".
+
+STEP 2 - OVERVIEW (real data only, one parallel load)
+Cards: Active products, Low stock (stock_qty <= reorder_level, computed client-side), Out of stock, New enquiries. "Recent enquiries" (latest 5: reference code, name, status, relative time) and "Recently changed stock" (latest 5 stock_movements: product, delta, reason). "Stock health" bars from the three counts. A "Low stock" list (up to 5). Skeleton placeholders while loading. All queries run with Promise.all in ONE effect; select only needed columns; limit rows.
+
+STEP 3 - AUTHENTICATOR SCREEN (src/components/admin/CodeBoxes.tsx; replaces the single code input in both enrol and verify steps)
+ - SIX separate boxes (inputs): inputMode="numeric", pattern [0-9], maxLength 1, autoComplete="one-time-code" on the first box, aria-label "Digit 1 of 6" etc., text-2xl font-bold, each box >= 48x56 px, gap-2, centered, 16px+ font (no iOS zoom).
+ - Typing a digit moves focus to the next box; Backspace on an empty box moves back; arrow keys move; pasting 6 digits (from clipboard or iOS/Android SMS/OTP autofill) fills all boxes.
+ - AUTO-SUBMIT: the moment the 6th digit is entered, call the existing challenge+verify code. No Enter key or button press needed (keep a hidden-from-sighted fallback button for screen-reader users only if needed).
+ - States via border colour: idle = #D3DCE8; focused = brand blue with ring; SUCCESS (all six filled, verify OK) = green #15803D border + light green tint #DCFCE7 on every box; WRONG = red #B91C1C border + #FEE2E2 tint on every box with a short horizontal shake (CSS transform only, 300 ms; none under prefers-reduced-motion), then clear the boxes and refocus the first one after ~600 ms so the person can retry. Error text below: "Wrong code. Try again." (role="alert"). While verifying: boxes disabled with a small spinner/"Checking..." text, double-submit impossible.
+ - Never show the secret in a way that lands in logs. The QR image and the manual key (enrol step) stay as they are.
+ - SPEED: the login -> MFA -> dashboard path must be fast: run the independent lookups in parallel (staff row + getAuthenticatorAssuranceLevel + listFactors via Promise.all), lazy-load the heavy dashboard code with React.lazy/Suspense so the login screen ships a small chunk, show a skeleton instead of a blank "Loading...", and add <link rel="preconnect" href={SUPABASE_URL}> via the admin page's head slot only (src/pages/admin/index.astro). Report the admin chunk sizes before/after and the time from page open to the login form being interactive.
+ - Login, MFA enrol and MFA verify screens each show a visible "Home" button (link to "/") and the THURSTECH logo. Wrong-password message stays generic.
+
+STEP 4 - SIGN OUT CONFIRMATION
+ Clicking "Sign out" (sidebar and any other place) opens a modal dialog (role="dialog", aria-modal, focus trapped, Esc = No): "Sign out of THURSTECH Admin?" with two buttons >= 48px high: "Yes, sign out" (accent orange, navy text) and "No, stay" (outline). Yes -> await supabase.auth.signOut() then window.location.assign("/") (the landing page). No/Esc/backdrop -> close. Default focus on "No, stay".
+
+STEP 5 - INVENTORY: LIST + ADD/EDIT PRODUCT (src/components/admin/InventoryPanel.tsx and ProductForm.tsx)
+ List: search box, filter chips (All / Active / Archived / Low stock), cards on phones (thumbnail from the first image using imageUrl(path,"thumb") from src/lib/supabase.ts, name, SKU, brand, category, price or "Quote only", stock badge, Active/Archived badge, buttons Edit, Adjust stock (opens the existing +/- quantity and reason form calling adjust_product_stock), Archive/Restore (updates is_active, with a confirm dialog)). Paginate or cap at 100 rows with "Load more".
+ "Add product" opens a full-screen sheet on phones / a wide panel on desktop with these fields (labels visible, 16px inputs, >= 44px controls):
+   - Name (required, 2-120), SKU (required, unique), Slug (auto-generated from name, editable, unique, lowercase-hyphen).
+   - Category (select from the categories table), Brand (select from the brands table). Each has an inline "+ Add new" that creates a category/brand (name + auto slug) and selects it.
+   - Pricing: radio "Quote only" / "Fixed price"; if fixed show Price (NGN, numeric, >= 0). (DB constraint: fixed price requires price.)
+   - Availability (radio: Normal / Pre-order / Discontinued), Opening stock quantity (integer >= 0), Reorder level (integer >= 0).
+   - Colour (text with suggestions) and "Specifications" as repeatable Name/Value rows saved into products.specs (jsonb object). Suggest labels such as Capacity, Type, Power, Warranty as placeholders ONLY; never prefill values.
+   - Description (textarea, max 1500).
+   - Checkboxes: "Featured on home page" (is_featured) and "Visible on website" (is_active, default on).
+   - IMAGES: REQUIRED MINIMUM 3, maximum 6. Pick/capture several files (accept image/jpeg,image/png,image/webp; capture allowed on phones). Show thumbnails with remove and reorder (first = main image) and a per-image alt-text input (defaults to the product name). Reject files of other types and > 15 MB before processing. Process each in the browser with src/lib/image-resize.ts (makeProductImages): a 400px thumb and a 1000px detail WebP; the bucket cap is 2 MB; show a clear error if an output still exceeds it. The Save button stays disabled with the message "Add at least 3 images" until 3 valid images are present.
+ SAVE FLOW (client side, staff session, RLS only):
+   1. Validate with a Zod schema (zod is already a dependency) and show field-level errors.
+   2. Insert the product row with stock_qty = 0. On a unique violation (code 23505) show "That SKU/slug already exists".
+   3. Upload each image pair to bucket "product-images" under `${productId}/${index}-detail.webp` and `${productId}/${index}-thumb.webp` (the existing imageUrl() helper swaps "detail.webp" for "thumb.webp", so keep that naming), then insert product_images rows {storage_path = the detail path, alt_text, width, height, sort_order = index}.
+   4. If opening stock > 0 call rpc adjust_product_stock(productId, qty, "Opening stock") so the movement is logged.
+   5. If ANY step after 2 fails: delete the uploaded objects and the product row (staff may delete products), show the error, keep the form filled so nothing is retyped.
+   6. Success: toast "Product added", return to the list with the new card on top.
+ Edit mode reuses the form (no SKU change after creation; images can be added/removed but the product must still end with >= 3 images; deleting an image deletes the storage objects and the row).
+ The public product page already lists the images (first large + thumbnails): after saving, open the product on the public site and confirm the 3 images show (do NOT redesign that page).
+
+STEP 6 - ENQUIRIES PANEL: keep the existing behaviour (list, items, status change) inside the new shell, as cards on phones, typed (remove the three `any` warnings).
+
+STEP 7 - ACCEPTANCE (report pass/fail with evidence; use the browser tool and the hosted dev project, never production)
+ a) Open /admin/ at 360x640 and 1280x800: login screen fits, has Home button, logo, no horizontal scroll; the shell collapses to a drawer on phones.
+ b) Code boxes: typing 6 digits auto-submits; paste of 6 digits works; wrong code -> all boxes red + shake + cleared + refocused; right code -> all boxes green then the dashboard opens; reduced motion = no shake. (Use the Supabase TOTP test as the owner account; if no authenticator is available, simulate the failure path and say the success path is "not verified".)
+ c) Sign out: dialog appears; "No" stays; "Yes" signs out and lands on "/".
+ d) Create a test product with 3 images from a phone-sized viewport: it appears in the list with its thumbnail, appears on /products/ and its product page shows all 3 images; then archive it and confirm it disappears from the public site. Delete the test product at the end (and its images).
+ e) Try saving with 2 images: blocked. Try a duplicate SKU: friendly error. Try a 6 MB PNG: converted to < 2 MB WebP. Try an upload failure (simulate by going offline before step 3): the product row is rolled back.
+ f) Security: as a non-staff or signed-out visitor /admin/ shows only the login; write attempts fail (the 16-test RLS suite still passes: run npm run test:rls with the dev project env vars).
+ g) npm run check, lint (0 warnings in admin files), build, verify:build; public JS gzip must NOT increase (admin chunks are excluded from the budget but report their sizes before/after).
+ h) No console errors; no secrets in the bundle (verify:build passes).
+Finish with: files changed, the acceptance table, chunk sizes before/after, login-ready timing, and every deviation. Then STOP.
