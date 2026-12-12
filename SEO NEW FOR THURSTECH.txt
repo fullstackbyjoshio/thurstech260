@@ -1,0 +1,1882 @@
+PART 1 — Understanding the THURSTECH SEO project
+Based on our previous THURSTECH website development work, I'll use the following project information as our starting point.
+THURSTECH NIG LTD
+Project context
+
+AC Supply & HVAC Services
+Air-conditioning sales, installation and related HVAC services
+Business information	Available details
+Business name	THURSTECH NIG LTD
+Registration number	RC 1577031
+Primary market	Sagamu, Ogun State
+Country	Nigeria
+Phone	0803 406 0091
+Website technology	Astro 5 + React
+Styling	Tailwind CSS 3.4
+Backend	Supabase
+Hosting	Cloudflare Pages
+
+
+Known product categories
+- Split air conditioners
+- Floor-standing air conditioners
+- Cassette air conditioners
+- Inverter and non-inverter air conditioners
+- Panasonic, LG and Hisense products
+
+Our SEO strategy should position THURSTECH around four major search categories:
+1. AC suppliers: People looking to purchase air conditioners.
+2. AC installers: People looking for professional installation.
+3. AC maintenance and repair: People whose existing air conditioners need servicing.
+4. HVAC solutions: Residential, commercial and industrial customers looking for cooling systems and technical services.
+We should not make the mistake of targeting only the phrase "AC supplier in Nigeria". Someone searching for "AC installer in Sagamu", "LG inverter AC price in Ogun State" or "commercial air conditioning installation in Nigeria" has a different intention.
+
+We need dedicated pages to address these different intentions.
+
+PART 2 — The complete SEO architecture
+SEO is not one HTML tag. It is an interconnected system.
+
+I recommend dividing THURSTECH's SEO into these 10 layers.
+The THURSTECH SEO framework
+1. Technical SEO
+   
+   Crawling, indexing, canonical URLs, robots.txt, sitemap.xml and server responses.
+2. On-page SEO
+   
+   Titles, descriptions, headings, content, images and internal links.
+3. Local SEO
+   
+   Ogun State, Sagamu, Ijebu Ode, Abeokuta, Ikenne and other actual service areas.
+4. Structured data / Schema.org
+   
+   Business identity, products, services, breadcrumbs and website information.
+5. Content SEO
+   
+   Service pages, product pages, educational articles and buying guides.
+6. Image SEO
+   
+   Descriptive filenames, alt text, dimensions, compression and image discovery.
+7. Performance SEO
+   
+   Core Web Vitals, mobile performance, caching and page loading.
+8. Authority and trust
+   
+   Reviews, genuine business information, industry mentions and backlinks.
+9. Conversion optimisation
+   
+   WhatsApp, telephone calls, quotation requests and product enquiries.
+10. SEO monitoring
+    
+    Google Search Console, Google Analytics 4, indexing and keyword performance.
+
+Google's own Search Essentials emphasise accessible pages, helpful content, crawlable links and compliance with its spam policies. 
+Google for Developers+1
+
+PART 3 — Keyword research and targeting
+This is one of the most important parts of the entire project.
+
+Before writing the website content, we need to understand the words prospective customers use when looking for these products and services.
+3.1 Primary keywords
+These are the high-priority commercial keywords THURSTECH should target.
+Keyword	Target location	Search intention
+AC suppliers in Ogun State	Ogun State	Purchase
+AC suppliers in Nigeria	Nigeria	Purchase
+AC installers in Ogun State	Ogun State	Installation
+AC installation services in Nigeria	Nigeria	Installation
+Air conditioning companies in Ogun State	Ogun State	Commercial
+HVAC companies in Nigeria	Nigeria	Commercial
+Air conditioner dealers in Nigeria	Nigeria	Purchase
+AC sales and installation in Ogun State	Ogun State	Purchase/service
+HVAC installation contractors in Nigeria	Nigeria	Commercial
+
+3.2 Location-specific keywords
+We should create a geographical keyword strategy.
+Primary geographical target
+Ogun State
+- AC supplier in Sagamu
+- AC installer in Sagamu
+- Air conditioner sales in Sagamu
+- AC repair in Sagamu
+- HVAC services in Sagamu
+- AC installation in Ikenne
+- AC supplier in Ijebu Ode
+- AC installer in Abeokuta
+- Air conditioner supplier in Ifo
+- AC installation in Mowe
+- HVAC services in Ota
+- AC supplier in Ilaro
+
+Secondary geographical target
+Nigeria
+- AC supplier in Lagos
+- AC supplier in Abuja
+- AC supplier in Ibadan
+- HVAC installation company in Nigeria
+- Commercial AC installation in Nigeria
+- Industrial HVAC solutions in Nigeria
+
+Important: These are proposed keyword targets, not verified search-volume figures. We need Google Keyword Planner, Search Console data and actual customer search behaviour to establish demand, difficulty and priority.
+
+Also, don't create dozens of nearly identical city pages just to insert location names. Each geographical page must have real information about the area served, genuine project evidence, relevant service details and useful local information.
+3.3 Product-specific keywords
+THURSTECH also needs to capture people searching for particular AC products.
+Product	Keyword examples
+Split AC	Split AC price in Nigeria
+Inverter AC	Inverter air conditioner suppliers in Nigeria
+Floor-standing AC	Floor-standing AC for sale in Nigeria
+Cassette AC	Ceiling cassette AC supplier Nigeria
+Panasonic	Panasonic inverter AC supplier Nigeria
+LG	LG air conditioner price in Nigeria
+Hisense	Hisense AC supplier in Ogun State
+
+We should create dedicated product pages, not put all products on one general products page.
+3.4 Informational keywords
+These attract people who are researching before purchasing.
+
+Examples:
+- How much does AC installation cost in Nigeria?
+- What size of AC is suitable for a bedroom?
+- Difference between inverter and non-inverter AC.
+- How many HP of AC do I need for my room?
+- How often should an air conditioner be serviced?
+- Why is my air conditioner not cooling?
+- What is the best AC brand in Nigeria?
+- How to maintain an air conditioner during the dry season.
+These articles should naturally link to THURSTECH's relevant services and products.
+3.5 Keyword mapping: where each keyword belongs
+This is important because we don't want different website pages competing against one another for the same search.
+Website page	Main keyword
+Homepage	AC supplier and installer in Ogun State
+/products/	Air conditioners for sale in Nigeria
+/services/ac-installation/	AC installation services in Ogun State
+/services/ac-repair/	AC repair services in Ogun State
+/services/ac-maintenance/	AC maintenance in Ogun State
+/services/hvac/	HVAC services in Nigeria
+/locations/sagamu/	AC supplier and installer in Sagamu
+/locations/abeokuta/	AC installation in Abeokuta
+/locations/ijebu-ode/	AC supplier in Ijebu Ode
+/brands/lg/	LG air conditioners in Nigeria
+/brands/panasonic/	Panasonic air conditioners in Nigeria
+/brands/hisense/	Hisense air conditioners in Nigeria
+/blog/	Informational keywords
+
+The objective is to give every important search topic a relevant destination.
+
+PART 4 — HTML SEO meta tags: the complete implementation
+Now we get into the actual code.
+
+The HTML document has two important areas:
+1. <head>: Metadata, page title, canonical URL, social sharing information, and other document configuration.
+2. <body>: The actual visible website content, including headings, text, images, links, products and services.
+The <head> is where most of the traditional SEO metadata goes.
+4.1 Essential meta tags
+Here is what each element does.
+Element	Purpose	Priority
+<title>	Search result title	Critical
+meta description	Search snippet suggestion	High
+meta robots	Indexing instructions	Critical
+canonical	Preferred page URL	Critical
+charset	Character encoding	Essential
+viewport	Mobile rendering	Essential
+Open Graph	Social sharing appearance	Useful
+Twitter/X Card	Social sharing appearance	Useful
+hreflang	Language/region alternatives	Conditional
+Theme color	Browser interface appearance	Optional
+
+Google supports the description and robots meta directives, but it ignores unsupported tags. 
+Google for Developers+1
+
+A. Title tag
+Example for THURSTECH's homepage:
+<title>
+  AC Supplier & Installer in Ogun State, Nigeria | THURSTECH
+</title>
+
+
+Recommended rules:
+- Every indexable page should have its own title.
+- Include the primary search topic.
+- Include a location where it is relevant.
+- Include the brand name.
+- Avoid repetitive keyword stuffing.
+- Make sure the title accurately describes the page.
+Don't use the same title on every page.
+B. Meta description
+Homepage example:
+<meta
+  name="description"
+  content="THURSTECH NIG LTD supplies air conditioners and provides professional AC installation, maintenance and HVAC services in Sagamu, Ogun State and across Nigeria. Request a quotation today."
+/>
+
+
+The description should:
+- Explain the actual service.
+- Mention the relevant geographical area.
+- Communicate a genuine business benefit.
+- Encourage the user to visit the page.
+Google may use the description, but it can also generate a search snippet from the visible page content. 
+Google for Developers+1
+
+C. Robots meta tag
+<meta name="robots" content="index, follow" />
+
+
+This tells search engines that the page can be indexed and its links followed.
+
+For the public homepage, products and service pages, we generally want this behaviour.
+
+For private admin pages, account pages and internal dashboards, we should use appropriate noindex controls.
+
+Very important: We must check the production website for accidental noindex tags. One incorrect setting can prevent an otherwise excellent website from appearing in Google.
+D. Canonical URL
+<link
+  rel="canonical"
+  href="https://YOUR-DOMAIN.ng/"
+/>
+
+
+The canonical tag tells search engines which URL is the preferred version of a page.
+
+For example:
+- https://example.ng/
+- https://www.example.ng/
+- http://example.ng/
+We should choose one permanent domain version, redirect the alternatives to it and use that version consistently.
+
+Never copy the homepage canonical URL onto every page.
+E. Character encoding
+<meta charset="UTF-8" />
+
+
+This ensures that the browser interprets characters correctly.
+F. Mobile viewport
+<meta
+  name="viewport"
+  content="width=device-width, initial-scale=1"
+/>
+
+
+This is essential for proper mobile rendering.
+4.2 Open Graph metadata
+Open Graph controls how your website looks when someone shares a page on platforms such as Facebook, WhatsApp and LinkedIn.
+
+Example:
+<meta
+  property="og:type"
+  content="website"
+/>
+
+<meta
+  property="og:site_name"
+  content="THURSTECH NIG LTD"
+/>
+
+<meta
+  property="og:title"
+  content="AC Supplier & Installer in Ogun State | THURSTECH"
+/>
+
+<meta
+  property="og:description"
+  content="Quality air conditioners, professional installation and HVAC services in Ogun State and across Nigeria."
+/>
+
+<meta
+  property="og:url"
+  content="https://YOUR-DOMAIN.ng/"
+/>
+
+<meta
+  property="og:image"
+  content="https://YOUR-DOMAIN.ng/images/thurstech-social-cover.webp"
+/>
+
+<meta
+  property="og:image:alt"
+  content="THURSTECH air conditioning supply and installation services"
+/>
+
+
+For product pages, the social title, description and image should describe that particular product.
+4.3 Twitter/X metadata
+<meta
+  name="twitter:card"
+  content="summary_large_image"
+/>
+
+<meta
+  name="twitter:title"
+  content="THURSTECH | AC Supplier and Installer in Ogun State"
+/>
+
+<meta
+  name="twitter:description"
+  content="Air conditioner supply, installation and HVAC services in Ogun State and Nigeria."
+/>
+
+<meta
+  name="twitter:image"
+  content="https://YOUR-DOMAIN.ng/images/thurstech-social-cover.webp"
+/>
+
+
+4.4 Meta keywords: an important warning
+You may see tutorials recommending:
+<meta
+  name="keywords"
+  content="AC supplier, AC installer, HVAC Nigeria, AC Ogun State"
+/>
+
+
+You do not need this for Google rankings. Google's web search does not use the keywords meta tag as a ranking signal.
+
+Spend your effort on actual page content, descriptive titles, internal links and quality information instead.
+4.5 Complete homepage HTML head example
+This is the type of metadata we want in the final homepage output.
+<head>
+  <meta charset="UTF-8" />
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+
+  <title>
+    AC Supplier & Installer in Ogun State, Nigeria | THURSTECH
+  </title>
+
+  <meta
+    name="description"
+    content="THURSTECH NIG LTD supplies air conditioners and provides professional AC installation, maintenance and HVAC services in Sagamu, Ogun State and across Nigeria. Request a quotation today."
+  />
+
+  <meta
+    name="robots"
+    content="index, follow"
+  />
+
+  <meta
+    name="author"
+    content="THURSTECH NIG LTD"
+  />
+
+  <meta
+    name="theme-color"
+    content="#ffffff"
+  />
+
+  <link
+    rel="canonical"
+    href="https://YOUR-DOMAIN.ng/"
+  />
+
+  <link
+    rel="icon"
+    href="/favicon.ico"
+  />
+
+  <link
+    rel="apple-touch-icon"
+    href="/apple-touch-icon.png"
+  />
+
+  <!-- Open Graph -->
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="THURSTECH NIG LTD" />
+  <meta property="og:locale" content="en_NG" />
+
+  <meta
+    property="og:title"
+    content="AC Supplier & Installer in Ogun State | THURSTECH"
+  />
+
+  <meta
+    property="og:description"
+    content="Air conditioner supply, installation and HVAC services in Ogun State and Nigeria."
+  />
+
+  <meta
+    property="og:url"
+    content="https://YOUR-DOMAIN.ng/"
+  />
+
+  <meta
+    property="og:image"
+    content="https://YOUR-DOMAIN.ng/images/thurstech-social-cover.webp"
+  />
+
+  <!-- Twitter / X -->
+
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <meta
+    name="twitter:title"
+    content="THURSTECH | AC Supplier & Installer"
+  />
+
+  <meta
+    name="twitter:description"
+    content="Professional AC supply, installation and HVAC services."
+  />
+
+  <meta
+    name="twitter:image"
+    content="https://YOUR-DOMAIN.ng/images/thurstech-social-cover.webp"
+  />
+</head>
+
+
+This is a homepage example, not a template to paste unchanged into every page.
+
+PART 5 — Structured data and Schema.org
+This is where we give search engines additional machine-readable information about the business.
+
+Think of it this way:
+
+Your visible website tells customers what THURSTECH does.
+
+Your structured data gives search engines a consistent, explicit description of the business, products, services and page relationships.
+
+Google recommends JSON-LD as a supported structured-data format. 
+Google for Developers+1
+
+5.1 Business schema
+For THURSTECH, I recommend a LocalBusiness entity describing the actual company and its physical business details.
+
+We must not invent a street address, GPS coordinates, opening hours or customer ratings.
+
+Here is a starting example:
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": "https://YOUR-DOMAIN.ng/#business",
+
+  "name": "THURSTECH NIG LTD",
+
+  "legalName": "THURSTECH NIG LTD",
+
+  "url": "https://YOUR-DOMAIN.ng/",
+
+  "telephone": "+2348034060091",
+
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "CAC Registration Number",
+    "value": "1577031"
+  },
+
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Sagamu",
+    "addressRegion": "Ogun State",
+    "addressCountry": "NG"
+  },
+
+  "areaServed": [
+    {
+      "@type": "AdministrativeArea",
+      "name": "Ogun State"
+    },
+    {
+      "@type": "Country",
+      "name": "Nigeria"
+    }
+  ],
+
+  "description": "THURSTECH NIG LTD provides air conditioning supply, installation, maintenance and HVAC-related services."
+}
+</script>
+
+
+This is an initial template. Before production, we need to verify the business's legal name, full physical address, public telephone number and whether it operates as a storefront, service-area business or both.
+
+The address above is intentionally incomplete; do not treat it as a finished address listing.
+Additional business properties
+When verified, we can add:
+- logo
+- image
+- email
+- sameAs for official social profiles
+- geo for verified coordinates
+- openingHoursSpecification
+- priceRange, if meaningful
+- hasMap for the real Google Maps listing
+Google explains how LocalBusiness structured data can communicate business details to Search and Maps. 
+Google for Developers+1
+
+5.2 Organization schema
+We can also describe the company as an organisation.
+
+Useful information includes:
+- Official business name.
+- Legal identity.
+- Website.
+- Logo.
+- Official telephone number.
+- Contact details.
+- Social media profiles.
+Avoid creating conflicting business identities or duplicating different versions of the same company across pages.
+5.3 Product schema
+This is particularly important because THURSTECH sells air conditioners.
+
+Imagine a customer searches:
+
+"Hisense 1.5HP inverter AC Nigeria."
+
+We want a dedicated page containing the actual product specifications and availability.
+
+Example:
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+
+  "name": "Hisense 1.5HP Inverter Split AC",
+
+  "brand": {
+    "@type": "Brand",
+    "name": "Hisense"
+  },
+
+  "category": "Air Conditioners",
+
+  "description": "Hisense inverter split air conditioner. Contact THURSTECH for current availability and a quotation.",
+
+  "image": [
+    "https://YOUR-DOMAIN.ng/images/hisense-1-5hp-ac.webp"
+  ],
+
+  "sku": "HISENSE-15HP-INV",
+
+  "manufacturer": {
+    "@type": "Organization",
+    "name": "Hisense"
+  }
+}
+</script>
+
+
+The SKU above is illustrative and must be replaced with the real product identifier.
+
+If the product has a verified price and availability, we can add an offers object containing the real NGN price, availability and product URL.
+
+Do not invent prices, stock levels, reviews or ratings.
+
+Also, valid Product structured data does not guarantee a Google shopping result. Google's product appearance features have their own eligibility requirements. 
+Google for Developers+1
+
+5.4 Service schema
+For the installation service page, we can use Service structured data.
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+
+  "name": "Air Conditioner Installation Services",
+
+  "serviceType": "Air Conditioning Installation",
+
+  "provider": {
+    "@id": "https://YOUR-DOMAIN.ng/#business"
+  },
+
+  "areaServed": {
+    "@type": "AdministrativeArea",
+    "name": "Ogun State, Nigeria"
+  },
+
+  "url": "https://YOUR-DOMAIN.ng/services/ac-installation/",
+
+  "description": "Professional air conditioning installation services for residential and commercial customers in Ogun State."
+}
+</script>
+
+
+The Service schema helps describe the service. It does not automatically create a special Google service rich result.
+5.5 Breadcrumb schema
+Breadcrumbs help communicate the relationship between pages.
+
+For example:
+
+Home → Services → AC Installation
+
+A breadcrumb schema example:
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://YOUR-DOMAIN.ng/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Services",
+      "item": "https://YOUR-DOMAIN.ng/services/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "AC Installation",
+      "item": "https://YOUR-DOMAIN.ng/services/ac-installation/"
+    }
+  ]
+}
+
+
+We should use this on appropriate interior pages.
+
+PART 6 — Website structure and pages we need to build
+This is where the SEO strategy becomes a website architecture.
+
+I don't recommend building a website with just Home, About, Products and Contact pages. That structure is too limited for the number of search intentions we want to capture.
+
+For THURSTECH, I recommend the following structure.
+6.1 Recommended sitemap
+thurstech.ng (illustrative domain)
+
+
+- /
+  
+  Homepage — AC supplier and HVAC company
+- /products/
+  
+  All air conditioning products
+  - /products/split-air-conditioners/
+  - /products/inverter-ac/
+  - /products/non-inverter-ac/
+  - /products/cassette-ac/
+  - /products/floor-standing-ac/
+- /services/
+  
+  All AC and HVAC services
+  - /services/ac-installation/
+  - /services/ac-repair/
+  - /services/ac-maintenance/
+  - /services/hvac-installation/
+  - /services/commercial-air-conditioning/
+  - /services/residential-air-conditioning/
+- /locations/
+  
+  Geographical service pages
+  - /locations/sagamu/
+  - /locations/ikenne/
+  - /locations/ijebu-ode/
+  - /locations/abeokuta/
+  - /locations/ota/
+  - /locations/mowe/
+- /brands/
+  
+  Brands supplied
+  - /brands/lg/
+  - /brands/panasonic/
+  - /brands/hisense/
+- /blog/
+  
+  Guides, tutorials and educational articles
+- /about/
+  
+  Company background and credentials
+- /contact/
+  
+  Telephone, WhatsApp and quotation requests
+
+This structure should be implemented gradually. We should only publish a category, service or location page when it has useful, accurate content and a real purpose.
+6.2 What each important page must contain
+Page	Information that must appear
+Homepage	Business identity, main services, product categories, location, contact
+Products	Product categories, product specifications, prices where available
+Individual product	Brand, model, capacity, features, price, stock, warranty
+AC installation	Installation process, AC types, scope, service area, quotation
+AC repair	Faults handled, diagnosis process, repair information
+AC maintenance	Maintenance procedures, service frequency, booking
+Commercial HVAC	Business premises, project scope, system types
+Location page	Local coverage, projects, availability, service information
+About	Company history, experience, staff, qualifications and credentials
+Contact	Correct contact information, physical address if applicable, business hours
+
+6.3 Homepage content structure
+The homepage needs to communicate the company's identity immediately.
+
+I recommend the following order:
+HERO SECTION
+Your Trusted AC Supplier & Installation Company in Ogun State
+Quality air conditioners, professional installation and dependable HVAC solutions for homes and businesses.
+Request a Quote
+Explore Products
+
+
+SECTION 2
+About THURSTECH NIG LTD
+
+A concise company introduction, business experience, capabilities and location.
+
+
+SECTION 3
+Our Air Conditioning Products
+
+Split, inverter, non-inverter, cassette and floor-standing air conditioners.
+
+
+SECTION 4
+Our Services
+
+AC installation, repairs, maintenance and HVAC solutions.
+
+
+SECTION 5
+Why Choose THURSTECH?
+
+Genuine business advantages, product support, technical expertise and service commitments that can be verified.
+
+
+SECTION 6
+Our Service Locations
+
+Sagamu, Ikenne and other confirmed Ogun State coverage areas.
+
+
+SECTION 7
+Completed Projects and Customer Reviews
+
+Real installations, customer feedback and photographs.
+
+
+SECTION 8
+Frequently Asked Questions
+
+Actual customer questions about products, installation, maintenance and pricing.
+
+
+FINAL CTA
+Need an air conditioner or professional installation?
+
+Contact THURSTECH for a quotation.
+
+
+Important HTML heading hierarchy
+Your page should use semantic headings.
+<main>
+  <section>
+    <h1>
+      AC Supplier and Installation Company
+      in Ogun State, Nigeria
+    </h1>
+
+    <p>
+      THURSTECH NIG LTD supplies air conditioners
+      and provides professional HVAC services.
+    </p>
+  </section>
+
+  <section>
+    <h2>Our Air Conditioning Products</h2>
+
+    <h3>Split Air Conditioners</h3>
+    <h3>Inverter Air Conditioners</h3>
+    <h3>Cassette Air Conditioners</h3>
+  </section>
+
+  <section>
+    <h2>Our Professional HVAC Services</h2>
+
+    <h3>AC Installation</h3>
+    <h3>AC Repair</h3>
+    <h3>AC Maintenance</h3>
+  </section>
+</main>
+
+
+Best practices:
+- One clear primary H1 per page.
+- H2 for major content sections.
+- H3 for subsections.
+- Don't select headings based on their visual size.
+- Don't hide important information inside images.
+- Don't use headings simply to repeat keywords.
+Google needs meaningful, accessible page content, not just a list of SEO keywords. 
+Google for Developers+1
+
+
+PART 7 — Implementing SEO correctly in Astro 5
+Now let's get specific to the technology we are already using for THURSTECH.
+
+We have Astro 5, React islands, TypeScript, Tailwind CSS, Supabase and Cloudflare Pages.
+
+I recommend building a reusable SEO component rather than writing metadata separately and inconsistently throughout the website.
+7.1 Recommended file organisation
+Inside the existing project:
+thurstech-web/
+│
+├── public/
+│   ├── favicon.ico
+│   ├── robots.txt
+│   ├── favicon.svg
+│   ├── apple-touch-icon.png
+│   │
+│   ├── images/
+│   │   ├── logo.webp
+│   │   └── thurstech-social-cover.webp
+│   │
+│   └── fonts/
+│
+├── src/
+│   ├── components/
+│   │   ├── SEO.astro
+│   │   ├── JsonLd.astro
+│   │   ├── Breadcrumbs.astro
+│   │   └── ...
+│   │
+│   ├── layouts/
+│   │   └── MainLayout.astro
+│   │
+│   ├── pages/
+│   │   ├── index.astro
+│   │   ├── products/
+│   │   ├── services/
+│   │   ├── locations/
+│   │   ├── brands/
+│   │   ├── blog/
+│   │   ├── about.astro
+│   │   └── contact.astro
+│   │
+│   └── lib/
+│       └── seo.ts
+│
+├── astro.config.mjs
+└── package.json
+
+
+This is a proposed organisation. We should integrate it into the current codebase without deleting or replacing existing working components.
+7.2 Create the SEO component
+Create:
+
+src/components/SEO.astro
+
+This component should handle all the standard metadata.
+
+---
+interface Props {
+  title: string;
+  description: string;
+  canonicalURL: string;
+  image?: string;
+  type?: "website" | "article";
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  canonicalURL,
+  image = "/images/thurstech-social-cover.webp",
+  type = "website",
+  noindex = false,
+} = Astro.props;
+
+const siteName = "THURSTECH NIG LTD";
+const absoluteImage = new URL(image, Astro.site).href;
+const absoluteURL = new URL(canonicalURL, Astro.site).href;
+---
+
+<title>{title}</title>
+
+<meta name="description" content={description} />
+
+<meta
+  name="robots"
+  content={noindex ? "noindex, nofollow" : "index, follow"}
+/>
+
+<link rel="canonical" href={absoluteURL} />
+
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={siteName} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={absoluteURL} />
+<meta property="og:image" content={absoluteImage} />
+<meta property="og:locale" content="en_NG" />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={absoluteImage} />
+
+
+
+This component assumes Astro.site is configured correctly in the Astro configuration.
+7.3 Configure the Astro site URL
+In astro.config.mjs, configure the actual production domain:
+import { defineConfig } from "astro/config";
+
+export default defineConfig({
+  site: "https://YOUR-VERIFIED-DOMAIN.ng",
+});
+
+
+Don't leave the example domain in production.
+
+If your existing configuration includes integrations, adapter settings or other options, preserve them. We only need to add the correct site setting.
+7.4 Use the SEO component in the main layout
+Inside:
+
+src/layouts/MainLayout.astro
+
+Example:
+---
+import SEO from "../components/SEO.astro";
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalURL: string;
+}
+
+const {
+  title,
+  description,
+  canonicalURL,
+} = Astro.props;
+---
+
+<!doctype html>
+<html lang="en-NG">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1"
+    />
+
+    <SEO
+      title={title}
+      description={description}
+      canonicalURL={canonicalURL}
+    />
+  </head>
+
+  <body>
+    <slot />
+  </body>
+</html>
+
+
+Make sure there aren't duplicate titles, canonical tags or descriptions being generated elsewhere in the existing layout.
+7.5 Call the layout from each page
+Homepage:
+---
+import MainLayout from "../layouts/MainLayout.astro";
+---
+
+<MainLayout
+  title="AC Supplier & Installer in Ogun State, Nigeria | THURSTECH"
+  description="THURSTECH NIG LTD supplies air conditioners and provides professional AC installation and HVAC services in Ogun State and across Nigeria."
+  canonicalURL="/"
+>
+  <main>
+    <h1>
+      AC Supplier & Installer in Ogun State, Nigeria
+    </h1>
+
+    <p>
+      Quality air conditioners and professional HVAC services.
+    </p>
+  </main>
+</MainLayout>
+
+
+AC installation page:
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+---
+
+<MainLayout
+  title="AC Installation Services in Ogun State | THURSTECH"
+  description="Looking for professional air conditioner installation in Ogun State? Contact THURSTECH NIG LTD for installation enquiries and quotations."
+  canonicalURL="/services/ac-installation/"
+>
+  <main>
+    <h1>Professional AC Installation Services in Ogun State</h1>
+
+    <!-- Actual installation service content -->
+  </main>
+</MainLayout>
+
+
+The advantage is that we now have one reusable SEO system and individual page metadata.
+7.6 Astro and server-rendered content
+One of the reasons I like Astro for this project is that it can generate lightweight HTML pages without making the entire website dependent on a client-side JavaScript application.
+
+Our SEO implementation should follow these principles:
+- Product names must appear in the generated HTML.
+- Product specifications must be available to crawlers.
+- Service descriptions must be rendered as readable HTML.
+- Navigation must use actual anchor links.
+- Important page content must not require clicking a JavaScript button before it exists.
+- Every product and service that deserves indexing should have its own URL.
+This is particularly important for our React islands.
+
+For example, a product catalogue should not be an empty <div> that only becomes populated after a browser executes JavaScript.
+
+Astro should deliver the actual product information in the HTML response.
+
+Google can render JavaScript, but we should not create unnecessary crawling and rendering dependencies. 
+Google for Developers+1
+
+
+PART 8 — Robots.txt and XML sitemap
+These two files help search engines discover the public pages we want indexed.
+8.1 robots.txt
+Create:
+
+public/robots.txt
+
+Example:
+
+User-agent: *
+Allow: /
+
+Sitemap: https://YOUR-VERIFIED-DOMAIN.ng/sitemap-index.xml
+
+
+
+This allows crawlers to access the website and points them towards the sitemap.
+
+If our website has private administrative routes, we should handle indexing with authentication and noindex where appropriate. Remember, robots.txt is not a security system and does not reliably remove pages from search results.
+8.2 XML sitemap
+The sitemap should contain our canonical public URLs.
+
+For our Astro project, I recommend using the official Astro sitemap integration.
+
+Installation:
+npm install @astrojs/sitemap
+
+
+Then update astro.config.mjs:
+import { defineConfig } from "astro/config";
+import sitemap from "@astrojs/sitemap";
+
+export default defineConfig({
+  site: "https://YOUR-VERIFIED-DOMAIN.ng",
+
+  integrations: [
+    sitemap(),
+  ],
+});
+
+
+If there are already integrations in this configuration, preserve them and add the sitemap integration.
+
+Astro will generate sitemap files during the build.
+
+For dynamically generated product pages, we must make sure the product routes are included in the build output and sitemap.
+What belongs in the sitemap?
+Include
+- Homepage.
+- Product categories.
+- Individual public product pages.
+- Service pages.
+- Genuine location pages.
+- Brand pages.
+- Published blog articles.
+- About and contact pages.
+Exclude
+- Admin dashboard.
+- Login and authentication pages.
+- Private user accounts.
+- Internal API endpoints.
+- Duplicate URLs.
+- Pages marked noindex.
+- Temporary development pages.
+Google recommends submitting canonical URLs in the sitemap and supports automated sitemap generation. 
+Google for Developers+1
+
+8.3 Google Search Console
+After deployment:
+1. Visit Google Search Console.
+2. Add THURSTECH's verified website domain.
+3. Verify domain ownership using the DNS TXT record provided by Google.
+4. Open the Sitemaps section.
+5. Submit /sitemap-index.xml.
+6. Open URL Inspection.
+7. Inspect the homepage.
+8. Request indexing where appropriate.
+9. Inspect important service and product pages.
+10. Monitor indexing and crawling errors.
+Do not confuse a submitted sitemap with guaranteed indexing. Google decides which accessible pages to index. 
+Google for Developers+1
+
+
+PART 9 — Local SEO: how we target Ogun State
+This is probably the most commercially important aspect of the strategy.
+
+If someone in Sagamu searches:
+- AC supplier near me.
+- AC installer in Sagamu.
+- Air conditioner sales in Ogun State.
+- HVAC company near Sagamu.
+We want THURSTECH to be a relevant candidate.
+
+But there is something important to understand about local search.
+
+Google identifies local business results primarily through:
+1. Relevance.
+2. Distance.
+3. Prominence.
+This is Google's own description of local ranking factors. 
+Google Business Profile Help
+
+9.1 Google Business Profile
+
+
+
+
+
+
+
+
+
+
+Google Business Profile
+
+This is a major component of THURSTECH's local visibility strategy.
+Open Google Business Profile
+
+We need a properly verified THURSTECH business profile.
+Business information to configure
+Field	Recommended information
+Business name	THURSTECH NIG LTD
+Primary category	Air conditioning contractor, if available and accurate
+Secondary category	Air conditioning system supplier, if available
+Location	Verified business address, if customers visit
+Service area	Confirmed Ogun State operating locations
+Phone	Verified official number
+Website	Production domain
+Business hours	Actual operating hours
+Business description	AC supply, installation and HVAC services
+Photos	Actual staff, equipment, installations and premises
+
+Category names and availability can differ by market, so choose the closest accurate options presented by Google.
+What if THURSTECH operates without a customer-facing shop?
+We must configure the profile as a service-area business and hide the residential or non-customer-facing address where applicable.
+
+Do not use a fake office address.
+
+Google permits businesses to define service areas and recommends accurate, specific geographical coverage. 
+Google Business Profile Help+1
+
+9.2 Service-area strategy
+I recommend starting with Sagamu as the primary geographical market.
+
+Then expand into locations where THURSTECH can actually fulfil jobs.
+Suggested Ogun State expansion
+
+📍
+
+
+
+📍
+
+
+
+📍
+
+
+
+📍
+
+
+
+📍
+
+
+
+📍
+
+
+
+📍
+
+
+
+📍
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Use two fingers to move the map
+Use ctrl + scroll to zoom the map
+
+
+
+
+
+
+
+
+
+
+
+
+
+Proposed geographical coverage, not a statement that THURSTECH currently serves every location.
+
+We should not list locations where the company cannot provide services.
+9.3 Local landing pages
+Let's use Sagamu as an example.
+
+URL:
+
+/locations/sagamu/
+
+Suggested title:
+
+AC Supplier & Installer in Sagamu, Ogun State | THURSTECH
+
+Suggested H1:
+
+Air Conditioner Supplier and Installation Services in Sagamu
+
+This page should include:
+- Introduction to THURSTECH's services in Sagamu.
+- Types of air conditioners available.
+- Installation services.
+- Repair and maintenance services, if offered.
+- Actual projects carried out in Sagamu.
+- Real customer feedback.
+- Service enquiries and contact details.
+- Frequently asked questions about local services.
+We can build other location pages when we have sufficient unique information.
+9.4 Customer reviews
+Customer reviews contribute to business credibility and local prominence.
+
+We should:
+- Ask customers for honest reviews after completed jobs.
+- Send the official Google review link.
+- Respond professionally to positive and negative reviews.
+- Add genuine installation photographs.
+- Never purchase fake reviews.
+- Never offer incentives in exchange for positive reviews.
+Google explicitly recommends complete business information, review responses and photographs. 
+Google Business Profile Help+1
+
+
+PART 10 — Product SEO: a major opportunity for THURSTECH
+Because we are developing a product catalogue, we should treat product SEO as a separate system.
+
+A product should have its own searchable page.
+
+For example:
+
+/products/hisense-1-5hp-inverter-split-ac/
+10.1 Product information we should collect
+Product field	Example
+Product name	Hisense 1.5HP Inverter Split AC
+Brand	Hisense
+Model number	Verified manufacturer model
+Capacity	1.5HP
+Type	Split AC
+Technology	Inverter
+Refrigerant	Manufacturer specification
+Voltage	Manufacturer specification
+Cooling capacity	Manufacturer specification
+Energy rating	Verified rating
+Warranty	Actual warranty terms
+Price	Current selling price
+Availability	In stock / out of stock
+Product images	Genuine product photographs
+SKU	Unique stock identifier
+Description	Original product description
+
+These are not just database fields. They are also potential search content.
+10.2 Recommended product page layout
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+10
+
+
+
+
+
+
+
+
+
+
+
+A product detail page should have:
+1. Product name as the H1.
+2. Product photographs.
+3. Brand and model.
+4. Price or quotation information.
+5. Availability.
+6. Technical specifications.
+7. Warranty information.
+8. Delivery information, where applicable.
+9. Installation information.
+10. Product description.
+11. Related products.
+12. WhatsApp enquiry.
+13. Structured Product data.
+Example product title
+Hisense 1.5HP Inverter Split AC – Specifications & Price | THURSTECH
+Example product description
+Explore the Hisense 1.5HP inverter split air conditioner available through THURSTECH. View its technical specifications, warranty information and current availability, and request a quotation for delivery and installation.
+
+This must be adjusted to the actual model and its verified features.
+10.3 Dynamic product SEO with Supabase
+Since our project uses Supabase, we should store SEO fields alongside product records.
+
+I recommend adding the following fields to the products table:
+ALTER TABLE products
+ADD COLUMN seo_title TEXT,
+ADD COLUMN seo_description TEXT,
+ADD COLUMN seo_slug TEXT,
+ADD COLUMN seo_image TEXT,
+ADD COLUMN seo_indexable BOOLEAN DEFAULT TRUE;
+
+
+Before running this migration, check the existing table and column names. We should not blindly apply it if equivalent fields already exist.
+
+The product page should then use the database information to populate:
+- Page title.
+- Meta description.
+- Canonical URL.
+- Product image.
+- H1.
+- Product description.
+- Product specifications.
+- Product schema.
+Critical technical point
+Product pages must be discoverable and have crawlable URLs.
+
+If a customer can view a product only by opening a JavaScript modal, that is not the architecture I recommend.
+
+Use actual product routes, such as:
+
+/products/hisense-1-5hp-inverter-split-ac/
+
+The product catalogue should link to those URLs using standard HTML links.
+
+PART 11 — Image SEO
+This is an area many developers overlook.
+
+Images can contribute to Google Images discovery and help customers understand what the business sells.
+11.1 Image filename optimisation
+Avoid:
+IMG_1234.jpg
+image1.png
+final-image-2.webp
+product-new.jpg
+
+
+Use descriptive filenames:
+hisense-1-5hp-inverter-ac.webp
+
+lg-2hp-split-air-conditioner.webp
+
+panasonic-cassette-air-conditioner.webp
+
+thurstech-ac-installation-sagamu.webp
+
+thurstech-hvac-technician-ogun-state.webp
+
+
+11.2 Alt text
+Example:
+<img
+  src="/images/hisense-1-5hp-inverter-ac.webp"
+  alt="Hisense 1.5HP inverter split air conditioner"
+/>
+
+
+For an installation photograph:
+<img
+  src="/images/thurstech-ac-installation-sagamu.webp"
+  alt="THURSTECH air conditioner installation project in Sagamu, Ogun State"
+/>
+
+
+Alt text should describe what is actually visible.
+
+Do not turn every image into a keyword-stuffing exercise.
+11.3 Image performance
+I recommend:
+- WebP or AVIF where supported.
+- Responsive image sizes.
+- Explicit image width and height.
+- Lazy loading for below-the-fold images.
+- High-priority loading for the main hero image where appropriate.
+- Descriptive alt attributes.
+- Proper image compression.
+- Avoiding oversized background images.
+Example:
+<img
+  src="/images/thurstech-ac-installation-sagamu.webp"
+  alt="Air conditioning installation by THURSTECH in Sagamu"
+  width="1200"
+  height="800"
+  loading="lazy"
+  decoding="async"
+/>
+
+
+For the main hero image, do not automatically apply lazy loading if it is the Largest Contentful Paint element.
+
+PART 12 — Website speed and Core Web Vitals
+Google evaluates real-world page experience using Core Web Vitals.
+
+The current recommended good thresholds are:
+Core Web Vitals targets
+LCP — Loading
+≤ 2.5 seconds
+
+Largest Contentful Paint
+
+
+The main visible content should load quickly.
+
+
+INP — Responsiveness
+≤ 200 ms
+
+Interaction to Next Paint
+
+Buttons, navigation and interactions should respond promptly.
+
+
+CLS — Stability
+≤ 0.1
+
+Cumulative Layout Shift
+
+The page should not jump around while loading.
+
+These are Google's recommended good thresholds, measured at the 75th percentile of page visits.
+
+
+Google for Developers
+Performance checklist for our Astro project
+Area	Implementation
+HTML	Server-rendered or statically generated pages
+CSS	Minified production CSS
+JavaScript	Limit unnecessary React hydration
+Images	WebP/AVIF and responsive sizing
+Fonts	WOFF2 and font-display swap
+Caching	Appropriate Cloudflare caching
+Database	Avoid unnecessary queries on every page
+Third-party scripts	Load only what is required
+Layout	Reserve image and media dimensions
+Mobile	Test on slower mobile connections
+
+We should use:
+- Google PageSpeed Insights
+- Google Search Console Core Web Vitals
+- Chrome Lighthouse
+Our target should be a fast, stable experience on ordinary Nigerian mobile connections, not just a good desktop score.
+
+PART 13 — Authority, backlinks and trust
+A website can have technically perfect meta tags and still struggle to outrank established competitors.
+
+This is because search engines also need signals that help establish whether the business is credible and relevant.
+
+For THURSTECH, I recommend building genuine industry authority.
+13.1 Where to build business presence
+- Google Business Profile.
+- Official Facebook business page.
+- Instagram business account.
+- LinkedIn company page.
+- Relevant Nigerian business directories.
+- HVAC and engineering industry associations, where eligible.
+- Manufacturer or authorised-dealer directories, where applicable.
+- Genuine project features on partner websites.
+- Supplier and commercial partner websites.
+All these profiles should use consistent company information.
+13.2 Project portfolio
+This is particularly valuable for an installation company.
+
+Every completed project should ideally have:
+- Project title.
+- Location.
+- Customer type (with permission).
+- AC model and capacity.
+- Installation scope.
+- Before-and-after photographs.
+- Completion date.
+- A short project description.
+- Relevant technical details.
+Example:
+
+Project: Residential AC Installation in Sagamu, Ogun State
+
+Describe what equipment was installed, the installation requirements, the work completed and the final result.
+
+This is far stronger than a generic claim that THURSTECH is the best installer in Ogun State.
+13.3 Trust signals on the website
+We should include:
+- Registered company information.
+- Correct company contact details.
+- Actual business address, if applicable.
+- Real photographs.
+- Genuine customer testimonials.
+- Warranty terms.
+- Clear quotations and payment policies.
+- Staff or technician profiles, where appropriate.
+- Actual project experience.
+- Privacy policy and terms of service.
+Never claim to be an authorised dealer, certified installer or manufacturer partner unless that status can be verified.
+
+PART 14 — Internal linking strategy
+Internal linking helps Google discover the relationships between our pages.
+
+Consider this example:
+Homepage
+
+Main AC supplier and HVAC company page
+
+
+Products
+
+Catalogue
+
+
+Services
+
+Installation
+
+
+Locations
+
+Ogun State
+
+
+
+
+Product pages
+
+LG, Hisense, Panasonic
+
+
+Service pages
+
+Repair, installation
+
+
+Location pages
+
+Sagamu, Ikenne
+
+
+
+
+Examples of useful internal links:
+- Homepage → AC installation page.
+- Installation page → relevant AC products.
+- Product page → installation service.
+- Sagamu location page → contact page.
+- Blog article → relevant product category.
+- Product page → related products.
+Use meaningful anchor text.
+
+For example:
+<a href="/services/ac-installation/">
+  Professional AC installation services
+</a>
+
+
+Avoid using "click here" for every internal link.
+
+PART 15 — Blog strategy: capturing customers before they buy
+A blog is not just for publishing random articles.
+
+It should attract people researching air conditioning products and services and guide them towards relevant commercial pages.
+
+Here is my recommended initial content calendar.
+Article title	Main search intention
+How Much Does AC Installation Cost in Nigeria?	Commercial research
+Best Air Conditioner Brands in Nigeria	Product research
+Inverter vs Non-Inverter AC: Which Should You Buy?	Product research
+How to Choose the Right AC Capacity for Your Room	Educational
+How Often Should You Service Your AC?	Maintenance
+Common Reasons Your AC Is Not Cooling	Repair
+How to Maintain Your AC During Harmattan	Seasonal
+Choosing an AC for a Commercial Office	Commercial
+Split AC vs Cassette AC	Product comparison
+What to Check Before Buying an Air Conditioner in Nigeria	Purchase preparation
+
+Each article should have:
+- A unique SEO title.
+- A unique meta description.
+- A clear H1.
+- Useful original information.
+- Relevant images.
+- Internal links.
+- A clear publication or update date where appropriate.
+- An enquiry or service CTA.
+Don't publish ten AI-generated articles containing the same generic information. The content needs to be factually accurate and genuinely helpful.
+
+PART 16 — Other technical SEO requirements
+Here are additional technical elements I would put into the implementation specification.
+Element	Implementation	Why it matters
+HTTPS	Force HTTPS	Secure access
+HTTP status	200 for valid pages	Indexable responses
+301 redirects	Permanent URL changes	Preserve URL continuity
+404 page	Genuine not-found response	Avoid misleading errors
+500 handling	Correct server error responses	Reliability
+Canonical URLs	One preferred URL per page	Duplicate management
+Sitemap	Automated XML sitemap	URL discovery
+Robots.txt	Correct crawl instructions	Crawl management
+Breadcrumbs	Visible navigation	User experience
+Mobile design	Responsive layout	Mobile usability
+Structured data	JSON-LD	Entity understanding
+Image optimisation	Modern formats	Performance
+Internal links	Crawlable anchors	Discovery
+Pagination	Proper paginated navigation	Product catalogue
+Search filters	Avoid indexing unlimited filter URLs	Duplicate prevention
+URL slugs	Descriptive, lowercase URLs	Clarity
+
+Additional considerations for the THURSTECH product catalogue
+Since products are stored in Supabase, we need to prevent SEO problems from the database and application layer.
+
+For example:
+1. A deleted product should not continue appearing as an active product page.
+2. An out-of-stock product should not automatically disappear if it is still a useful page.
+3. A temporary stock shortage should not automatically generate a 404.
+4. Duplicate products should not generate multiple competing URLs.
+5. Products without meaningful descriptions should not be published as thin pages.
+6. Private or unpublished products must not appear in the sitemap.
+7. Filter combinations should not create thousands of low-value indexable URLs.
+8. Product images must be publicly accessible to search engine crawlers.
+For deleted products, use a 301 redirect if there is a genuinely equivalent replacement, or a proper 404/410 when the page has no useful replacement.
+
+PART 17 — Google Analytics and SEO monitoring
+We need to know whether our SEO work is producing actual business results.
+
+Ranking alone is not enough.
+
+A website could receive 5,000 visits and produce very few enquiries. Another could receive 300 highly relevant visits and generate more customers.
+17.1 Google Search Console
+Google Search ConsoleUse it to monitor:
+- Total impressions.
+- Total clicks.
+- Click-through rate (CTR).
+- Average position.
+- Queries customers use.
+- Indexed pages.
+- Pages excluded from indexing.
+- Crawl errors.
+- Sitemap status.
+- Core Web Vitals.
+17.2 Google Analytics 4
+Google Analytics 4Track events such as:
+Event	What it measures
+phone_click	User clicks the phone number
+whatsapp_click	User opens WhatsApp
+quote_request	User submits a quotation request
+product_view	User views a product
+product_enquiry	User enquires about a product
+contact_form_submit	Contact form submission
+service_enquiry	Service request
+
+We should track conversions rather than merely page views.
+17.3 Ranking reports
+I recommend tracking the following initial keyword groups:
+Commercial keyword tracking
+- AC supplier in Sagamu.
+- AC installer in Sagamu.
+- AC suppliers in Ogun State.
+- AC installation in Ogun State.
+- Air conditioner sales in Ogun State.
+- HVAC services in Ogun State.
+- AC supplier in Nigeria.
+- HVAC company in Nigeria.
+  
+  Product keyword tracking
+- Inverter AC in Nigeria.
+- Hisense AC price in Nigeria.
+- LG AC supplier in Nigeria.
+- Panasonic air conditioner Nigeria.
+  
+  Service keyword tracking
+- AC repair in Sagamu.
+- AC maintenance in Ogun State.
+- Commercial AC installation Nigeria.
+
+Track these separately by geographical location. A ranking measured in Lagos may differ from a ranking measured in Sagamu.
+
+PART 18 — The information we must collect from the business
+Now we arrive at something very important.
+
+You asked not only for the code but also for the information you will need to put into the website and where you should put it.
+
+The website developer cannot manufacture these facts. We need accurate business information from THURSTECH.
+
+Here is the data collection specification.
+Information required	Where it goes	Importance
+Official business name	Header, footer, schema	Critical
+CAC registration details	About, business schema	High
+Official website domain	Canonical, sitemap, metadata	Critical
+Business address	Contact, local schema	Critical
+GPS coordinates	Maps and local schema	High
+Main phone number	Header, contact, schema	Critical
+WhatsApp number	CTA and contact	Critical
+Official email	Contact and footer	High
+Business hours	Contact, business profile	High
+Service areas	Location pages, profile	Critical
+Product brands	Catalogue, brand pages	High
+Product models	Product database	High
+Product prices	Product pages	High
+Product specifications	Product pages	Critical
+Warranty details	Product pages	High
+Installation capabilities	Service pages	Critical
+Repair capabilities	Service pages	High
+Maintenance capabilities	Service pages	High
+Project photographs	Portfolio	High
+Customer reviews	Testimonials, business profile	High
+Company logo	Header, schema, social media	High
+Social media links	Footer, schema	Medium
+Team and certifications	About and service pages	Where applicable
+
+18.1 Where to put the information technically
+Information placement guide
+HTML <head>
+
+Title, description, canonical, Open Graph, Twitter metadata, robots.
+
+
+HTML <body>
+
+H1, H2, company description, services, products, location information and contact details.
+
+
+JSON-LD
+
+Business identity, products, services, organisation and breadcrumbs.
+
+
+Supabase database
+
+Products, specifications, prices, availability, SEO fields, image references and published status.
+
+
+Google Business Profile
+
+Business name, categories, phone, address, service areas, opening hours, photographs and reviews.
+
+
+Google Search Console
+
+Domain verification, sitemap, indexing monitoring and search performance.
+
+
+Google Analytics
+
+Traffic, user behaviour, enquiries and conversions.
+
+
+
+PART 19 — Implementation roadmap: what we should do first
+I don't recommend implementing everything at once without testing. We should use a controlled implementation process.
+
+Here is the order I would follow for THURSTECH.
+THURSTECH SEO implementation phases
+1. Phase 1 — Business identity and research
+   Foundation
+   - Confirm the official domain.
+   - Collect company details.
+   - Confirm physical address and service areas.
+   - Research target keywords.
+   - Identify the primary competitors.
+2. Phase 2 — Technical SEO infrastructure
+   - Create reusable SEO component.
+   - Configure canonical URLs.
+   - Configure robots.txt.
+   - Generate XML sitemap.
+   - Add structured data.
+   - Configure 404 handling.
+   - Check production indexing settings.
+3. Phase 3 — On-page SEO
+   - Optimise homepage.
+   - Optimise product categories.
+   - Optimise service pages.
+   - Optimise brand pages.
+   - Add proper heading hierarchy.
+   - Implement internal links.
+4. Phase 4 — Local SEO
+   - Set up Google Business Profile.
+   - Verify business information.
+   - Add legitimate service areas.
+   - Publish location-specific content.
+   - Collect genuine customer reviews.
+5. Phase 5 — Product SEO
+   - Optimise Supabase product records.
+   - Generate individual product pages.
+   - Implement Product structured data.
+   - Add technical specifications.
+   - Optimise product images.
+6. Phase 6 — Content and authority
+   - Publish educational articles.
+   - Document completed installations.
+   - Develop legitimate industry partnerships.
+   - Build genuine backlinks.
+7. Phase 7 — Testing and launch
+   - Run production build.
+   - Test HTML output.
+   - Validate structured data.
+   - Test mobile performance.
+   - Submit sitemap.
+   - Request indexing.
+8. Phase 8 — Monitoring and improvement
+   - Monitor keyword performance.
+   - Review search queries.
+   - Improve pages with low CTR.
+   - Track enquiries.
+   - Expand into additional service locations.
+
+19.1 Suggested 90-day SEO programme
+Period	Main objective
+Days 1–14	Technical audit, research and business information
+Days 15–30	Metadata, schema, sitemap and main website pages
+Days 31–45	Product SEO, service pages and Google Business Profile
+Days 46–60	Location pages and educational articles
+Days 61–75	Project portfolio, reviews and authority building
+Days 76–90	Performance review, indexing improvements and content optimisation
+
+This is an implementation schedule, not a promise that the website will reach number one within 90 days. SEO growth is competitive and can take considerably longer.
