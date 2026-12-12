@@ -20,6 +20,7 @@ const whatsappMessage =
       <nav class="footer-nav" aria-label="Footer">
         <a href="/contact/">Contact Us</a>
         <a href="/privacy-policy/">Privacy Policy</a>
+        <a class="footer-cookies" href="/privacy-policy/#privacy-5">Cookies</a>
         <a href="/terms/">Terms &amp; Conditions</a>
         <a href={waLink(whatsappMessage)} target="_blank" rel="noopener noreferrer">WhatsApp</a>
       </nav>
@@ -162,6 +163,10 @@ const whatsappMessage =
     outline-offset: 2px;
   }
 
+  .footer-nav .footer-cookies {
+    display: none;
+  }
+
   .footer-contact {
     max-width: 42rem;
     margin: 0.5rem 0 0;
@@ -260,6 +265,10 @@ const whatsappMessage =
   }
 
   @media (min-width: 48rem) {
+    .footer-nav .footer-cookies {
+      display: inline-flex;
+    }
+
     .footer-content {
       padding-bottom: 2.5rem;
     }

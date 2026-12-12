@@ -1,0 +1,138 @@
+<aside class="cookie-notice" data-cookie-notice aria-label="Cookie and local storage notice">
+  <div class="cookie-notice-copy">
+    <p>We save your enquiry list on this device and use Cloudflare Turnstile to protect our forms. We don't use advertising cookies.</p>
+    <a href="/privacy-policy/#privacy-5">Privacy Policy</a>
+  </div>
+  <button class="cookie-notice-button" type="button" data-cookie-notice-dismiss>OK</button>
+</aside>
+
+<script is:inline>
+  (() => {
+    const notice = document.querySelector("[data-cookie-notice]");
+    const button = notice?.querySelector("[data-cookie-notice-dismiss]");
+    if (!notice || !button) return;
+
+    try {
+      if (localStorage.getItem("tt_notice")) return;
+    } catch {
+      // Storage may be unavailable; allow the visitor to dismiss this notice.
+    }
+
+    const body = document.body;
+    const reserveSpace = () => body.style.setProperty("--cookie-notice-space", `${Math.ceil(notice.getBoundingClientRect().height + 16)}px`);
+    const dismiss = () => {
+      try {
+        localStorage.setItem("tt_notice", JSON.stringify({ version: 1, date: new Date().toISOString() }));
+      } catch {
+        // The notice remains dismissible even when storage is unavailable.
+      }
+      notice.classList.remove("is-visible");
+      body.classList.remove("cookie-notice-visible");
+      body.style.removeProperty("--cookie-notice-space");
+      window.removeEventListener("resize", reserveSpace);
+    };
+
+    notice.classList.add("is-visible");
+    body.classList.add("cookie-notice-visible");
+    reserveSpace();
+    window.addEventListener("resize", reserveSpace, { passive: true });
+    button.addEventListener("click", dismiss, { once: true });
+  })();
+</script>
+
+<style>
+  .cookie-notice {
+    position: fixed;
+    z-index: 45;
+    right: auto;
+    bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+    left: 1rem;
+    display: flex;
+    width: min(28rem, calc(100% - 2rem));
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    margin: 0;
+    padding: 1rem;
+    border: 1px solid #d3dce8;
+    border-radius: 0.875rem;
+    background: #fff;
+    box-shadow: 0 8px 28px rgb(11 45 80 / 18%);
+    color: #0b2d50;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(0.5rem);
+    transition: opacity 150ms ease, transform 150ms ease, visibility 150ms;
+    visibility: hidden;
+  }
+
+  .cookie-notice.is-visible {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+    visibility: visible;
+  }
+
+  .cookie-notice-copy {
+    min-width: 0;
+    font-size: 0.875rem;
+    line-height: 1.45;
+  }
+
+  .cookie-notice-copy p {
+    margin: 0;
+  }
+
+  .cookie-notice-copy a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    color: #1557a6;
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .cookie-notice-button {
+    min-width: 3rem;
+    min-height: 3rem;
+    flex: 0 0 auto;
+    border: 0;
+    border-radius: 0.625rem;
+    background: #f47721;
+    color: #0b2d50;
+    font-size: 1rem;
+    font-weight: 800;
+  }
+
+  .cookie-notice a:focus-visible,
+  .cookie-notice button:focus-visible {
+    outline: 2px solid #1557a6;
+    outline-offset: 3px;
+  }
+
+  :global(body.cookie-notice-visible) {
+    padding-bottom: calc(var(--cookie-notice-space, 0px) + 1rem + env(safe-area-inset-bottom, 0px));
+  }
+
+  @media (max-width: 47.999rem) {
+    .cookie-notice {
+      right: 0;
+      bottom: env(safe-area-inset-bottom, 0px);
+      left: 0;
+      width: 100%;
+      margin: 0;
+      border-right: 0;
+      border-bottom: 0;
+      border-left: 0;
+      border-radius: 0.875rem 0.875rem 0 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cookie-notice {
+      transition: none;
+      transform: none;
+    }
+  }
+</style>
