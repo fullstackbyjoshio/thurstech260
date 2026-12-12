@@ -1,5 +1,9 @@
 ---
 import Base from "../../layouts/Base.astro";
 import AdminApp from "../../components/AdminApp";
+import { SUPABASE_URL } from "../../lib/supabase";
 ---
-<Base title="Admin" description="THURSTECH staff area" noindex bare><AdminApp client:only="react" /></Base>
+<Base title="Admin" description="THURSTECH staff area" noindex bare>
+  <link slot="head" rel="preconnect" href={SUPABASE_URL} crossorigin />
+  <AdminApp client:only="react" />
+</Base>
