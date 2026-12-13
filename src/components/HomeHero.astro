@@ -11,45 +11,87 @@ const avifSrcSet = hero.widths.map((width) => `${hero.base}-${width}.avif ${widt
 const webpSrcSet = hero.widths.map((width) => `${hero.base}-${width}.webp ${width}w`).join(", ");
 ---
 
+<style is:inline>
+  .home-hero .hero-title {
+    font-family: "DM Serif Display", "DM Serif Fallback", Georgia, serif;
+  }
+
+  .home-hero {
+    display: flex;
+    flex-direction: column;
+    background: linear-gradient(180deg, #1557a6 0%, #0b3d80 100%);
+  }
+
+  .hero-content {
+    margin-top: -72px;
+  }
+
+  .hero-photo {
+    height: 230px;
+    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 55%, rgba(0, 0, 0, 0.3) 70%, transparent 100%);
+    mask-image: linear-gradient(to bottom, #000 0, #000 55%, rgba(0, 0, 0, 0.3) 70%, transparent 100%);
+  }
+
+  .hero-trust-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+
+  @media (min-width: 400px) {
+    .hero-photo { height: 260px; }
+  }
+
+  @media (min-width: 640px) {
+    .hero-content { margin-top: -96px; }
+    .hero-photo { height: 340px; }
+  }
+
+  @media (min-width: 768px) {
+    .hero-photo { height: 400px; }
+    .hero-trust-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; }
+  }
+
+  @media (min-width: 1024px) {
+    .hero-content { margin-top: 0; }
+    .hero-photo {
+      height: 480px;
+      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 38%, #000 100%);
+      mask-image: linear-gradient(to bottom, transparent 0, #000 38%, #000 100%);
+    }
+  }
+
+  @media (max-width: 359px) {
+    .hero-title { font-size: 2.25rem; }
+    .hero-trust-item { flex-wrap: wrap; }
+    .hero-trust-item > span:last-child { flex: 0 0 100%; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .home-hero *, .hero-trust-grid * { animation: none !important; }
+  }
+</style>
+
 <section aria-labelledby="hero-title" class="home-hero relative isolate overflow-hidden text-white">
-  <div class="container-page relative z-10 max-w-3xl pt-12 text-center md:pt-[72px] lg:pt-[88px]">
+  <div class="hero-content container-page relative z-10 order-2 max-w-3xl pt-0 text-center lg:order-1 lg:pt-10">
     <h1 id="hero-title" class="hero-title font-display text-balance tracking-tight leading-[1.05] text-[2.6rem] text-white sm:text-6xl lg:text-7xl">
       <span class="sr-only">We sell, install and service AC &amp; HVAC units.</span>
       <span aria-hidden="true" class="block">We <TextRotate texts={["sell", "install", "service"]} pillClass="bg-accent text-navy rounded-xl px-3 md:px-4 py-0.5 md:py-1" /></span>
       <span aria-hidden="true" class="block">AC &amp; HVAC units.</span>
     </h1>
-    <p class="mx-auto mt-5 max-w-xl text-lg text-white/95 md:text-xl">
+    <p class="mx-auto mt-3 max-w-xl text-base text-white/95 sm:mt-4 sm:text-lg">
       Pick your unit. Send an enquiry. Get a quote on WhatsApp.
     </p>
-    <div class="hero-reveal mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
-      <a href="/products/" class="inline-flex min-h-[48px] items-center justify-center rounded-full bg-accent px-7 text-base font-bold text-navy transition-colors duration-[120ms] hover:bg-[#FF8A3D]">
+    <div class="mt-5 grid w-full grid-cols-2 gap-3 lg:mx-auto lg:mt-8 lg:w-fit">
+      <a href="/products/" class="inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-accent px-3 text-base font-bold text-navy transition-colors duration-[120ms] hover:bg-[#FF8A3D] lg:px-7">
         Browse units
       </a>
-      <a href="/contact/" class="inline-flex min-h-[48px] items-center justify-center rounded-full bg-white px-7 text-base font-bold text-navy transition-colors duration-[120ms] hover:bg-sky">
+      <a href="/contact/" class="inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-white px-3 text-base font-bold text-navy transition-colors duration-[120ms] hover:bg-sky lg:px-7">
         Get a quote
       </a>
     </div>
-    <div class="hero-reveal relative z-10 mx-auto mt-8 flex max-w-2xl flex-wrap justify-center gap-2">
-      <!-- OWNER TO CONFIRM: brands and service area -->
-      <span class="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-white bg-white/90 px-3.5 text-sm font-bold text-navy">
-        <BadgeCheck size={16} strokeWidth={2} className="shrink-0 text-brand" aria-hidden="true" />
-        CAC RC 1577031
-      </span>
-      <span class="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-white bg-white/90 px-3.5 text-sm font-bold text-navy">
-        <Tag size={16} strokeWidth={2} className="shrink-0 text-brand" aria-hidden="true" />
-        Panasonic · LG · Hisense
-      </span>
-      <span class="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-white bg-white/90 px-3.5 text-sm font-bold text-navy">
-        <MapPin size={16} strokeWidth={2} className="shrink-0 text-brand" aria-hidden="true" />
-        Sagamu, Ogun State
-      </span>
-      <span class="inline-flex min-h-[40px] items-center gap-2 rounded-full border border-white bg-white/90 px-3.5 text-sm font-bold text-navy">
-        <MessageCircle size={16} strokeWidth={2} className="shrink-0 text-brand" aria-hidden="true" />
-        Quotes on WhatsApp
-      </span>
-    </div>
   </div>
-  <div class="hero-photo relative z-0 mx-auto -mt-6 max-w-5xl md:mt-[-1.5rem]">
+  <div class="hero-photo relative z-0 order-1 w-full lg:order-2 lg:mx-auto lg:-mt-16 lg:max-w-5xl">
     <picture>
       <source type="image/avif" srcset={avifSrcSet} sizes={imageSizes} />
       <source type="image/webp" srcset={webpSrcSet} sizes={imageSizes} />
@@ -60,59 +102,30 @@ const webpSrcSet = hero.widths.map((width) => `${hero.base}-${width}.webp ${widt
         alt={hero.alt}
         fetchpriority="high"
         decoding="async"
-        class="block h-[260px] w-full object-cover object-top sm:h-[340px] md:h-[420px] lg:h-[480px]"
+        sizes={imageSizes}
+        class="block h-full w-full object-cover object-[50%_30%] lg:object-top"
       />
     </picture>
   </div>
-  <style>
-    @font-face {
-      font-family: "DM Serif Display Fallback";
-      src: local("Georgia");
-      size-adjust: 104.5%;
-      ascent-override: 90%;
-      descent-override: 22%;
-      line-gap-override: 0%;
-    }
-
-    .home-hero .hero-title {
-      font-family: "DM Serif Display", "DM Serif Display Fallback", Georgia, serif;
-    }
-
-    .home-hero {
-      background: linear-gradient(180deg, #0b3d80 0%, #1557a6 36%, #3f83d6 66%, #cfe2f7 90%, #eaf2fc 100%);
-    }
-
-    .home-hero::after {
-      position: absolute;
-      right: 0;
-      bottom: 0;
-      left: 0;
-      height: 40px;
-      background: linear-gradient(180deg, transparent, #fff);
-      content: "";
-      pointer-events: none;
-    }
-
-    .hero-photo {
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 38%, #000 100%);
-      mask-image: linear-gradient(to bottom, transparent 0, #000 38%, #000 100%);
-    }
-
-    .hero-reveal {
-      animation: hero-reveal 300ms ease-out both;
-    }
-
-    @keyframes hero-reveal {
-      from { opacity: 0; }
-      to { opacity: 1; }
-    }
-
-    @media (max-width: 359px) {
-      .hero-title { font-size: 2.25rem; }
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .hero-reveal { animation: none; }
-    }
-  </style>
 </section>
+<div class="hero-trust border-t border-[#D3DCE8] bg-white">
+  <div class="container-page hero-trust-grid py-3">
+    <!-- OWNER TO CONFIRM: brands and service area -->
+    <span class="hero-trust-item flex min-h-[56px] items-center gap-2.5 rounded-xl border border-[#D3DCE8] bg-white px-3 py-2.5 text-sm font-bold text-navy">
+      <BadgeCheck size={20} strokeWidth={2} className="shrink-0 text-[#1557A6]" aria-hidden="true" />
+      <span>CAC RC 1577031</span>
+    </span>
+    <span class="hero-trust-item flex min-h-[56px] items-center gap-2.5 rounded-xl border border-[#D3DCE8] bg-white px-3 py-2.5 text-sm font-bold text-navy">
+      <Tag size={20} strokeWidth={2} className="shrink-0 text-[#1557A6]" aria-hidden="true" />
+      <span>Panasonic · LG · Hisense</span>
+    </span>
+    <span class="hero-trust-item flex min-h-[56px] items-center gap-2.5 rounded-xl border border-[#D3DCE8] bg-white px-3 py-2.5 text-sm font-bold text-navy">
+      <MapPin size={20} strokeWidth={2} className="shrink-0 text-[#1557A6]" aria-hidden="true" />
+      <span>Sagamu, Ogun State</span>
+    </span>
+    <span class="hero-trust-item flex min-h-[56px] items-center gap-2.5 rounded-xl border border-[#D3DCE8] bg-white px-3 py-2.5 text-sm font-bold text-navy">
+      <MessageCircle size={20} strokeWidth={2} className="shrink-0 text-[#1557A6]" aria-hidden="true" />
+      <span>Quotes on WhatsApp</span>
+    </span>
+  </div>
+</div>

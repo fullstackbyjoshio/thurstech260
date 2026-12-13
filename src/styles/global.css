@@ -5,6 +5,15 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: "DM Serif Fallback";
+  src: local("Georgia");
+  size-adjust: 104.5%;
+  ascent-override: 90%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
 @layer base {
   html { font-size: 16px; -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
   body { @apply bg-white font-sans text-base text-slate-800 antialiased; overflow-x: hidden; }

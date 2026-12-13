@@ -84,7 +84,7 @@ export default function EnquiryCart() {
 
   return (
     <>
-      <button type="button" className="btn btn-outline relative px-3" onClick={() => { setStep(cart.items.length ? "cart" : getLastEnquiry() ? "done" : "cart"); openCart(); }} aria-label={`Open enquiry cart, ${count} items`}>
+      <button type="button" className="btn btn-outline relative px-3" style={{ minWidth: 90 }} onClick={() => { setStep(cart.items.length ? "cart" : getLastEnquiry() ? "done" : "cart"); openCart(); }} aria-label={`Open enquiry cart, ${count} items`}>
         <ShoppingCart size={20} aria-hidden /><span className="hidden sm:inline">Enquiry</span>
         <span className="ml-1 min-w-[1.5rem] rounded-full bg-accent px-1.5 text-center text-sm font-bold text-navy">{count}</span>
       </button>
