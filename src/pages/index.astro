@@ -14,14 +14,11 @@ import FinalCta from "../components/home/FinalCta.astro";
 import { hero } from "../config/hero";
 import { homeCopy } from "../config/home";
 import { listProducts } from "../lib/catalog";
-import { SITE } from "../config/site";
 Astro.response.headers.set("Cache-Control", "public, max-age=60, s-maxage=300, stale-while-revalidate=600");
 const { products } = await listProducts({ featured: true, limit: 8 });
 const displayProducts = products.filter((product) => !product.name.startsWith("[SAMPLE]") && product.product_images.length > 0);
-const site = Astro.site!.origin;
-const websiteLd = { "@context": "https://schema.org", "@type": "WebSite", name: SITE.name, url: site };
 ---
-<Base title="THURSTECH | HVAC, Air Conditioning & Electronics in Nigeria" description="THURSTECH Nigeria Limited sells, installs and services HVAC systems, air conditioners and electronics. Request a quote or enquire on WhatsApp." jsonLd={[websiteLd]}>
+<Base title="AC Supplier & Installer in Sagamu, Ogun State | THURSTECH" description="THURSTECH Nigeria Limited supplies air conditioners and HVAC equipment, with installation and service in Sagamu, Ogun State.">
   <link
     slot="head"
     rel="preload"

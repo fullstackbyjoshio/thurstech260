@@ -6,5 +6,8 @@ export const onRequest = defineMiddleware(async (_ctx, next) => {
   const res = await next();
   if (import.meta.env.DEV) return res; // keep Vite HMR / local Supabase working
   try { for (const [k, v] of Object.entries(SECURITY_HEADERS)) res.headers.set(k, v); } catch { /* immutable */ }
+  if (/^\/admin(?:\/|$)/.test(new URL(_ctx.request.url).pathname)) {
+    try { res.headers.set("X-Robots-Tag", "noindex, nofollow"); } catch { /* immutable */ }
+  }
   return res;
 });

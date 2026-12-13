@@ -1,0 +1,33 @@
+---
+import { absoluteSeoUrl, canonicalPath, SEO } from "../lib/seo";
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string;
+  image?: string;
+  type?: string;
+  noindex?: boolean;
+}
+
+const { title, description, path = Astro.url.pathname, image = SEO.defaultOgImage, type = "website", noindex = false } = Astro.props;
+const pageTitle = title.includes(SEO.siteName) ? title : `${title} | ${SEO.siteName}`;
+const canonical = absoluteSeoUrl(canonicalPath(path));
+const absoluteImage = image.startsWith("http://") || image.startsWith("https://") ? image : absoluteSeoUrl(image);
+---
+
+<title>{pageTitle}</title>
+<meta name="description" content={description} />
+{canonical && <link rel="canonical" href={canonical} />}
+{noindex && <meta name="robots" content="noindex, nofollow" />}
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content={SEO.siteName} />
+<meta property="og:title" content={pageTitle} />
+<meta property="og:description" content={description} />
+{canonical && <meta property="og:url" content={canonical} />}
+{absoluteImage && <meta property="og:image" content={absoluteImage} />}
+<meta property="og:locale" content={SEO.locale} />
+<meta name="twitter:card" content={absoluteImage ? "summary_large_image" : "summary"} />
+<meta name="twitter:title" content={pageTitle} />
+<meta name="twitter:description" content={description} />
+{absoluteImage && <meta name="twitter:image" content={absoluteImage} />}

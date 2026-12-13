@@ -4,6 +4,7 @@ import Base from "../../layouts/Base.astro";
 import AddToEnquiry from "../../components/AddToEnquiry";
 import { getProduct, stockStatus, formatNgn } from "../../lib/catalog";
 import { imageUrl } from "../../lib/supabase";
+import { absoluteSeoUrl } from "../../lib/seo";
 const p = await getProduct(Astro.params.slug!);
 if (!p) {
   Astro.response.status = 404;
@@ -15,8 +16,7 @@ Astro.response.headers.set(
 );
 const st = stockStatus(p);
 const imgs = [...p.product_images].sort((a, b) => a.sort_order - b.sort_order);
-const site = Astro.site!.origin;
-const url = new URL(`/products/${p.slug}/`, site).href;
+const url = absoluteSeoUrl(`/products/${p.slug}/`);
 const unavailable = p.availability_mode === "discontinued";
 const productLd: Record<string, unknown> = {
   "@context": "https://schema.org",
@@ -24,7 +24,7 @@ const productLd: Record<string, unknown> = {
   name: p.name,
   sku: p.sku,
   description: p.description ?? p.name,
-  url,
+  ...(url ? { url } : {}),
   ...(p.brands && { brand: { "@type": "Brand", name: p.brands.name } }),
   ...(imgs[0] && { image: imageUrl(imgs[0].storage_path) }),
 };
@@ -34,7 +34,7 @@ if (p.pricing_type === "fixed_price" && p.price !== null)
     "@type": "Offer",
     priceCurrency: "NGN",
     price: p.price,
-    url,
+    ...(url ? { url } : {}),
     availability: unavailable
       ? "https://schema.org/Discontinued"
       : p.availability_mode === "pre_order"
