@@ -53,7 +53,7 @@ const dropdownIsCurrent = (item: (typeof NAV)[number]) =>
     column.items.some((entry) => pathMatches(entry.href))));
 ---
 
-<nav class="desktop-nav ml-6 hidden md:block" aria-label="Primary">
+<nav class="desktop-nav ml-6 hidden lg:block" aria-label="Primary">
   <ul class="nav-list relative flex items-center gap-1 rounded-full border border-[#D3DCE8] bg-white p-1">
     <span class="nav-pill" aria-hidden="true"></span>
     {NAV.map((item, index) => {

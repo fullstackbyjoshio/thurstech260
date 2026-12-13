@@ -18,6 +18,11 @@ export interface AdminProduct {
   brand_id: string | null;
   name: string;
   description: string | null;
+  model_number: string | null;
+  short_description: string | null;
+  warranty: string | null;
+  display_size: "S" | "M" | "L" | "XL";
+  sort_order: number;
   pricing_type: "fixed_price" | "quote_only";
   price: number | null;
   availability_mode: "normal" | "pre_order" | "discontinued";

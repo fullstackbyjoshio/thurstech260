@@ -1,6 +1,7 @@
 ---
 import EnquiryCart from "./EnquiryCart";
 import DesktopNav from "./DesktopNav.astro";
+import CurvedMenu from "./CurvedMenu";
 import { SITE } from "../config/site";
 ---
 <style is:inline>
@@ -19,13 +20,16 @@ import { SITE } from "../config/site";
     <div class="header-actions ml-auto flex items-center gap-2">
       <a href="/contact/" class="btn btn-primary hidden lg:inline-flex">Request a Quote</a>
       <EnquiryCart client:idle />
-      <details class="relative md:hidden">
-        <summary class="btn btn-outline cursor-pointer list-none px-3" style="min-width: 44px" aria-label="Menu">☰</summary>
-        <nav class="absolute right-0 mt-2 w-56 rounded-lg border border-slate-200 bg-white p-2 shadow-lg" aria-label="Mobile">
-          {SITE.nav.map((n) => <a href={n.href} class="flex min-h-[44px] items-center rounded px-3 font-bold text-navy hover:bg-sky">{n.label}</a>)}
-          <a href="/contact/" class="btn btn-primary mt-1 w-full">Request a Quote</a>
-        </nav>
-      </details>
+      <CurvedMenu
+        client:load
+        navItems={SITE.nav.map((item) => ({ heading: item.label, href: item.href }))}
+        footerLinks={[
+          { label: "Call THURSTECH", href: `tel:${SITE.phones[0].tel}`, icon: "phone" },
+          { label: "WhatsApp THURSTECH", href: `https://wa.me/${SITE.whatsapp}`, icon: "whatsapp" },
+          { label: "Email THURSTECH", href: `mailto:${SITE.email}`, icon: "email" },
+        ]}
+        currentPath={Astro.url.pathname}
+      />
     </div>
   </div>
 </header>
@@ -57,9 +61,6 @@ import { SITE } from "../config/site";
       min-width: 0;
     }
 
-    .header-actions details nav {
-      width: min(14rem, calc(100vw - 2rem));
-    }
   }
 
   @media (min-width: 768px) and (max-width: 1023.98px) {

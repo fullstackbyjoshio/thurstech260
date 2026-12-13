@@ -1,0 +1,38 @@
+/*
+ * Catalogue design tokens. The VS Code agent must map these to THURSTECH's existing theme
+ * (colours and fonts already used by the site) so the catalogue matches the rest of the website.
+ */
+.thur-cat {
+  --cat-wall: #f4f6f9;
+  --cat-surface: #ffffff;
+  --cat-ink: #0b2d50;
+  --cat-muted: #64748b;
+  --cat-faint: #94a3b8;
+  --cat-line: #cbd5e1;
+  --cat-font-display: 'DM Serif Display', Georgia, serif; /* already installed (@fontsource/dm-serif-display) */
+  --cat-font-body: 'Inter', system-ui, sans-serif;        /* already installed (@fontsource/inter) */
+
+  background: var(--cat-wall);
+  color: var(--cat-ink);
+  font-family: var(--cat-font-body);
+}
+
+.thur-cat .cat-display {
+  font-family: var(--cat-font-display);
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.thur-cat .no-scrollbar { scrollbar-width: none; }
+.thur-cat .no-scrollbar::-webkit-scrollbar { display: none; }
+
+@keyframes cat-pulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+.thur-cat .cat-skeleton { animation: cat-pulse 1.4s ease-in-out infinite; background: #e7e3dc; border-radius: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .thur-cat *, .thur-cat *::before, .thur-cat *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

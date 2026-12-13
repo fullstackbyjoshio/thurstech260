@@ -23,9 +23,9 @@ import { homeCopy, services } from "../../config/home";
         {services.map((service, index) => {
           const Icon = index === 0 ? Snowflake : index === 1 ? Wrench : Settings;
           return (
-            <div class:list={["service-visual", `service-visual-${service.key}`, index === 0 && "is-initial"]} aria-hidden="true">
+            <div class:list={["service-visual", `service-visual-${service.key}`, index === 0 && "is-initial"]}>
               {service.image ? (
-                <img src={service.image} alt="" width="960" height="640" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover" />
+                <img src={service.image} alt={service.imageAlt} width="1200" height="675" loading="lazy" decoding="async" class="absolute inset-0 h-full w-full object-cover" />
               ) : (
                 <div class="grid h-full w-full place-items-center bg-gradient-to-br from-brand to-navy text-white">
                   <Icon size={64} strokeWidth={1.5} />
@@ -60,7 +60,7 @@ import { homeCopy, services } from "../../config/home";
               <div class="px-4 pb-4">
                 <div class="overflow-hidden rounded-lg bg-brand">
                   {service.image ? (
-                    <img src={service.image} alt={service.imageAlt} width="960" height="640" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover" />
+                    <img src={service.image} alt={service.imageAlt} width="1200" height="675" loading="lazy" decoding="async" class="aspect-[4/3] w-full object-cover" />
                   ) : (
                     <div class="grid aspect-[4/3] place-items-center bg-gradient-to-br from-brand to-navy text-white" aria-hidden="true">
                       <Icon size={48} strokeWidth={1.5} />

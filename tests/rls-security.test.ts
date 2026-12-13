@@ -41,6 +41,15 @@ describe("anon cannot write", () => {
 });
 
 describe("anon public reads are limited", () => {
+  it("can read the safe catalogue view and version", async () => {
+    const catalogue = await anon.from("catalogue_products").select("sku,name").limit(100);
+    expect(catalogue.error).toBeNull();
+    expect((catalogue.data ?? []).every((product) => !product.sku.startsWith("SAMPLE-"))).toBe(true);
+    expect((await anon.from("catalogue_version").select("*").limit(1)).error).toBeNull();
+  });
+  it("cannot read an inventory table", async () => {
+    expect((await anon.from("inventory").select("*").limit(5)).error).not.toBeNull();
+  });
   it("only sees active products", async () => {
     const { data, error } = await anon.from("products").select("id,is_active");
     expect(error).toBeNull();

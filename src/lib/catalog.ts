@@ -27,7 +27,8 @@ const cols = (brand: boolean, cat: boolean, full: boolean) =>
 export async function listProducts(o: { q?: string; category?: string; brand?: string; page?: number; featured?: boolean; limit?: number }) {
   const page = Math.max(1, o.page ?? 1), size = o.limit ?? PAGE_SIZE, from = (page - 1) * size;
   let q = publicClient().from("products").select(cols(!!o.brand, !!o.category, false), { count: "exact" })
-    .eq("is_active", true).order("is_featured", { ascending: false }).order("name").range(from, from + size - 1);
+    .eq("is_active", true).not("name", "ilike", "[SAMPLE]%")
+    .order("is_featured", { ascending: false }).order("name").range(from, from + size - 1);
   if (o.featured) q = q.eq("is_featured", true);
   if (o.category) q = q.eq("categories.slug", o.category);
   if (o.brand) q = q.eq("brands.slug", o.brand);
@@ -37,7 +38,8 @@ export async function listProducts(o: { q?: string; category?: string; brand?: s
   return { products: (data ?? []) as unknown as Product[], total: count ?? 0, page, pages: Math.max(1, Math.ceil((count ?? 0) / size)) };
 }
 export async function getProduct(slug: string) {
-  const { data } = await publicClient().from("products").select(cols(false, false, true)).eq("slug", slug).eq("is_active", true).maybeSingle();
+  const { data } = await publicClient().from("products").select(cols(false, false, true))
+    .eq("slug", slug).eq("is_active", true).not("name", "ilike", "[SAMPLE]%").maybeSingle();
   return data as unknown as Product | null;
 }
 export async function listCategories() {

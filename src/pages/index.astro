@@ -15,8 +15,7 @@ import { hero } from "../config/hero";
 import { homeCopy } from "../config/home";
 import { listProducts } from "../lib/catalog";
 Astro.response.headers.set("Cache-Control", "public, max-age=60, s-maxage=300, stale-while-revalidate=600");
-const { products } = await listProducts({ featured: true, limit: 8 });
-const displayProducts = products.filter((product) => !product.name.startsWith("[SAMPLE]") && product.product_images.length > 0);
+const { products: displayProducts } = await listProducts({ featured: true, limit: 8 });
 ---
 <Base title="AC Supplier & Installer in Sagamu, Ogun State | THURSTECH" description="THURSTECH Nigeria Limited supplies air conditioners and HVAC equipment, with installation and service in Sagamu, Ogun State.">
   <link

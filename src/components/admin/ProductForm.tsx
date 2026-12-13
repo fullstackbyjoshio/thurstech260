@@ -36,6 +36,11 @@ type ImageDraft = NewImage | ExistingImage;
 type SpecRow = { key: string; value: string };
 type ProductValues = {
   name: string;
+  modelNumber: string;
+  shortDescription: string;
+  warranty: string;
+  displaySize: "S" | "M" | "L" | "XL";
+  sortOrder: number;
   sku: string;
   slug: string;
   categoryId: string;
@@ -54,6 +59,11 @@ type ProductValues = {
 
 const productSchema = z.object({
   name: z.string().trim().min(2, "Enter at least 2 characters").max(120, "Use no more than 120 characters"),
+  modelNumber: z.string().trim().max(100, "Use no more than 100 characters"),
+  shortDescription: z.string().trim().max(300, "Use no more than 300 characters"),
+  warranty: z.string().trim().max(200, "Use no more than 200 characters"),
+  displaySize: z.enum(["S", "M", "L", "XL"]),
+  sortOrder: z.number().int().min(0, "Enter zero or a positive whole number"),
   sku: z.string().trim().min(1, "SKU is required").max(80, "Use no more than 80 characters"),
   slug: z.string().trim().regex(/^[a-z0-9]+(?:-[a-z0-9]+)*$/, "Use lowercase letters, numbers and single hyphens"),
   categoryId: z.string().min(1, "Choose a category"),
@@ -127,6 +137,11 @@ export default function ProductForm({ product, isDark, categories: initialCatego
   const [categories, setCategories] = useState(initialCategories);
   const [brands, setBrands] = useState(initialBrands);
   const [name, setName] = useState(product?.name ?? "");
+  const [modelNumber, setModelNumber] = useState(product?.model_number ?? "");
+  const [shortDescription, setShortDescription] = useState(product?.short_description ?? "");
+  const [warranty, setWarranty] = useState(product?.warranty ?? "");
+  const [displaySize, setDisplaySize] = useState<ProductValues["displaySize"]>(product?.display_size ?? "M");
+  const [sortOrder, setSortOrder] = useState(String(product?.sort_order ?? 0));
   const [sku, setSku] = useState(product?.sku ?? "");
   const [slug, setSlug] = useState(product?.slug ?? "");
   const [slugTouched, setSlugTouched] = useState(Boolean(product));
@@ -324,6 +339,11 @@ export default function ProductForm({ product, isDark, categories: initialCatego
     const priceValue = price.trim() === "" ? null : Number(price);
     const parsed = productSchema.safeParse({
       name,
+      modelNumber,
+      shortDescription,
+      warranty,
+      displaySize,
+      sortOrder: Number(sortOrder),
       sku,
       slug,
       categoryId,
@@ -351,10 +371,6 @@ export default function ProductForm({ product, isDark, categories: initialCatego
       setFieldMessages(result.errors ?? {});
       return;
     }
-    if (imageCount < 3) {
-      setMessage("Add at least 3 images");
-      return;
-    }
     if (imageCount > MAX_IMAGES) {
       setMessage(`A product can have up to ${MAX_IMAGES} images.`);
       return;
@@ -370,6 +386,11 @@ export default function ProductForm({ product, isDark, categories: initialCatego
       brand_id: values.brandId,
       name: values.name.trim(),
       description: values.description.trim() || null,
+      model_number: values.modelNumber.trim() || null,
+      short_description: values.shortDescription.trim() || null,
+      warranty: values.warranty.trim() || null,
+      display_size: values.displaySize,
+      sort_order: values.sortOrder,
       pricing_type: values.pricingType,
       price: values.pricingType === "fixed_price" ? values.price : null,
       availability_mode: values.availability,
@@ -509,7 +530,7 @@ export default function ProductForm({ product, isDark, categories: initialCatego
           <div className={`sticky top-0 z-10 -mx-4 -mt-4 flex items-center justify-between gap-3 border-b p-4 md:static md:m-0 md:border-0 md:p-0 ${isDark ? "border-[#1D4570] bg-[#0B2D50]" : "border-slate-200 bg-white"}`}>
             <div className="min-w-0">
               <h2 id="product-form-title" className={`break-words text-xl font-bold ${isDark ? "text-white" : "text-navy"}`}>{product ? "Edit product" : "Add product"}</h2>
-              <p className={`mt-1 text-sm ${isDark ? "text-[#B9CDE3]" : "text-slate-600"}`}>Product images are required before saving.</p>
+              <p className={`mt-1 text-sm ${isDark ? "text-[#B9CDE3]" : "text-slate-600"}`}>Add catalogue details and optional product images.</p>
             </div>
             <button type="button" className="btn btn-outline shrink-0" onClick={onCancel} disabled={saving}>Cancel</button>
           </div>
@@ -520,6 +541,15 @@ export default function ProductForm({ product, isDark, categories: initialCatego
             {labelledField("Name", "product-name", <input id="product-name" className={inputClass} value={name} onChange={(event) => updateName(event.currentTarget.value)} maxLength={120} required />, "name")}
             {labelledField("SKU", "product-sku", <input id="product-sku" className={inputClass} value={sku} onChange={(event) => setSku(event.currentTarget.value)} disabled={Boolean(product)} required />, "sku")}
             {labelledField("Slug", "product-slug", <input id="product-slug" className={inputClass} value={slug} onChange={(event) => { setSlugTouched(true); setSlug(event.currentTarget.value); }} required />, "slug")}
+            {labelledField("Model number", "product-model", <input id="product-model" className={inputClass} value={modelNumber} onChange={(event) => setModelNumber(event.currentTarget.value)} maxLength={100} />, "modelNumber")}
+            {labelledField("Short description", "product-short-description", <input id="product-short-description" className={inputClass} value={shortDescription} onChange={(event) => setShortDescription(event.currentTarget.value)} maxLength={300} />, "shortDescription")}
+            {labelledField("Warranty", "product-warranty", <input id="product-warranty" className={inputClass} value={warranty} onChange={(event) => setWarranty(event.currentTarget.value)} maxLength={200} />, "warranty")}
+            {labelledField("Display size", "product-display-size", (
+              <select id="product-display-size" className={inputClass} value={displaySize} onChange={(event) => setDisplaySize(event.currentTarget.value as ProductValues["displaySize"])}>
+                {(["S", "M", "L", "XL"] as const).map((size) => <option key={size} value={size}>{size}</option>)}
+              </select>
+            ), "displaySize")}
+            {labelledField("Sort order", "product-sort-order", <input id="product-sort-order" className={inputClass} type="number" min="0" step="1" value={sortOrder} onChange={(event) => setSortOrder(event.currentTarget.value)} />, "sortOrder")}
             {labelledField("Category", "product-category", (
               <div className="flex gap-2">
                 <select id="product-category" className={`${inputClass} min-w-0 flex-1`} value={categoryId} onChange={(event) => setCategoryId(event.currentTarget.value)}>

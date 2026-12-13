@@ -34,7 +34,7 @@ export default function InventoryPanel({ isDark }: { isDark: boolean }) {
     try {
       const [{ data, error, count: total }, categoryResult, brandResult] = await Promise.all([
         sb.from("products")
-          .select("id,sku,slug,category_id,brand_id,name,description,pricing_type,price,availability_mode,stock_qty,reorder_level,specs,is_featured,is_active,created_at,updated_at,brands(name,slug),categories(name,slug),product_images(id,storage_path,alt_text,width,height,sort_order)", { count: "exact" })
+          .select("id,sku,slug,category_id,brand_id,name,description,model_number,short_description,warranty,display_size,sort_order,pricing_type,price,availability_mode,stock_qty,reorder_level,specs,is_featured,is_active,created_at,updated_at,brands(name,slug),categories(name,slug),product_images(id,storage_path,alt_text,width,height,sort_order)", { count: "exact" })
           .order("created_at", { ascending: false })
           .range(start, end)
           .overrideTypes<AdminProduct[], { merge: false }>(),
