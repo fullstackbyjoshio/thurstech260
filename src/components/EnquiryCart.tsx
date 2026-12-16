@@ -6,6 +6,7 @@ import { useCart, hydrateCart, openCart, closeCart, setQty, removeItem, ensureId
 import { enquirySchema, NIGERIAN_STATES } from "@shared/enquiry-schema";
 import { fetchWithRetry } from "../lib/http";
 import { SITE, waLink } from "../config/site";
+import Flow from "./ui/Flow";
 
 declare global { interface Window { turnstile?: { render: (el: HTMLElement, o: Record<string, unknown>) => string; reset: (id?: string) => void } } }
 type Step = "cart" | "form" | "done";
@@ -144,7 +145,7 @@ export default function EnquiryCart() {
             {step === "done" && last && (
               <div className="space-y-4">
                 <p>Your enquiry reference is <strong className="text-navy">{last.reference}</strong>. Tap below to send it to us on WhatsApp.</p>
-                <a className="btn btn-primary w-full" href={waLink(last.message)} target="_blank" rel="noopener noreferrer">Open WhatsApp</a>
+                <a className="flow btn btn-primary w-full" href={waLink(last.message)} target="_blank" rel="noopener noreferrer"><Flow>Open WhatsApp</Flow></a>
                 <button type="button" className="btn btn-outline w-full" onClick={async () => { setCopied(await copyText(last.message)); setTimeout(() => setCopied(false), 2000); }}>{copied ? "Copied ✓" : "Copy order summary"}</button>
                 <pre className="max-h-48 overflow-auto whitespace-pre-wrap rounded-lg bg-surface p-3 text-sm">{last.message}</pre>
                 <p className="text-sm">Not on WhatsApp? Call <a className="font-bold text-brand underline" href={`tel:${SITE.phones[0].tel}`}>{SITE.phones[0].display}</a> and quote your reference.</p>
@@ -153,8 +154,8 @@ export default function EnquiryCart() {
             )}
           </div>
 
-          {step === "cart" && cart.items.length > 0 && <div className="border-t p-4"><button type="button" className="btn btn-primary w-full" onClick={() => { ensureIdempotencyKey(); setErrors({}); setFormError(""); setStep("form"); }}>Continue</button></div>}
-          {step === "form" && <div className="flex gap-3 border-t p-4"><button type="button" className="btn btn-outline" onClick={() => setStep("cart")}>Back</button><button type="submit" form="enquiry-form" className="btn btn-primary flex-1" disabled={busy}>{busy ? "Sending…" : "Send enquiry"}</button></div>}
+          {step === "cart" && cart.items.length > 0 && <div className="border-t p-4"><button type="button" className="flow btn btn-primary w-full" onClick={() => { ensureIdempotencyKey(); setErrors({}); setFormError(""); setStep("form"); }}><Flow>Continue</Flow></button></div>}
+          {step === "form" && <div className="flex gap-3 border-t p-4"><button type="button" className="btn btn-outline" onClick={() => setStep("cart")}>Back</button><button type="submit" form="enquiry-form" className="flow btn btn-primary flex-1" disabled={busy}><Flow>{busy ? "Sending…" : "Send enquiry"}</Flow></button></div>}
         </div>
       </div>
     </>

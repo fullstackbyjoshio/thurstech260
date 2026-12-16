@@ -37,7 +37,7 @@ export default defineConfig({
             customSitemaps: [`${publicSiteUrl}/sitemap-products.xml`],
             filter: (page) => {
               const pathname = new URL(page).pathname;
-              return !/^\/(?:admin|login|api|404)(?:\/|$)/.test(pathname);
+              return !/^\/(?:admin|login|api|404|load-error)(?:\/|$)/.test(pathname);
             },
           }),
         ]

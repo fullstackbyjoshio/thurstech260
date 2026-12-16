@@ -1,8 +1,8 @@
 ---
 export const prerender = false;
 import Base from "../layouts/Base.astro";
-import ProductCard from "../components/ProductCard.astro";
 import HomeHero from "../components/HomeHero.astro";
+import HomeProductShelf from "../components/home/HomeProductShelf";
 import WhatWeDo from "../components/home/WhatWeDo.astro";
 import ShopByCategory from "../components/home/ShopByCategory.astro";
 import WhyChoose from "../components/home/WhyChoose.astro";
@@ -13,9 +13,7 @@ import Faq from "../components/home/Faq.astro";
 import FinalCta from "../components/home/FinalCta.astro";
 import { hero } from "../config/hero";
 import { homeCopy } from "../config/home";
-import { listProducts } from "../lib/catalog";
 Astro.response.headers.set("Cache-Control", "public, max-age=60, s-maxage=300, stale-while-revalidate=600");
-const { products: displayProducts } = await listProducts({ featured: true, limit: 8 });
 ---
 <Base title="AC Supplier & Installer in Sagamu, Ogun State | THURSTECH" description="THURSTECH Nigeria Limited supplies air conditioners and HVAC equipment, with installation and service in Sagamu, Ogun State.">
   <link
@@ -30,14 +28,7 @@ const { products: displayProducts } = await listProducts({ featured: true, limit
   <HomeHero />
   <WhatWeDo />
   <ShopByCategory />
-  {displayProducts.length > 0 && (
-    <section aria-labelledby="featured-products-title" class="container-page py-14 lg:py-[5.5rem]">
-      <h2 id="featured-products-title" class="mb-6 font-display text-[2rem] leading-tight lg:text-5xl">{homeCopy.featuredProducts.heading}</h2>
-      <div class="grid grid-cols-1 gap-4 min-[380px]:grid-cols-2 lg:grid-cols-4">
-        {displayProducts.map((product) => <ProductCard p={product} />)}
-      </div>
-    </section>
-  )}
+  <HomeProductShelf client:load heading={homeCopy.featuredProducts.heading} />
   <WhyChoose />
   <HowItWorks />
   <ServiceArea />

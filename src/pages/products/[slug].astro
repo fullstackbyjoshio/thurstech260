@@ -5,7 +5,14 @@ import AddToEnquiry from "../../components/AddToEnquiry";
 import { getProduct, stockStatus, formatNgn } from "../../lib/catalog";
 import { imageUrl } from "../../lib/supabase";
 import { absoluteSeoUrl } from "../../lib/seo";
-const p = await getProduct(Astro.params.slug!);
+import { withTimeout } from "../../lib/load-guard";
+import type { Product } from "../../lib/catalog";
+let p: Product | null;
+try {
+  p = await withTimeout(getProduct(Astro.params.slug!));
+} catch {
+  return Astro.rewrite("/load-error");
+}
 if (!p) {
   Astro.response.status = 404;
   return Astro.rewrite("/404");

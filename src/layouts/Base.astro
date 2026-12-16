@@ -6,6 +6,8 @@ import Footer from "../components/Footer.astro";
 import CookieNotice from "../components/CookieNotice.astro";
 import SEO from "../components/SEO.astro";
 import JsonLd from "../components/JsonLd.astro";
+import QuoteDialog from "../components/quote/QuoteDialog";
+import { SITE } from "../config/site";
 import dmSerifDisplayFont from "@fontsource/dm-serif-display/files/dm-serif-display-latin-400-normal.woff2?url";
 
 interface Props { title: string; description: string; path?: string; image?: string; type?: string; noindex?: boolean; jsonLd?: Record<string, unknown>[]; crumbs?: { name: string; path: string }[]; bare?: boolean }
@@ -31,6 +33,77 @@ const pagePath = Astro.props.path ?? Astro.url.pathname;
     {!bare && <Header />}
     <main id="main" class="flex-1"><slot /></main>
     {!bare && <Footer />}
+    <QuoteDialog client:idle whatsapp={SITE.whatsapp.replace(/\D/g, "")} />
     {!isAdminPage && <CookieNotice />}
+    <script is:inline>
+      const rotatorTimers = new Map();
+      let revealObserver = null;
+
+      function stopMotion() {
+        rotatorTimers.forEach((timer) => window.clearInterval(timer));
+        rotatorTimers.clear();
+        revealObserver?.disconnect();
+        revealObserver = null;
+        document.documentElement.classList.remove("js");
+      }
+
+      function startRotator(element) {
+        if (document.hidden || rotatorTimers.has(element)) return;
+        const words = Array.from(element.querySelectorAll(".rotator-word"));
+        if (words.length < 2) return;
+        const timer = window.setInterval(() => {
+          const current = words.findIndex((word) => word.classList.contains("is-active"));
+          words[current]?.classList.remove("is-active");
+          words[(current + 1) % words.length]?.classList.add("is-active");
+        }, 2800);
+        rotatorTimers.set(element, timer);
+      }
+
+      function onVisibilityChange() {
+        if (document.hidden) {
+          rotatorTimers.forEach((timer) => window.clearInterval(timer));
+          rotatorTimers.clear();
+          return;
+        }
+        document.querySelectorAll("[data-text-rotate]").forEach(startRotator);
+      }
+
+      function observeVisibleReveals() {
+        if (!revealObserver) return;
+        document.querySelectorAll(".reveal:not(.is-revealed)").forEach((element) => {
+          if (element.getClientRects().length > 0) revealObserver?.observe(element);
+        });
+      }
+
+      function initializeMotion() {
+        stopMotion();
+        document.querySelectorAll("[data-text-rotate]").forEach(startRotator);
+        document.querySelectorAll(".reveal-stagger").forEach((group) => {
+          Array.from(group.children).forEach((child, index) => {
+            if (child instanceof HTMLElement && child.classList.contains("reveal")) {
+              child.style.setProperty("--reveal-delay", `${Math.min(index, 6) * 70}ms`);
+            }
+          });
+        });
+
+        if ("IntersectionObserver" in window) {
+          revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              entry.target.classList.add("is-revealed");
+              observer.unobserve(entry.target);
+            });
+          }, { threshold: 0.12 });
+          document.documentElement.classList.add("js");
+          observeVisibleReveals();
+        }
+      }
+
+      document.addEventListener("visibilitychange", onVisibilityChange);
+      document.addEventListener("astro:before-swap", stopMotion);
+      document.addEventListener("astro:page-load", initializeMotion);
+      window.addEventListener("resize", observeVisibleReveals);
+      initializeMotion();
+    </script>
   </body>
 </html>

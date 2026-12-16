@@ -1,5 +1,7 @@
 // Business inputs supplied by the owner. Address/domain/hours are NOT invented (blueprint U-04, U-05).
 const wa = (import.meta.env.PUBLIC_WHATSAPP_NUMBER as string | undefined) ?? "2348034060091";
+export const FOOTER_WHATSAPP_MESSAGE =
+  "Hello THURSTECH, I love your website and I'd like a quotation for my installation. How can I get one?";
 export const SITE = {
   name: "THURSTECH",
   legalName: "THURSTECH Nigeria Limited",

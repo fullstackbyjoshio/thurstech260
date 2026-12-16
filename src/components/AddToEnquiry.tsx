@@ -2,6 +2,7 @@ import { useState } from "react";
 import Plus from "lucide-react/dist/esm/icons/plus";
 import Minus from "lucide-react/dist/esm/icons/minus";
 import { addItem } from "../lib/cart-store";
+import Flow from "./ui/Flow";
 
 interface Props { id: string; slug: string; name: string; sku: string; price: number | null; disabled?: boolean }
 
@@ -15,9 +16,9 @@ export default function AddToEnquiry({ id, slug, name, sku, price, disabled }: P
         <span className="min-w-[2.5rem] text-center font-bold" aria-live="polite">{qty}</span>
         <button type="button" className="btn min-h-[44px] min-w-[44px] px-0" aria-label="Increase quantity" onClick={() => setQty((q) => Math.min(500, q + 1))}><Plus size={18} aria-hidden /></button>
       </div>
-      <button type="button" disabled={disabled} className="btn btn-primary flex-1"
+      <button type="button" disabled={disabled} className="flow btn btn-primary flex-1"
         onClick={() => { addItem({ id, slug, name, sku, price }, qty); setAdded(true); setTimeout(() => setAdded(false), 1500); }}>
-        {added ? "Added ✓" : "Add to enquiry"}
+        <Flow>{added ? "Added ✓" : "Add to enquiry"}</Flow>
       </button>
     </div>
   );

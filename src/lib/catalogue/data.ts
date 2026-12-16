@@ -72,7 +72,27 @@ export async function fetchProducts(): Promise<Product[]> {
   const sb = publicClient();
   const { data, error } = await sb.from(VIEW).select('*');
   if (error) throw error;
-  return (data ?? []).map((r) => mapRow(r as Row)).filter((product) => !/^\s*\[?sample\]?/i.test(product.name));
+  const products = (data ?? [])
+    .map((r) => mapRow(r as Row))
+    .filter((product) => !/^\s*\[?sample\]?/i.test(product.name));
+  if (products.length < 2) return products;
+
+  const { data: timestamps, error: timestampError } = await sb
+    .from('products')
+    .select('id,created_at')
+    .eq('is_active', true)
+    .in('id', products.map((product) => product.id));
+  if (timestampError) throw timestampError;
+
+  const createdAtById = new Map((timestamps ?? []).map((row) => [String(row.id), Date.parse(row.created_at)]));
+  products.sort((a, b) => {
+    const aCreatedAt = createdAtById.get(a.id);
+    const bCreatedAt = createdAtById.get(b.id);
+    if (aCreatedAt === undefined) return bCreatedAt === undefined ? b.sortOrder - a.sortOrder : 1;
+    if (bCreatedAt === undefined) return -1;
+    return bCreatedAt - aCreatedAt;
+  });
+  return products;
 }
 
 /** Calls onChange whenever the admin changes inventory (via the catalogue_version row). Returns an unsubscribe fn. */

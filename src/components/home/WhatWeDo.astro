@@ -5,6 +5,7 @@ import Snowflake from "lucide-react/dist/esm/icons/snowflake";
 import Wrench from "lucide-react/dist/esm/icons/wrench";
 import Settings from "lucide-react/dist/esm/icons/settings";
 import { homeCopy, services } from "../../config/home";
+import Flow from "../ui/Flow";
 ---
 
 <section id="what-we-do" aria-labelledby="what-we-do-title" class="py-14 lg:py-[5.5rem]">
@@ -12,10 +13,10 @@ import { homeCopy, services } from "../../config/home";
     <div class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
       <div class="max-w-2xl">
         <span class="inline-flex min-h-8 items-center rounded-full border border-brand/20 bg-sky px-3 text-sm font-bold text-brand">{homeCopy.services.eyebrow}</span>
-        <h2 id="what-we-do-title" class="mt-4 font-display text-[2rem] leading-tight lg:text-5xl">{homeCopy.services.heading}</h2>
+        <h2 id="what-we-do-title" class="reveal mt-4 font-display text-[2rem] leading-tight lg:text-5xl">{homeCopy.services.heading}</h2>
         <p class="mt-3 text-base leading-relaxed text-slate-700">{homeCopy.services.introduction}</p>
       </div>
-      <a href="/products/" class="btn btn-brand min-h-12 self-end px-5">{homeCopy.services.action} <ArrowRight size={18} aria-hidden="true" /></a>
+      <a href="/products/" class="flow btn btn-brand min-h-12 self-end px-5"><Flow>{homeCopy.services.action}</Flow></a>
     </div>
 
     <div class="mt-8 grid gap-6 md:mt-12 md:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] md:gap-10">
@@ -36,11 +37,11 @@ import { homeCopy, services } from "../../config/home";
         })}
       </div>
 
-      <div class="hidden md:block">
+      <div class="reveal-stagger hidden md:block">
         {services.map((service, index) => (
-          <a href={service.href} data-service-key={service.key} class:list={["service-link group block border-t border-[#D3DCE8] py-5 focus-visible:relative focus-visible:z-10", index === services.length - 1 && "border-b"]}>
+          <a href={service.href} data-service-key={service.key} class:list={["service-link motion-card reveal group block border-t border-[#D3DCE8] py-5 focus-visible:relative focus-visible:z-10", index === services.length - 1 && "border-b"]}>
             <span class="flex min-h-12 items-center justify-between gap-4">
-              <span class="font-display text-2xl text-navy transition-colors duration-[120ms] group-hover:text-brand group-focus-visible:text-brand lg:text-3xl">{service.title}</span>
+              <span class="text-2xl text-navy transition-colors duration-[120ms] group-hover:text-brand group-focus-visible:text-brand lg:text-3xl">{service.title}</span>
               <ArrowRight size={22} className="shrink-0 text-brand transition-transform duration-[120ms] group-hover:translate-x-1" aria-hidden="true" />
             </span>
             <span class="service-description mt-1 flex min-h-12 items-center text-base leading-relaxed text-slate-700">{service.description}</span>
@@ -48,13 +49,13 @@ import { homeCopy, services } from "../../config/home";
         ))}
       </div>
 
-      <div class="space-y-3 md:hidden">
+      <div class="reveal-stagger space-y-3 md:hidden">
         {services.map((service, index) => {
           const Icon = index === 0 ? Snowflake : index === 1 ? Wrench : Settings;
           return (
-            <details class="service-detail rounded-xl border border-[#D3DCE8] bg-white" open={index === 0}>
+            <details class="service-detail motion-card reveal rounded-xl border border-[#D3DCE8] bg-white" open={index === 0}>
               <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 px-4 py-3 [&::-webkit-details-marker]:hidden">
-                <span class="font-display text-xl text-navy">{service.title}</span>
+                <span class="text-xl text-navy">{service.title}</span>
                 <ChevronDown size={20} className="shrink-0 text-brand transition-transform duration-[120ms]" aria-hidden="true" />
               </summary>
               <div class="px-4 pb-4">

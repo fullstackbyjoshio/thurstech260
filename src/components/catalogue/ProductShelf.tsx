@@ -1,18 +1,15 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { Fan, Search, X } from 'lucide-react';
+import { Search, X } from 'lucide-react';
 import './catalogue.css';
-import type { DisplaySize, Product } from '../../lib/catalogue/types';
+import type { Product } from '../../lib/catalogue/types';
 import { fetchProducts, subscribeToChanges } from '../../lib/catalogue/data';
 import { chunk, priceLabel, stockState } from '../../lib/catalogue/format';
 import ProductDetail from './ProductDetail';
-
-/** Stage heights give believable relative scale: a thermostat never looks as big as a furnace. */
-const STAGE: Record<DisplaySize, string> = {
-  S: 'h-[104px] sm:h-[128px]',
-  M: 'h-[150px] sm:h-[180px]',
-  L: 'h-[190px] sm:h-[230px]',
-  XL: 'h-[230px] sm:h-[280px]',
-};
+import LoadError from '../ui/LoadError';
+import { errorKind, withTimeout } from '../../lib/load-guard';
+import { FOOTER_WHATSAPP_MESSAGE, waLink } from '../../config/site';
+import { Shelf, ShelfProductImage, STAGE } from './ShelfParts';
+import Flow from '../ui/Flow';
 
 type Status = 'loading' | 'ready' | 'error';
 
@@ -44,20 +41,7 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
   );
 }
 
-/** The floating shelf slab, taken from the reference component. */
-function Shelf() {
-  return (
-    <div aria-hidden className="relative -mt-[6px] h-[16px]">
-      <div className="absolute inset-x-0 top-0 h-[8px] bg-[linear-gradient(to_bottom,#e6e6ea,#fbfbfd)]" />
-      <div className="absolute inset-x-0 top-[8px] h-[8px] bg-[linear-gradient(to_bottom,#ffffff,#ececf0)] shadow-[0_1px_0_rgba(0,0,0,0.04)]" />
-      <div className="absolute inset-x-[2%] top-[16px] h-[34px] bg-[radial-gradient(50%_100%_at_50%_0%,rgba(0,0,0,0.13),transparent)]" />
-    </div>
-  );
-}
-
 function ShelfItem({ p, hidden, onOpen }: { p: Product; hidden: boolean; onOpen: (p: Product, rect: DOMRect) => void }) {
-  const [failed, setFailed] = useState(false);
-  const src = p.images[0];
   const stock = stockState(p);
   return (
     <button
@@ -65,25 +49,13 @@ function ShelfItem({ p, hidden, onOpen }: { p: Product; hidden: boolean; onOpen:
       data-product-slug={p.slug}
       onClick={(e) => onOpen(p, e.currentTarget.getBoundingClientRect())}
       aria-label={`${p.name}, ${priceLabel(p)}, ${stock.label}`}
-      className={`group relative flex w-full cursor-pointer items-end justify-center rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-[var(--cat-ink)] ${STAGE[p.displaySize]}`}
+      className={`motion-card group relative flex w-full cursor-pointer items-end justify-center rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-[var(--cat-ink)] ${STAGE[p.displaySize]}`}
     >
       <span
         aria-hidden
         className="pointer-events-none absolute inset-x-[14%] bottom-0 h-3 rounded-[50%] bg-[radial-gradient(closest-side,rgba(0,0,0,0.2),transparent)] transition-opacity duration-300 group-hover:opacity-60"
       />
-      {src && !failed ? (
-        <img
-          src={src}
-          alt=""
-          loading="lazy"
-          decoding="async"
-          draggable={false}
-          onError={() => setFailed(true)}
-          className={`relative h-full w-full object-contain object-bottom mix-blend-multiply transition-transform duration-300 ease-out group-hover:-translate-y-1 ${hidden ? 'opacity-0' : ''}`}
-        />
-      ) : (
-        <Fan className="mb-2 size-10 text-[var(--cat-faint)]" strokeWidth={1.2} aria-hidden />
-      )}
+      <ShelfProductImage product={p} hidden={hidden} />
     </button>
   );
 }
@@ -109,6 +81,7 @@ export default function ProductShelf() {
   const cols = useColumns();
   const [products, setProducts] = useState<Product[]>([]);
   const [status, setStatus] = useState<Status>('loading');
+  const [loadError, setLoadError] = useState<unknown>(null);
   const [brand, setBrand] = useState<string | null>(null);
   const [category, setCategory] = useState<string | null>(null);
   const [query, setQuery] = useState('');
@@ -119,9 +92,12 @@ export default function ProductShelf() {
   // data: initial load, refetch on admin change, window focus
   const load = useCallback(async () => {
     try {
-      setProducts(await fetchProducts());
+      setProducts(await withTimeout(fetchProducts()));
+      setLoadError(null);
       setStatus('ready');
-    } catch {
+    } catch (error) {
+      console.error('Product shelf failed to load products:', error);
+      setLoadError(error);
       setStatus((s) => (s === 'ready' ? 'ready' : 'error'));
     }
   }, []);
@@ -220,9 +196,9 @@ export default function ProductShelf() {
 
   return (
     <div className="thur-cat min-h-screen">
-      <main className="mx-auto w-full max-w-[1080px] px-5 pb-16 pt-10">
+      <main className="reveal mx-auto w-full max-w-[1080px] px-5 pb-16 pt-10">
         <header className="mb-8">
-          <h1 className="cat-display text-[clamp(32px,5vw,48px)] leading-[1.05]">Products</h1>
+          <h1 className="reveal cat-display text-[clamp(32px,5vw,48px)] leading-[1.05]">Products</h1>
           <p className="mt-2 max-w-[56ch] text-[15px] text-[var(--cat-muted)]">
             HVAC equipment and controls available from THURSTECH. Select a product for specifications, or request a quote.
           </p>
@@ -273,20 +249,19 @@ export default function ProductShelf() {
         {status === 'loading' && <Skeleton cols={cols} />}
 
         {status === 'error' && (
-          <div role="alert" className="py-20 text-center">
-            <p className="text-[17px] font-medium">We could not load the products.</p>
-            <p className="mt-1 text-[14px] text-[var(--cat-muted)]">Check your connection and try again.</p>
-            <button type="button" onClick={() => { setStatus('loading'); void load(); }} className="mt-5 h-11 rounded-[10px] bg-[var(--cat-ink)] px-6 text-[15px] font-medium text-white">
-              Try again
-            </button>
-          </div>
+          <LoadError
+            kind={errorKind(loadError)}
+            subject="the products"
+            whatsappHref={waLink(FOOTER_WHATSAPP_MESSAGE)}
+            onRetry={load}
+          />
         )}
 
         {status === 'ready' && products.length === 0 && (
           <div className="py-20 text-center">
             <p className="text-[17px] font-medium">Our catalogue is being updated.</p>
             <p className="mt-1 text-[14px] text-[var(--cat-muted)]">Please contact us and we will help you find the right equipment.</p>
-            <a href="/contact/" className="mt-5 inline-flex h-11 items-center rounded-[10px] bg-[var(--cat-ink)] px-6 text-[15px] font-medium text-white">Contact us</a>
+            <a href="/contact/" className="flow mt-5 inline-flex h-11 items-center rounded-[10px] bg-[var(--cat-ink)] px-6 text-[15px] font-medium text-white"><Flow>Contact us</Flow></a>
           </div>
         )}
 

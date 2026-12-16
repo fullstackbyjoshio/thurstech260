@@ -1,17 +1,19 @@
 ---
 import Base from "../../layouts/Base.astro";
 import { SEO } from "../../lib/seo";
+import { Snowflake, Wrench, CalendarCheck, Building2 } from "lucide-react";
+import Flow from "../../components/ui/Flow";
 const services = [
-  ["AC installation", "Professional installation and commissioning of residential and commercial air conditioners."],
-  ["AC repairs", "Fault finding and repair for air conditioning and cooling equipment."],
-  ["Maintenance", "Preventive maintenance to keep equipment efficient and reliable."],
-  ["Commercial & industrial HVAC", "Supply and installation of cooling and ventilation systems for larger sites."],
+  { name: "AC installation", Icon: Snowflake, text: "Professional installation and commissioning of residential and commercial air conditioners." },
+  { name: "AC repairs", Icon: Wrench, text: "Fault finding and repair for air conditioning and cooling equipment." },
+  { name: "Maintenance", Icon: CalendarCheck, text: "Preventive maintenance to keep equipment efficient and reliable." },
+  { name: "Commercial & industrial HVAC", Icon: Building2, text: "Supply and installation of cooling and ventilation systems for larger sites." },
 ];
-const serviceSchemas = services.map(([name, description], index) => ({
+const serviceSchemas = services.map(({ name, text }, index) => ({
   "@type": "Service",
   "@id": `urn:thurstech:service:${["ac-installation", "ac-repairs", "maintenance", "commercial-hvac"][index]}`,
   name,
-  description,
+  description: text,
   provider: { "@id": SEO.businessId },
   areaServed: [
     { "@type": "City", name: "Sagamu" },
@@ -20,9 +22,28 @@ const serviceSchemas = services.map(([name, description], index) => ({
 }));
 ---
 <Base title="HVAC Services in Sagamu, Ogun State | THURSTECH" description="View THURSTECH services in Sagamu, Ogun State: air conditioner installation, repairs, maintenance and commercial HVAC." jsonLd={serviceSchemas} crumbs={[{ name: "Services", path: "/services/" }]}>
-  <div class="container-page py-10">
-    <h1>Services</h1>
-    <div class="mt-6 grid gap-4 md:grid-cols-2">{services.map(([t, d], index) => <div id={["ac-installation", "ac-repairs", "maintenance", "commercial-hvac"][index]} class="scroll-mt-24 rounded-xl border border-slate-200 p-5"><h2 class="text-xl">{t}</h2><p class="mt-1">{d}</p></div>)}</div>
-    <p class="mt-8"><a class="btn btn-primary" href="/contact/">Request a quote</a></p>
-  </div>
+  <section class="bg-[#0B2D50] text-white">
+    <div class="mx-auto max-w-5xl px-5 py-12 md:py-20">
+      <h1 class="reveal max-w-xl text-4xl font-bold leading-tight text-white md:text-5xl">Cooling, installed and looked after</h1>
+      <p class="mt-4 max-w-md text-blue-100">Choose a service and send your request in a few taps.</p>
+      <a href="/contact/" data-quote="" class="flow flow-on-navy mt-7 inline-flex min-h-12 items-center rounded-lg bg-accent px-6 font-bold text-[#0B2D50]"><Flow>Request a quote</Flow></a>
+    </div>
+  </section>
+  <section class="bg-[#F4F6F9]">
+    <ul class="reveal-stagger mx-auto grid max-w-5xl gap-4 px-5 py-10 md:grid-cols-2 md:gap-6 md:py-16">
+      {services.map(({ name, Icon, text }, index) => (
+        <li id={["ac-installation", "ac-repairs", "maintenance", "commercial-hvac"][index]} class="motion-card reveal flex scroll-mt-24 flex-col overflow-hidden rounded-2xl bg-white ring-1 ring-slate-200">
+          <div class="relative h-28 overflow-hidden bg-[#E9F2FC] text-[#1557A6]">
+            <Icon size={132} strokeWidth={1} className="absolute -bottom-6 -right-3 opacity-25" aria-hidden="true" />
+            <Icon size={36} className="absolute bottom-4 left-6" aria-hidden="true" />
+          </div>
+          <div class="flex flex-1 flex-col items-start p-6">
+            <h2 class="text-xl font-bold text-[#0B2D50]">{name}</h2>
+            <p class="mt-2 flex-1 text-slate-600">{text}</p>
+            <a href="/contact/" data-quote={name} class="mt-5 inline-flex min-h-11 items-center rounded-lg border border-[#1557A6] px-5 font-semibold text-[#1557A6] hover:bg-[#1557A6] hover:text-white">Get a quote</a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </section>
 </Base>

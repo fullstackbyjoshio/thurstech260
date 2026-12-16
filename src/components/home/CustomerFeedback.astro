@@ -10,7 +10,7 @@ import { homeCopy, testimonials } from "../../config/home";
       <div class="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <div>
           <p class="text-sm font-bold uppercase tracking-[0.12em] text-brand">{homeCopy.feedback.eyebrow}</p>
-          <h2 id="feedback-title" class="mt-3 font-display text-[2rem] leading-tight lg:text-5xl">{homeCopy.feedback.heading}</h2>
+          <h2 id="feedback-title" class="reveal mt-3 font-display text-[2rem] leading-tight lg:text-5xl">{homeCopy.feedback.heading}</h2>
         </div>
         {testimonials.length > 1 && (
           <div class="flex justify-end gap-3">
@@ -23,10 +23,10 @@ import { homeCopy, testimonials } from "../../config/home";
           </div>
         )}
       </div>
-      <div data-feedback class="mt-8">
+      <div data-feedback class="mt-8 reveal">
         {testimonials.map((item, index) => (
           <figure data-feedback-card hidden={index !== 0} class="grid min-h-64 gap-6 rounded-2xl bg-brand p-6 text-white sm:p-8 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
-            <blockquote class="font-display text-2xl leading-snug sm:text-3xl">“{item.quote}”</blockquote>
+            <blockquote class="text-2xl leading-snug sm:text-3xl">“{item.quote}”</blockquote>
             <figcaption class="flex items-center gap-3 text-base font-bold">
               {item.image && <img src={item.image} alt={item.imageAlt ?? ""} width="56" height="56" loading="lazy" decoding="async" class="h-14 w-14 rounded-full object-cover" />}
               <span>{item.name}</span>

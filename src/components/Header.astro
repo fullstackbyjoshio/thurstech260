@@ -3,6 +3,7 @@ import EnquiryCart from "./EnquiryCart";
 import DesktopNav from "./DesktopNav.astro";
 import CurvedMenu from "./CurvedMenu";
 import { SITE } from "../config/site";
+import Flow from "./ui/Flow";
 ---
 <style is:inline>
   @media (max-width: 767.98px) {
@@ -18,12 +19,13 @@ import { SITE } from "../config/site";
     </a>
     <DesktopNav />
     <div class="header-actions ml-auto flex items-center gap-2">
-      <a href="/contact/" class="btn btn-primary hidden lg:inline-flex">Request a Quote</a>
+      <a href="/contact/" data-quote="" class="flow btn btn-primary hidden lg:inline-flex"><Flow>Request a Quote</Flow></a>
       <EnquiryCart client:idle />
       <CurvedMenu
         client:load
         navItems={SITE.nav.map((item) => ({ heading: item.label, href: item.href }))}
         footerLinks={[
+          { label: "Request a quote", href: "/contact/", icon: "quote", quote: true },
           { label: "Call THURSTECH", href: `tel:${SITE.phones[0].tel}`, icon: "phone" },
           { label: "WhatsApp THURSTECH", href: `https://wa.me/${SITE.whatsapp}`, icon: "whatsapp" },
           { label: "Email THURSTECH", href: `mailto:${SITE.email}`, icon: "email" },

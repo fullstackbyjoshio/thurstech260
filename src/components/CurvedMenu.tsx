@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Mail, MapPin, MessageCircle, Phone, type LucideIcon } from "lucide-react";
+import { ClipboardList, Mail, MapPin, MessageCircle, Phone, type LucideIcon } from "lucide-react";
 
 export interface NavItem {
   heading: string;
@@ -9,7 +9,8 @@ export interface NavItem {
 export interface FooterLink {
   label: string;
   href: string;
-  icon: "phone" | "whatsapp" | "email" | "map";
+  icon: "phone" | "whatsapp" | "email" | "map" | "quote";
+  quote?: boolean;
 }
 
 interface Props {
@@ -23,6 +24,7 @@ const ICONS: Record<FooterLink["icon"], LucideIcon> = {
   whatsapp: MessageCircle,
   email: Mail,
   map: MapPin,
+  quote: ClipboardList,
 };
 const EASE = "cubic-bezier(0.76, 0, 0.24, 1)";
 const SLIDE_MS = 800;
@@ -225,6 +227,7 @@ export default function CurvedMenu({ navItems, footerLinks = [], currentPath = "
                         aria-label={link.label}
                         target={link.href.startsWith("http") ? "_blank" : undefined}
                         rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                        data-quote={link.quote ? "" : undefined}
                         onClick={() => closeMenu()}
                         className="rounded p-2 text-navy transition-opacity hover:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
                       >

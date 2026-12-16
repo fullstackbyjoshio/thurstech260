@@ -3,6 +3,7 @@ import { ChevronDown, ChevronLeft, Fan, MessageCircle } from 'lucide-react';
 import type { Product, Spec } from '../../lib/catalogue/types';
 import { submitEnquiry } from '../../lib/catalogue/data';
 import { priceLabel, stockState, whatsappLink } from '../../lib/catalogue/format';
+import Flow from '../ui/Flow';
 
 declare global {
   interface Window {
@@ -152,8 +153,8 @@ function QuoteForm({ p }: { p: Product }) {
       {siteKey ? <div ref={tsRef} /> : <p className="text-[12px] text-[#b3261e]">Set PUBLIC_TURNSTILE_SITE_KEY to enable verification.</p>}
       {errors.turnstile && <p role="alert" className="text-[12px] text-[#b3261e]">{errors.turnstile}</p>}
       {state === 'error' && <p role="alert" className="text-[13px] text-[#b3261e]">Something went wrong. Please try again or use WhatsApp.</p>}
-      <button type="submit" disabled={state === 'sending'} className="h-12 w-full rounded-[10px] bg-[var(--cat-ink)] text-[16px] font-medium text-white transition-transform active:scale-[0.98] disabled:opacity-60">
-        {state === 'sending' ? 'Sending…' : 'Send request'}
+      <button type="submit" disabled={state === 'sending'} className="flow h-12 w-full rounded-[10px] bg-[var(--cat-ink)] text-[16px] font-medium text-white transition-transform active:scale-[0.98] disabled:opacity-60">
+        <Flow>{state === 'sending' ? 'Sending…' : 'Send request'}</Flow>
       </button>
     </form>
   );
@@ -332,13 +333,13 @@ export default function ProductDetail({ product: p, originRect, onClose }: Props
 
           <div className="sticky bottom-0 z-30 -mx-5 mt-6 flex flex-col gap-2.5 bg-[var(--cat-wall)] px-5 py-3 md:static md:mx-0 md:bg-transparent md:p-0 sm:flex-row">
             <button type="button" onClick={() => setShowQuote((v) => !v)} aria-expanded={showQuote}
-              className="h-12 flex-1 rounded-[10px] bg-[var(--cat-ink)] text-[16px] font-medium tracking-[-0.01em] text-white transition-transform duration-100 hover:opacity-90 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cat-ink)]">
-              Request a quote
+              className="flow h-12 flex-1 rounded-[10px] bg-[var(--cat-ink)] text-[16px] font-medium tracking-[-0.01em] text-white transition-transform duration-100 hover:opacity-90 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cat-ink)]">
+              <Flow>Request a quote</Flow>
             </button>
             {wa && (
               <a href={wa} target="_blank" rel="noopener noreferrer"
-                className="inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-[10px] border border-[var(--cat-ink)] text-[16px] font-medium transition-colors hover:bg-[var(--cat-ink)] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cat-ink)]">
-                <MessageCircle className="size-[18px]" aria-hidden /> WhatsApp enquiry
+                className="flow inline-flex h-12 flex-1 items-center justify-center gap-2 rounded-[10px] border border-[var(--cat-ink)] text-[16px] font-medium transition-colors hover:bg-[var(--cat-ink)] hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cat-ink)]">
+                <Flow><MessageCircle className="size-[18px]" aria-hidden /> WhatsApp enquiry</Flow>
               </a>
             )}
           </div>

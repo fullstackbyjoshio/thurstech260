@@ -1,17 +1,51 @@
 ---
 import Base from "../layouts/Base.astro";
 import { SITE, waLink } from "../config/site";
+import { MessageCircle, ClipboardList, Phone, Mail } from "lucide-react";
+import Flow from "../components/ui/Flow";
 ---
 <Base title="Contact THURSTECH | Phone, Email & WhatsApp" description="Contact THURSTECH Nigeria Limited by phone, email or WhatsApp about products, installation and service." crumbs={[{ name: "Contact", path: "/contact/" }]}>
-  <div class="container-page max-w-3xl py-10">
-    <h1>Contact &amp; quotes</h1>
-    <p class="mt-2">For a quote, browse our <a class="font-bold text-brand underline" href="/products/">products</a> and send an enquiry, or reach us directly:</p>
-    <ul class="mt-6 space-y-3">
-      <li><a class="btn btn-primary w-full sm:w-auto" href={waLink("Hello THURSTECH, I would like a quote.")} target="_blank" rel="noopener">WhatsApp us</a></li>
-      {SITE.phones.map((p) => <li><a class="btn btn-outline w-full sm:w-auto" href={`tel:${p.tel}`}>Call {p.display}</a></li>)}
-      <li><a class="btn btn-outline w-full sm:w-auto" href={`mailto:${SITE.email}`}>{SITE.email}</a></li>
-    </ul>
-    <p class="mt-6 text-sm text-slate-600">{SITE.legalName} · {SITE.rc}</p>
-    <!-- TODO (U-04/U-13): physical address or service-area statement, business hours, response-time promise. -->
-  </div>
+  <section class="bg-[#0B2D50] text-white">
+    <div class="mx-auto max-w-5xl px-5 py-12 md:py-16">
+      <h1 class="text-4xl font-bold leading-tight text-white md:text-5xl">Talk to THURSTECH</h1>
+      <p class="mt-4 max-w-md text-blue-100">Request a quote or send us a message.</p>
+    </div>
+  </section>
+  <section class="bg-[#F4F6F9]">
+    <div class="mx-auto grid max-w-5xl gap-6 px-5 py-10 lg:grid-cols-[1fr_1.4fr] lg:py-16">
+      <div class="space-y-3">
+        <a href="/contact/" data-quote="" class="flex min-h-14 items-center gap-4 rounded-2xl bg-white p-4 text-navy ring-1 ring-slate-200">
+          <span class="grid size-11 place-items-center rounded-lg bg-accent"><ClipboardList size={22} aria-hidden="true" /></span>
+          <span class="font-bold">Request a quote</span>
+        </a>
+        <a href={waLink("Hello THURSTECH, I would like a quote.")} target="_blank" rel="noopener noreferrer" class="flow flex min-h-14 items-center gap-4 rounded-2xl bg-white p-4 text-navy ring-1 ring-slate-200">
+          <Flow><span class="grid size-11 place-items-center rounded-lg bg-[#E9F2FC] text-brand"><MessageCircle size={22} aria-hidden="true" /></span><span class="font-bold">Chat on WhatsApp</span></Flow>
+        </a>
+        {SITE.phones.map((phone) => (
+          <a href={`tel:${phone.tel}`} class="flex min-h-14 items-center gap-4 rounded-2xl bg-white p-4 text-navy ring-1 ring-slate-200">
+            <span class="grid size-11 place-items-center rounded-lg bg-[#E9F2FC] text-brand"><Phone size={22} aria-hidden="true" /></span>
+            <span>
+              <span class="block text-sm text-slate-600">Phone</span>
+              <span class="font-bold">{phone.display}</span>
+            </span>
+          </a>
+        ))}
+        {SITE.email && (
+          <a href={`mailto:${SITE.email}`} class="flex min-h-14 items-center gap-4 rounded-2xl bg-white p-4 text-navy ring-1 ring-slate-200">
+            <span class="grid size-11 place-items-center rounded-lg bg-[#E9F2FC] text-brand"><Mail size={22} aria-hidden="true" /></span>
+            <span>
+              <span class="block text-sm text-slate-600">Email</span>
+              <span class="font-bold">{SITE.email}</span>
+            </span>
+          </a>
+        )}
+      </div>
+      <div class="rounded-2xl bg-white p-6 ring-1 ring-slate-200 sm:p-8">
+        <h2 class="text-2xl font-bold text-navy">How can we help?</h2>
+        <p class="mt-2 text-slate-600">For product enquiries, browse the catalogue and use the enquiry cart.</p>
+        <a href="/products/" class="flow inline-flex min-h-12 items-center rounded-lg bg-accent px-6 font-bold text-navy"><Flow>Browse products</Flow></a>
+        <p class="mt-8 text-sm text-slate-600">{SITE.legalName} · {SITE.rc}</p>
+      </div>
+    </div>
+  </section>
 </Base>

@@ -38,9 +38,10 @@ export async function listProducts(o: { q?: string; category?: string; brand?: s
   return { products: (data ?? []) as unknown as Product[], total: count ?? 0, page, pages: Math.max(1, Math.ceil((count ?? 0) / size)) };
 }
 export async function getProduct(slug: string) {
-  const { data } = await publicClient().from("products").select(cols(false, false, true))
+  const { data, error } = await publicClient().from("products").select(cols(false, false, true))
     .eq("slug", slug).eq("is_active", true).not("name", "ilike", "[SAMPLE]%").maybeSingle();
-  return data as unknown as Product | null;
+  if (error) throw error;
+  return data ? (data as unknown as Product) : null;
 }
 export async function listCategories() {
   const { data } = await publicClient().from("categories").select("name,slug").eq("is_active", true).order("sort_order");

@@ -3,6 +3,7 @@ import MessageCircle from "lucide-react/dist/esm/icons/message-circle";
 import MapPin from "lucide-react/dist/esm/icons/map-pin";
 import { waLink } from "../../config/site";
 import { homeCopy } from "../../config/home";
+import Flow from "../ui/Flow";
 ---
 
 <section aria-labelledby="service-area-title" class="bg-navy py-10 sm:py-12">
@@ -12,11 +13,11 @@ import { homeCopy } from "../../config/home";
       <MapPin size={24} className="mt-1 shrink-0 text-white" aria-hidden="true" />
       <div>
         <p class="text-sm font-bold uppercase tracking-[0.12em] text-white/80">{homeCopy.serviceArea.label}</p>
-        <h2 id="service-area-title" class="mt-1 font-display text-2xl text-white sm:text-3xl">{homeCopy.serviceArea.location}</h2>
+        <h2 id="service-area-title" class="reveal mt-1 font-display text-2xl text-white sm:text-3xl">{homeCopy.serviceArea.location}</h2>
       </div>
     </div>
-    <a href={waLink()} target="_blank" rel="noopener noreferrer" class="btn min-h-12 self-end bg-accent px-5 text-navy transition-colors duration-[120ms] hover:bg-[#FF8A3D] sm:self-auto">
-      <MessageCircle size={18} aria-hidden="true" /> {homeCopy.serviceArea.action}
+    <a href={waLink()} target="_blank" rel="noopener noreferrer" class="flow flow-on-navy btn min-h-12 self-end bg-accent px-5 text-navy transition-colors duration-[120ms] hover:bg-[#FF8A3D] sm:self-auto">
+      <Flow><MessageCircle size={18} aria-hidden="true" /> {homeCopy.serviceArea.action}</Flow>
     </a>
   </div>
 </section>

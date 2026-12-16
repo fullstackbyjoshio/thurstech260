@@ -1,0 +1,21 @@
+---
+export const prerender = false;
+import Base from "../layouts/Base.astro";
+import LoadError from "../components/ui/LoadError";
+import { FOOTER_WHATSAPP_MESSAGE, waLink } from "../config/site";
+
+Astro.response.status = 503;
+Astro.response.headers.set("Cache-Control", "no-store");
+---
+<Base
+  title="Product unavailable | THURSTECH"
+  description="We could not load this product. Please try again or contact THURSTECH."
+  noindex={true}
+>
+  <LoadError
+    client:load
+    kind="server"
+    subject="this product"
+    whatsappHref={waLink(FOOTER_WHATSAPP_MESSAGE)}
+  />
+</Base>

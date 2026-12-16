@@ -1,16 +1,15 @@
 ---
 import { Picture } from "astro:assets";
 import footerLogo from "../assets/footer-logo.png";
-import { SITE, waLink } from "../config/site";
+import { FOOTER_WHATSAPP_MESSAGE, SITE, waLink } from "../config/site";
+import Flow from "./ui/Flow";
 
 const year = new Date().getFullYear();
-const whatsappMessage =
-  "Hello THURSTECH, I love your website and I'd like a quotation for my installation. How can I get one?";
 ---
 
 <footer class="site-footer">
   <div class="footer-main">
-    <div class="footer-content">
+    <div class="footer-content reveal">
       <p class="footer-brand">{SITE.name}</p>
       <p class="footer-slogan">{SITE.slogan}</p>
       <p class="footer-description">
@@ -22,7 +21,7 @@ const whatsappMessage =
         <a href="/privacy-policy/">Privacy Policy</a>
         <a class="footer-cookies" href="/privacy-policy/#privacy-5">Cookies</a>
         <a href="/terms/">Terms &amp; Conditions</a>
-        <a href={waLink(whatsappMessage)} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <a class="flow flow-on-navy" href={waLink(FOOTER_WHATSAPP_MESSAGE)} target="_blank" rel="noopener noreferrer"><Flow>WhatsApp</Flow></a>
       </nav>
 
       <address class="footer-contact" aria-label="Contact details">
@@ -49,7 +48,7 @@ const whatsappMessage =
     <div class="footer-divider" aria-hidden="true"></div>
   </div>
 
-  <div class="footer-bottom">
+  <div class="footer-bottom reveal">
     <p class="footer-legal">
       <span>© {year} {SITE.legalName}. All rights reserved.</span>
       <span aria-hidden="true">·</span>

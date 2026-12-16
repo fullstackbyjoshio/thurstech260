@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { SITE } from "../config/site";
+import Flow from "../components/ui/Flow";
 ---
 <Base title="About THURSTECH Nigeria Limited | THURSTECH" description="Learn about THURSTECH Nigeria Limited (RC 1577031), supplying HVAC equipment, air conditioners and electronics with installation and service." crumbs={[{ name: "About", path: "/about/" }]}>
   <div class="container-page prose-page max-w-3xl py-10">
@@ -8,6 +9,6 @@ import { SITE } from "../config/site";
     <p><strong>{SITE.legalName}</strong> ({SITE.rc}) · {SITE.slogan}</p>
     <p>We supply HVAC equipment, air conditioners and electronics, and provide installation, repair and maintenance services for homes, businesses and industrial clients.</p>
     <!-- TODO (blueprint U-15): replace with the official company profile, address/service-area statement and verified project list. -->
-    <p><a class="btn btn-primary" href="/contact/">Get in touch</a></p>
+    <p><a class="flow btn btn-primary" href="/contact/"><Flow>Get in touch</Flow></a></p>
   </div>
 </Base>

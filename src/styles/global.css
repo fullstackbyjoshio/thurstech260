@@ -7,6 +7,147 @@
 @tailwind components;
 @tailwind utilities;
 
+.rotator-word {
+  transition: opacity 350ms ease, transform 350ms ease;
+}
+
+.hero-enter {
+  opacity: 1;
+}
+
+html.js .hero-enter {
+  animation: hero-entrance 500ms ease-out both;
+}
+
+html.js .hero-subtext.hero-enter { animation-delay: 90ms; }
+html.js .hero-buttons.hero-enter { animation-delay: 180ms; }
+
+@keyframes hero-entrance {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 1;
+}
+
+html.js .reveal:not(.is-revealed) {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+html.js .reveal {
+  transition: opacity 500ms ease-out var(--reveal-delay, 0ms), transform 500ms ease-out var(--reveal-delay, 0ms);
+}
+
+.reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (min-width: 1024px) and (hover: hover) {
+  .motion-card {
+    transition: transform 250ms ease-out;
+  }
+
+  .motion-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgb(11 45 80 / 12%);
+  }
+}
+
+@media (max-width: 767px) {
+  .motion-card:active {
+    transform: scale(0.98);
+    transition: transform 100ms ease-out;
+  }
+}
+
+.flow-label { display: contents; }
+.flow-arrow, .flow-circle { display: none; }
+
+@media (min-width: 1024px) and (hover: hover) {
+  a.flow,
+  button.flow {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    justify-content: center;
+    padding-inline: 2.75rem;
+    border-radius: 100px;
+    transition: border-radius .6s cubic-bezier(.23,1,.32,1), color .6s, transform .2s;
+  }
+  .flow .flow-label {
+    display: inline-flex;
+    align-items: center;
+    gap: .5rem;
+    position: relative;
+    z-index: 2;
+    transform: translateX(-.75rem);
+    transition: transform .8s ease-out;
+  }
+  .flow .flow-arrow {
+    display: block;
+    position: absolute;
+    z-index: 2;
+    width: 1rem;
+    height: 1rem;
+    transition: left .8s cubic-bezier(.34,1.56,.64,1), right .8s cubic-bezier(.34,1.56,.64,1);
+  }
+  .flow .flow-arrow-in { left: -25%; }
+  .flow .flow-arrow-out { right: 1rem; }
+  .flow .flow-circle {
+    display: block;
+    position: absolute;
+    z-index: 1;
+    top: 50%;
+    left: 50%;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    background: var(--flow-fill, #0B2D50);
+    transform: translate(-50%, -50%) scale(0);
+    transition: transform .8s cubic-bezier(.19,1,.22,1);
+  }
+  a.flow:hover,
+  a.flow:focus-visible,
+  button.flow:not(:disabled):hover,
+  button.flow:not(:disabled):focus-visible {
+    border-radius: 12px;
+    color: #fff;
+  }
+  .flow:not(:disabled):is(:hover, :focus-visible) .flow-circle {
+    transform: translate(-50%, -50%) scale(40);
+  }
+  .flow:not(:disabled):is(:hover, :focus-visible) .flow-label {
+    transform: translateX(.75rem);
+  }
+  .flow:not(:disabled):is(:hover, :focus-visible) .flow-arrow-in { left: 1rem; }
+  .flow:not(:disabled):is(:hover, :focus-visible) .flow-arrow-out { right: -25%; }
+  .flow:not(:disabled):active { transform: scale(.95); }
+  .flow-on-navy { --flow-fill: #1557A6; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rotator-word { transform: none; }
+  html.js .hero-enter {
+    animation-name: hero-fade;
+  }
+  html.js .reveal,
+  html.js .reveal:not(.is-revealed) {
+    transform: none;
+  }
+  .motion-card:hover,
+  .motion-card:active {
+    transform: none;
+  }
+  @keyframes hero-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  .flow, .flow * { transition: none !important; }
+}
+
 @font-face {
   font-family: "DM Serif Fallback";
   src: local("Georgia");
@@ -20,6 +161,8 @@
   html { font-size: 16px; -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
   body { @apply bg-white font-sans text-base text-slate-800 antialiased; overflow-x: hidden; }
   h1, h2, h3 { @apply font-bold text-navy; }
+  h1, h2 { font-family: "DM Serif Display", "DM Serif Fallback", Georgia, serif; }
+  h3, button, input, select, textarea { font-family: Inter, system-ui, sans-serif; }
   h1 { @apply text-3xl leading-tight md:text-4xl; }
   h2 { @apply text-2xl leading-snug; }
   :focus-visible { @apply outline outline-2 outline-offset-2 outline-brand; }
@@ -41,4 +184,13 @@
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rotator-word {
+    transform: none !important;
+    transition-property: opacity !important;
+    transition-duration: 350ms !important;
+    transition-timing-function: ease !important;
+  }
 }
