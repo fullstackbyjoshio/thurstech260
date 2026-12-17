@@ -72,7 +72,11 @@ Deno.serve(async (req) => {
     const d = parsed.data;
 
     // 1) Idempotency: return the original enquiry if this key was already stored
-    const existing = await sb.from("enquiries").select("id").eq("idempotency_key", d.idempotency_key).maybeSingle();
+    const existing = await sb.from("enquiries").select("id,reference_code").eq("idempotency_key", d.idempotency_key).maybeSingle();
+    if (existing.error) throw existing.error;
+    if (existing.data) {
+      return json(200, { ok: true, reference: existing.data.reference_code });
+    }
     let enquiryId: string | null = existing.data?.id ?? null;
 
     if (!enquiryId) {
@@ -90,7 +94,11 @@ Deno.serve(async (req) => {
       // 3) Rate limit: 5 submissions / IP / 15 min
       const ipHash = await sha256(`${ip}:${Deno.env.get("IP_HASH_SALT") ?? ""}`);
       const since = new Date(Date.now() - 15 * 60 * 1000).toISOString();
-      const { count } = await sb.from("enquiries").select("id", { count: "exact", head: true }).eq("client_ip_hash", ipHash).gte("created_at", since);
+      const { count, error: rateLimitError } = await sb.from("enquiries").select("id", { count: "exact", head: true }).eq("client_ip_hash", ipHash).gte("created_at", since);
+      if (rateLimitError) {
+        console.error("submit-enquiry rate-limit query failed", rateLimitError);
+        return fail(503, "temporarily_unavailable", "Service temporarily unavailable.");
+      }
       if ((count ?? 0) >= 5) return fail(429, "rate_limited", "Too many enquiries. Please wait a few minutes or call us.", { "retry-after": "900" });
 
       // 4) Authoritative product data. Client prices are never read (schema is strict and has no price field).

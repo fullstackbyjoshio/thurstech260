@@ -229,7 +229,7 @@ export default function CurvedMenu({ navItems, footerLinks = [], currentPath = "
                         rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
                         data-quote={link.quote ? "" : undefined}
                         onClick={() => closeMenu()}
-                        className="rounded p-2 text-navy transition-opacity hover:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy"
+                        className="inline-flex min-h-11 min-w-11 items-center justify-center rounded p-2 text-navy transition-opacity hover:opacity-60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-navy sm:min-h-0 sm:min-w-0"
                       >
                         <Icon size={24} aria-hidden="true" />
                       </a>

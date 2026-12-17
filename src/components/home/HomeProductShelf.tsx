@@ -88,7 +88,7 @@ export default function HomeProductShelf({ heading }: { heading: string }) {
                           {product.brand}
                         </div>
                       )}
-                      <h3 className="line-clamp-2 text-[11px] font-medium leading-tight sm:text-[14px]">
+                      <h3 className="[overflow-wrap:anywhere] text-[11px] font-medium leading-tight sm:text-[14px]">
                         <a href={`/products/${product.slug}/`} className="hover:underline">
                           {product.name}
                         </a>

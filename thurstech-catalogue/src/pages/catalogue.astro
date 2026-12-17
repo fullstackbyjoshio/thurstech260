@@ -1,0 +1,12 @@
+---
+// ADAPT: use the site's real layout component and the existing route for the products page.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductShelf from '../components/catalogue/ProductShelf';
+---
+
+<BaseLayout
+  title="Products | THURSTECH"
+  description="Air conditioners, heat pumps, furnaces, thermostats and air filtration equipment from THURSTECH. Request a quote or enquire on WhatsApp."
+>
+  <ProductShelf client:load />
+</BaseLayout>

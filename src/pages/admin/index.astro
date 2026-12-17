@@ -3,7 +3,8 @@ import Base from "../../layouts/Base.astro";
 import AdminApp from "../../components/AdminApp";
 import { SUPABASE_URL } from "../../lib/supabase";
 ---
-<Base title="Admin | THURSTECH" description="THURSTECH staff area." noindex bare>
+<Base title="Admin | THURSTECH" description="Staff sign-in and secure tools for managing THURSTECH product listings and customer enquiries." noindex bare>
+  <noscript><h1>THURSTECH admin sign-in</h1></noscript>
   <link slot="head" rel="preconnect" href={SUPABASE_URL} crossorigin />
   <AdminApp client:only="react" />
 </Base>

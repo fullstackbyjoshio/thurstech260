@@ -21,7 +21,7 @@ function getPublicSiteUrl(value: string | undefined) {
 export const SEO = {
   siteName: SITE.name,
   locale: "en_NG",
-  defaultOgImage: "/hero/hero-1440.webp",
+  defaultOgImage: "/brand/og-default.jpg",
   siteUrl: getPublicSiteUrl(import.meta.env.PUBLIC_SITE_URL),
   businessId: "urn:thurstech:rc-1577031",
   legalName: SITE.legalName,

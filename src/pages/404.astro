@@ -1,9 +1,13 @@
 ---
-export const prerender = false;
 import Base from "../layouts/Base.astro";
 import NotFoundPage from "../components/ui/page-not-found";
 ---
-<Base title="Page not found | THURSTECH" description="This page could not be found." noindex bare>
+<Base
+  title="Page not found | THURSTECH"
+  description="The address you entered does not match a page on THURSTECH. Browse our products or contact us for help finding the right page."
+  noindex
+  bare
+>
   <div class="relative min-h-[560px]">
     <a
       href="/"
@@ -16,7 +20,7 @@ import NotFoundPage from "../components/ui/page-not-found";
     <noscript>
       <section class="absolute inset-0 z-[100] flex min-h-[560px] flex-col items-center justify-center bg-white px-4 text-center text-navy">
         <div class="flex w-full max-w-lg flex-col items-center gap-4 rounded-2xl bg-white/95 px-6 py-8 shadow-lg md:gap-6 md:px-10 md:py-10">
-          <h1 class="order-2 text-2xl font-bold md:text-4xl">Page not found</h1>
+          <h2 class="order-2 text-2xl font-bold md:text-4xl">Page not found</h2>
           <p class="order-1 text-7xl font-extrabold leading-none tracking-tight md:text-9xl">404</p>
           <p class="order-3 max-w-md text-base leading-relaxed text-slate-700 md:text-lg">The page you are looking for could not be found.</p>
           <nav class="flex flex-wrap justify-center gap-6" aria-label="Helpful links">

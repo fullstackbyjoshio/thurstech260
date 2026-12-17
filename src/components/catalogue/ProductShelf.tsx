@@ -30,7 +30,7 @@ function Chip({ active, onClick, children }: { active: boolean; onClick: () => v
       type="button"
       aria-pressed={active}
       onClick={onClick}
-      className={`whitespace-nowrap rounded-full border px-3.5 py-1.5 text-[13px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cat-ink)] ${
+      className={`inline-flex min-h-11 items-center whitespace-nowrap rounded-full border px-3.5 py-1.5 text-[13px] transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--cat-ink)] sm:inline-block sm:min-h-0 ${
         active
           ? 'border-[var(--cat-ink)] bg-[var(--cat-ink)] text-white'
           : 'border-[var(--cat-line)] text-[var(--cat-ink)] hover:border-[var(--cat-muted)]'
@@ -196,7 +196,7 @@ export default function ProductShelf() {
 
   return (
     <div className="thur-cat min-h-screen">
-      <main className="reveal mx-auto w-full max-w-[1080px] px-5 pb-16 pt-10">
+      <div className="reveal mx-auto w-full max-w-[1080px] px-5 pb-16 pt-10">
         <header className="mb-8">
           <h1 className="reveal cat-display text-[clamp(32px,5vw,48px)] leading-[1.05]">Products</h1>
           <p className="mt-2 max-w-[56ch] text-[15px] text-[var(--cat-muted)]">
@@ -296,7 +296,7 @@ export default function ProductShelf() {
                     return (
                       <div key={p.id} className="text-center">
                         {p.brand && <div className="text-[11px] uppercase tracking-[0.12em] text-[var(--cat-faint)]">{p.brand}</div>}
-                        <div className="line-clamp-2 text-[13px] font-medium leading-tight sm:text-[14px]">{p.name}</div>
+                        <div className="[overflow-wrap:anywhere] text-[13px] font-medium leading-tight sm:text-[14px]">{p.name}</div>
                         <div className="mt-0.5 text-[12px] tabular-nums text-[var(--cat-muted)] sm:text-[13px]">{priceLabel(p)}</div>
                         <div className="mt-0.5 text-[11px] text-[var(--cat-faint)]">{s.label}</div>
                       </div>
@@ -306,7 +306,7 @@ export default function ProductShelf() {
               </section>
             )),
           )}
-      </main>
+      </div>
 
       {open && <ProductDetail key={open.id} product={open} originRect={origin} onClose={closeProduct} />}
     </div>

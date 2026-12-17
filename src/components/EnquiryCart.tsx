@@ -15,10 +15,7 @@ const FN_URL = `${import.meta.env.PUBLIC_SUPABASE_URL}/functions/v1/submit-enqui
 const SITEKEY = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY as string | undefined;
 
 async function copyText(t: string) {
-  try { await navigator.clipboard.writeText(t); return true; } catch {
-    const ta = document.createElement("textarea"); ta.value = t; ta.style.position = "fixed"; ta.style.opacity = "0";
-    document.body.appendChild(ta); ta.select(); const ok = document.execCommand("copy"); ta.remove(); return ok;
-  }
+  try { await navigator.clipboard.writeText(t); return true; } catch { return false; }
 }
 
 export default function EnquiryCart() {
@@ -27,8 +24,10 @@ export default function EnquiryCart() {
   const [last, setLast] = useState<LastEnquiry | null>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [formError, setFormError] = useState("");
+  const [whatsAppFallbackMessage, setWhatsAppFallbackMessage] = useState("");
   const [busy, setBusy] = useState(false);
   const [copied, setCopied] = useState(false);
+  const [copyError, setCopyError] = useState(false);
   const [token, setToken] = useState("");
   const tsRef = useRef<HTMLDivElement>(null);
   const widgetId = useRef<string>();
@@ -55,7 +54,7 @@ export default function EnquiryCart() {
   const subtotal = priced.reduce((s, i) => s + (i.price as number) * i.quantity, 0);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault(); setFormError("");
+    e.preventDefault(); setFormError(""); setWhatsAppFallbackMessage("");
     const f = new FormData(e.currentTarget);
     const payload = {
       idempotency_key: ensureIdempotencyKey(), turnstile_token: token || "missing",
@@ -64,6 +63,13 @@ export default function EnquiryCart() {
       consent: f.get("consent") === "on",
       items: cart.items.map((i) => ({ product_id: i.id, quantity: i.quantity })), // ids + quantities ONLY. Prices come from the server.
     };
+    const whatsAppMessage = [
+      "Hello THURSTECH, I could not submit my enquiry online.",
+      `Name: ${payload.customer_name}`,
+      `Phone: ${payload.phone}`,
+      `Location: ${payload.city}, ${payload.state}`,
+      ...cart.items.map((item) => `${item.name} (${item.sku}) x${item.quantity}`),
+    ].join("\n");
     const parsed = enquirySchema.safeParse(payload);
     if (!parsed.success) {
       const m: Record<string, string> = {}; parsed.error.issues.forEach((i) => { const k = String(i.path[0] ?? "form"); m[k] ||= i.message; });
@@ -74,10 +80,25 @@ export default function EnquiryCart() {
     try {
       const res = await fetchWithRetry(FN_URL, { method: "POST", headers: { "content-type": "application/json", apikey: import.meta.env.PUBLIC_SUPABASE_ANON_KEY }, body: JSON.stringify(parsed.data) });
       const body = await res.json().catch(() => null);
-      if (res.ok && body?.ok) { const l = { reference: body.reference as string, message: body.message as string }; completeCheckout(l); setLast(l); setStep("done"); return; }
+      if (res.ok && body?.ok) {
+        const reference = body.reference as string;
+        const message = typeof body.message === "string"
+          ? body.message
+          : `Hello THURSTECH, I am following up on enquiry ${reference}.`;
+        const l = { reference, message };
+        completeCheckout(l); setLast(l); setStep("done"); return;
+      }
       setFormError(body?.message ?? "We could not save your enquiry. Please try again.");
+      if (res.status === 503) setWhatsAppFallbackMessage(whatsAppMessage);
       if (body?.error === "turnstile_failed") { setToken(""); window.turnstile?.reset(widgetId.current); }
-    } catch { setFormError("Network is unstable. Your items are saved on this device. Tap Send again when the signal improves."); }
+    } catch (error) {
+      if (error instanceof Error && error.message === "HTTP 503") {
+        setFormError("Service temporarily unavailable. Please continue on WhatsApp.");
+        setWhatsAppFallbackMessage(whatsAppMessage);
+      } else {
+        setFormError("Network is unstable. Your items are saved on this device. Tap Send again when the signal improves.");
+      }
+    }
     finally { setBusy(false); }
   }
 
@@ -138,7 +159,21 @@ export default function EnquiryCart() {
                   <span>I consent to THURSTECH processing my contact details to respond to this enquiry. <a href="/privacy-policy/" className="font-bold text-brand underline" target="_blank" rel="noopener">Privacy Policy</a></span>
                 </label>{err("consent")}
                 {SITEKEY ? <div ref={tsRef} /> : <p className="text-sm text-red-700">Set PUBLIC_TURNSTILE_SITE_KEY to enable verification.</p>}{err("turnstile")}
-                {formError && <p role="alert" className="rounded-lg bg-red-50 p-3 font-bold text-red-800">{formError}</p>}
+                {formError && (
+                  <div>
+                    <p role="alert" className="rounded-lg bg-red-50 p-3 font-bold text-red-800">{formError}</p>
+                    {whatsAppFallbackMessage && (
+                      <a
+                        className="btn btn-outline mt-3 w-full"
+                        href={waLink(whatsAppFallbackMessage)}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Continue on WhatsApp
+                      </a>
+                    )}
+                  </div>
+                )}
               </form>
             )}
 
@@ -146,7 +181,19 @@ export default function EnquiryCart() {
               <div className="space-y-4">
                 <p>Your enquiry reference is <strong className="text-navy">{last.reference}</strong>. Tap below to send it to us on WhatsApp.</p>
                 <a className="flow btn btn-primary w-full" href={waLink(last.message)} target="_blank" rel="noopener noreferrer"><Flow>Open WhatsApp</Flow></a>
-                <button type="button" className="btn btn-outline w-full" onClick={async () => { setCopied(await copyText(last.message)); setTimeout(() => setCopied(false), 2000); }}>{copied ? "Copied ✓" : "Copy order summary"}</button>
+                <button
+                  type="button"
+                  className="btn btn-outline w-full"
+                  onClick={async () => {
+                    const didCopy = await copyText(last.message);
+                    setCopied(didCopy);
+                    setCopyError(!didCopy);
+                    if (didCopy) setTimeout(() => setCopied(false), 2000);
+                  }}
+                >
+                  {copied ? "Copied ✓" : "Copy order summary"}
+                </button>
+                {copyError && <p role="alert" className="text-sm text-red-700">Copy failed. Select the order summary below and copy it manually.</p>}
                 <pre className="max-h-48 overflow-auto whitespace-pre-wrap rounded-lg bg-surface p-3 text-sm">{last.message}</pre>
                 <p className="text-sm">Not on WhatsApp? Call <a className="font-bold text-brand underline" href={`tel:${SITE.phones[0].tel}`}>{SITE.phones[0].display}</a> and quote your reference.</p>
                 <button type="button" className="btn btn-outline w-full" onClick={() => { clearLastEnquiry(); setLast(null); setStep("cart"); closeCart(); }}>Done</button>

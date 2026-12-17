@@ -215,8 +215,8 @@ export default function ProductDetail({ product: p, originRect, onClose }: Props
                 <dl className="divide-y divide-[var(--cat-line)]">
                   {specs.map((s) => (
                     <div key={`${s.label}-${s.value}`} className="flex justify-between gap-4 py-2">
-                      <dt className="text-[var(--cat-muted)]">{s.label}</dt>
-                      <dd className="text-right font-medium text-[var(--cat-ink)]">{s.value}{s.unit ? ` ${s.unit}` : ''}</dd>
+                      <dt className="min-w-0 text-[var(--cat-muted)] [overflow-wrap:anywhere]">{s.label}</dt>
+                      <dd className="min-w-0 text-right font-medium text-[var(--cat-ink)] [overflow-wrap:anywhere]">{s.value}{s.unit ? ` ${s.unit}` : ''}</dd>
                     </div>
                   ))}
                 </dl>
@@ -296,7 +296,8 @@ export default function ProductDetail({ product: p, originRect, onClose }: Props
             }}
           >
             {current && !failed[idx] ? (
-              <img src={current} alt={`${p.name}${imgs.length > 1 ? `, image ${idx + 1} of ${imgs.length}` : ''}`} draggable={false}
+              <img src={current} alt={`${p.name}${imgs.length > 1 ? `, image ${idx + 1} of ${imgs.length}` : ''}`}
+                loading={idx === 0 ? 'eager' : 'lazy'} fetchPriority={idx === 0 ? 'high' : 'auto'} decoding="async" draggable={false}
                 onError={() => setFailed((f) => ({ ...f, [idx]: true }))}
                 className="h-full w-full object-contain object-bottom mix-blend-multiply" />
             ) : (
@@ -305,11 +306,12 @@ export default function ProductDetail({ product: p, originRect, onClose }: Props
           </div>
           <div aria-hidden className="relative -mt-[1.5%] h-[18px] w-[86%] rounded-[3px] bg-[linear-gradient(to_bottom,#ffffff,#ececf0)] shadow-[0_18px_40px_-12px_rgba(0,0,0,0.18)]" />
           {imgs.length > 1 && (
-            <div role="tablist" aria-label="Product images" className="mt-6 flex gap-2">
+            <div className="mt-6 flex gap-2">
               {imgs.map((src, i) => (
-                <button key={src} type="button" role="tab" aria-selected={i === idx} aria-label={`Image ${i + 1}`} onClick={() => setIdx(i)}
+                <button key={src} type="button" aria-current={i === idx ? 'true' : undefined}
+                  aria-label={`Show image ${i + 1} of ${imgs.length}`} onClick={() => setIdx(i)}
                   className={`size-14 overflow-hidden rounded-lg border bg-white p-1 ${i === idx ? 'border-[var(--cat-ink)]' : 'border-[var(--cat-line)] hover:border-[var(--cat-muted)]'}`}>
-                  <img src={src} alt="" loading="lazy" className="size-full object-contain" />
+                  <img src={src} alt="" loading="lazy" decoding="async" className="size-full object-contain" />
                 </button>
               ))}
             </div>
@@ -322,8 +324,8 @@ export default function ProductDetail({ product: p, originRect, onClose }: Props
             <ChevronLeft className="size-4" strokeWidth={2.2} aria-hidden /> Shelf
           </button>
           <div className="text-[14px] text-[var(--cat-muted)]">{[p.brand, p.category].filter(Boolean).join(' · ')}</div>
-          <h2 className="cat-display mt-1 text-[clamp(28px,4vw,38px)] leading-[1.1]">{p.name}</h2>
-          <p className="mt-2 text-[13px] text-[var(--cat-muted)]">SKU {p.sku}{p.modelNumber ? ` · Model ${p.modelNumber}` : ''}</p>
+          <h2 className="cat-display mt-1 text-[clamp(28px,4vw,38px)] leading-[1.1] [overflow-wrap:anywhere]">{p.name}</h2>
+          <p className="mt-2 text-[13px] text-[var(--cat-muted)] [overflow-wrap:anywhere]">SKU {p.sku}{p.modelNumber ? ` · Model ${p.modelNumber}` : ''}</p>
           {p.shortDescription && <p className="mt-3 text-[17px] leading-snug text-[var(--cat-muted)]">{p.shortDescription}</p>}
 
           <div className="mt-6 flex items-baseline gap-3 tabular-nums">

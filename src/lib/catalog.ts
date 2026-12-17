@@ -4,9 +4,15 @@ export interface Product {
   id: string; slug: string; name: string; sku: string; description?: string | null;
   pricing_type: "fixed_price" | "quote_only"; price: number | null;
   availability_mode: "normal" | "pre_order" | "discontinued";
-  stock_qty: number; reorder_level: number; is_featured: boolean; specs?: Record<string, unknown>;
+  stock_qty: number; reorder_level: number; is_featured: boolean; specs?: ProductSpec[] | Record<string, string>;
   brands: { name: string; slug: string } | null; categories: { name: string; slug: string } | null;
   product_images: { storage_path: string; alt_text: string | null; sort_order: number }[];
+}
+export interface ProductSpec {
+  label: string;
+  value: string;
+  unit?: string | null;
+  group?: string | null;
 }
 export const PAGE_SIZE = 12;
 
