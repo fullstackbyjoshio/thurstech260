@@ -4,6 +4,8 @@ import CodeBoxes from "./admin/CodeBoxes";
 import type { StaffRole } from "./admin/types";
 
 const sb = adminClient();
+const ADMIN_SESSION_FLAG = "thurstech-admin-session";
+const IDLE_TIMEOUT_MS = 15 * 60 * 1000;
 const AdminShell = lazy(() => import("./admin/AdminShell"));
 type Gate = "loading" | "login" | "mfa-enroll" | "mfa-verify" | "denied" | "ready";
 type StaffRow = { full_name: string; role: StaffRole; is_active: boolean };
@@ -42,6 +44,7 @@ export default function AdminApp() {
   const [name, setName] = useState("");
   const [role, setRole] = useState<StaffRole>("staff");
   const [errorMessage, setErrorMessage] = useState("");
+  const [securityNotice, setSecurityNotice] = useState("");
   const [qr, setQr] = useState("");
   const [secret, setSecret] = useState("");
   const [factorId, setFactorId] = useState("");
@@ -120,11 +123,62 @@ export default function AdminApp() {
     }
   }, []);
 
-  useEffect(() => { void evaluate(); }, [evaluate]);
+  useEffect(() => {
+    let active = true;
+    const start = async () => {
+      let hasSessionFlag = false;
+      try {
+        hasSessionFlag = sessionStorage.getItem(ADMIN_SESSION_FLAG) === "1";
+      } catch {
+        setErrorMessage("This browser could not verify the admin session. Please enable session storage and try again.");
+      }
+
+      if (!hasSessionFlag) {
+        try {
+          const { error } = await sb.auth.signOut();
+          if (error) setErrorMessage("The saved staff session could not be cleared. Please try again.");
+        } catch {
+          setErrorMessage("The saved staff session could not be cleared. Please try again.");
+        }
+        if (active) setGate("login");
+        return;
+      }
+
+      if (active) await evaluate();
+    };
+    void start();
+    return () => { active = false; };
+  }, [evaluate]);
+
+  useEffect(() => {
+    if (gate !== "ready") return;
+    let timer = 0;
+    const resetIdleTimer = () => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(async () => {
+        setSecurityNotice("Signed out for security after 15 minutes of inactivity.");
+        setGate("loading");
+        try {
+          await signOut();
+        } catch {
+          setErrorMessage("The idle session could not be revoked. Please sign out and try again.");
+        }
+        setGate("login");
+      }, IDLE_TIMEOUT_MS);
+    };
+    const activityEvents = ["pointerdown", "keydown", "scroll", "touchstart"] as const;
+    activityEvents.forEach((event) => window.addEventListener(event, resetIdleTimer, { passive: true }));
+    resetIdleTimer();
+    return () => {
+      window.clearTimeout(timer);
+      activityEvents.forEach((event) => window.removeEventListener(event, resetIdleTimer));
+    };
+  }, [gate]);
 
   async function login(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     setErrorMessage("");
+    setSecurityNotice("");
     setBusy(true);
     const formData = new FormData(event.currentTarget);
     try {
@@ -134,6 +188,13 @@ export default function AdminApp() {
       });
       if (error) {
         setErrorMessage("Invalid email or password.");
+        return;
+      }
+      try {
+        sessionStorage.setItem(ADMIN_SESSION_FLAG, "1");
+      } catch {
+        await sb.auth.signOut();
+        setErrorMessage("This browser could not save the admin session. Please enable session storage and try again.");
         return;
       }
       await evaluate();
@@ -168,8 +229,15 @@ export default function AdminApp() {
   }
 
   const signOut = async () => {
+    let storageError: unknown;
+    try {
+      sessionStorage.removeItem(ADMIN_SESSION_FLAG);
+    } catch (error) {
+      storageError = error;
+    }
     const { error } = await sb.auth.signOut();
     if (error) throw error;
+    if (storageError) throw storageError;
   };
 
   if (gate === "ready") {
@@ -183,11 +251,13 @@ export default function AdminApp() {
   if (gate === "loading") return <AuthFallback />;
 
   const showError = errorMessage && <p role="alert" className="mb-4 rounded-lg border border-red-200 bg-red-50 p-3 text-sm font-semibold text-red-800">{errorMessage}</p>;
+  const showNotice = securityNotice && <p role="status" className="mb-4 rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm font-semibold text-amber-900">{securityNotice}</p>;
   const panel = (title: string, content: ReactNode) => (
     <main className="grid min-h-dvh place-items-center bg-surface p-4">
       <section className="box-border w-full min-w-0 max-w-md rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-7">
         <LogoAndHome />
         <h1 className="mt-6 text-2xl font-bold text-navy">{title}</h1>
+        {showNotice}
         {showError}
         <div className="mt-5">{content}</div>
       </section>

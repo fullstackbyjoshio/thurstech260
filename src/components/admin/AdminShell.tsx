@@ -380,10 +380,21 @@ export default function AdminShell({ name, role, onSignOut }: Props) {
   const pageClass = isDark ? "bg-[#071E36] text-[#B9CDE3]" : "bg-[#F4F6F9] text-slate-800";
   const headingClass = isDark ? "text-white" : "text-navy";
 
+  async function signOutAndNavigate(event: React.MouseEvent<HTMLAnchorElement>, href: string) {
+    event.preventDefault();
+    try {
+      await onSignOut();
+      window.location.assign(href);
+    } catch {
+      setSignOutError("Could not sign out. Please try again.");
+      setSignOutOpen(true);
+    }
+  }
+
   const sidebarContent = (mobile = false): ReactNode => (
     <>
       <div className={`flex min-h-[72px] items-center justify-between gap-2 border-b px-2 ${isDark ? "border-[#1D4570]" : "border-slate-200"} ${mobile || !collapsed ? "px-3" : ""}`}>
-        <a href="/" className="flex min-w-0 items-center gap-2 rounded-lg p-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand" aria-label="THURSTECH home">
+        <a href="/" onClick={(event) => void signOutAndNavigate(event, "/")} className="flex min-w-0 items-center gap-2 rounded-lg p-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-brand" aria-label="THURSTECH home">
           <img src="/brand/logo-icon.png" width={40} height={23} alt="" className="h-[23px] w-10 shrink-0 object-contain" />
           {(mobile || !collapsed) && (
             <span className="min-w-0">
@@ -418,7 +429,7 @@ export default function AdminShell({ name, role, onSignOut }: Props) {
             <Users size={20} className="shrink-0" />{(mobile || !collapsed) && "Staff"}
           </button>
         )}
-        <a href="/" aria-label={mobile || !collapsed ? undefined : "Home"} title={collapsed && !mobile ? "Home" : undefined} className={`flex min-h-12 items-center gap-3 rounded-lg px-3 text-sm font-semibold ${isDark ? "text-[#B9CDE3] hover:bg-[#12385F]" : "text-slate-700 hover:bg-slate-100"} ${collapsed && !mobile ? "justify-center px-1" : ""}`}>
+        <a href="/" onClick={(event) => void signOutAndNavigate(event, "/")} aria-label={mobile || !collapsed ? undefined : "Home"} title={collapsed && !mobile ? "Home" : undefined} className={`flex min-h-12 items-center gap-3 rounded-lg px-3 text-sm font-semibold ${isDark ? "text-[#B9CDE3] hover:bg-[#12385F]" : "text-slate-700 hover:bg-slate-100"} ${collapsed && !mobile ? "justify-center px-1" : ""}`}>
           <Home size={20} className="shrink-0" />{(mobile || !collapsed) && "Home"}
         </a>
       </nav>
@@ -464,7 +475,7 @@ export default function AdminShell({ name, role, onSignOut }: Props) {
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <a href="/" className={`inline-flex min-h-11 items-center gap-2 rounded-lg border px-3 text-sm font-bold ${isDark ? "border-[#1D4570] text-white hover:bg-[#12385F]" : "border-slate-200 text-navy hover:bg-slate-50"}`} aria-label="Home">
+              <a href="/" onClick={(event) => void signOutAndNavigate(event, "/")} className={`inline-flex min-h-11 items-center gap-2 rounded-lg border px-3 text-sm font-bold ${isDark ? "border-[#1D4570] text-white hover:bg-[#12385F]" : "border-slate-200 text-navy hover:bg-slate-50"}`} aria-label="Home">
                 <Home size={18} /><span className="hidden md:inline">Home</span>
               </a>
               <button type="button" className={`grid h-11 w-11 place-items-center rounded-lg border ${panelClass}`} aria-label={isDark ? "Use light theme" : "Use dark theme"} onClick={changeTheme}>
@@ -485,7 +496,7 @@ export default function AdminShell({ name, role, onSignOut }: Props) {
           <div className="space-y-4 p-4 sm:p-6">
             {themeMessage && <p role="status" className="rounded-lg border border-amber-200 bg-amber-50 p-3 text-sm font-semibold text-amber-900">{themeMessage}</p>}
             {section === "overview" && <Overview isDark={isDark} onNewCount={setNewCount} />}
-            {section === "inventory" && <InventoryPanel isDark={isDark} />}
+            {section === "inventory" && <InventoryPanel isDark={isDark} onSignOut={onSignOut} />}
             {section === "enquiries" && <EnquiriesPanel isDark={isDark} onNewCount={setNewCount} />}
             {(section === "requests" || section === "catalogue" || section === "staff") && <NotBuiltYet title={sectionTitle} isDark={isDark} />}
           </div>

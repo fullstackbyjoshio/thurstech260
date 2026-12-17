@@ -7,7 +7,7 @@ import TextRotate from "./TextRotate.astro";
 import { hero } from "../config/hero";
 import Flow from "./ui/Flow";
 
-const imageSizes = "(min-width:1024px) 1024px, 100vw";
+const imageSizes = "100vw";
 const avifSrcSet = hero.widths.map((width) => `${hero.base}-${width}.avif ${width}w`).join(", ");
 const webpSrcSet = hero.widths.map((width) => `${hero.base}-${width}.webp ${width}w`).join(", ");
 ---
@@ -21,21 +21,24 @@ const webpSrcSet = hero.widths.map((width) => `${hero.base}-${width}.webp ${widt
   }
 
   .home-hero {
-    display: flex;
-    flex-direction: column;
-    background: linear-gradient(180deg, #1557a6 0%, #0b3d80 100%);
+    display: grid;
+    min-height: clamp(500px, 80svh, 820px);
+    align-items: center;
+    background: #0b2d50;
   }
 
   .hero-content {
-    margin-top: -72px;
     isolation: isolate;
+    margin-inline: auto;
+    padding-block: 3rem;
   }
 
   .hero-content::before {
     position: absolute;
     z-index: -1;
-    inset: -5rem -1rem -1rem;
-    background: linear-gradient(180deg, transparent 0%, rgb(11 45 80 / 82%) 38%, #0b2d50 100%);
+    inset: -2rem -1rem;
+    border-radius: 1.5rem;
+    background: linear-gradient(180deg, rgb(11 45 80 / 78%) 0%, rgb(11 45 80 / 84%) 100%);
     content: "";
     pointer-events: none;
   }
@@ -59,9 +62,25 @@ const webpSrcSet = hero.widths.map((width) => `${hero.base}-${width}.webp ${widt
   }
 
   .hero-photo {
-    height: 230px;
-    -webkit-mask-image: linear-gradient(to bottom, #000 0, #000 55%, rgba(0, 0, 0, 0.3) 70%, transparent 100%);
-    mask-image: linear-gradient(to bottom, #000 0, #000 55%, rgba(0, 0, 0, 0.3) 70%, transparent 100%);
+    position: absolute;
+    z-index: 0;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-photo picture {
+    position: absolute;
+    inset: 0;
+    display: block;
+  }
+
+  .hero-photo::after {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgb(11 45 80 / 12%) 0%, rgb(11 45 80 / 28%) 48%, #0b2d50 100%);
+    content: "";
+    pointer-events: none;
   }
 
   .hero-trust-grid {
@@ -70,27 +89,23 @@ const webpSrcSet = hero.widths.map((width) => `${hero.base}-${width}.webp ${widt
     gap: 0.5rem;
   }
 
-  @media (min-width: 400px) {
-    .hero-photo { height: 260px; }
-  }
-
-  @media (min-width: 640px) {
-    .hero-content { margin-top: -96px; }
-    .hero-photo { height: 340px; }
-  }
-
   @media (min-width: 768px) {
-    .hero-photo { height: 400px; }
     .hero-trust-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; }
   }
 
   @media (min-width: 1024px) {
-    .hero-content { margin-top: 0; }
-    .hero-content::before { content: none; }
-    .hero-photo {
-      height: 480px;
-      -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 38%, #000 100%);
-      mask-image: linear-gradient(to bottom, transparent 0, #000 38%, #000 100%);
+    .home-hero { min-height: clamp(560px, 80vh, 820px); }
+    .hero-content { padding-block: 4rem; }
+    .hero-content::before { inset: -2rem -3rem; }
+  }
+
+  @media (max-width: 639px) {
+    .hero-photo::after {
+      background: linear-gradient(180deg, rgb(11 45 80 / 30%) 0%, rgb(11 45 80 / 52%) 45%, #0b2d50 100%);
+    }
+    .hero-content::before {
+      inset: -1rem -0.5rem;
+      background: linear-gradient(180deg, rgb(11 45 80 / 74%) 0%, rgb(11 45 80 / 88%) 100%);
     }
   }
 
@@ -102,7 +117,7 @@ const webpSrcSet = hero.widths.map((width) => `${hero.base}-${width}.webp ${widt
 </style>
 
 <section aria-labelledby="hero-title" class="home-hero relative isolate overflow-hidden text-white">
-  <div class="hero-content container-page relative z-10 order-2 max-w-3xl pt-0 text-center lg:order-1 lg:pt-10">
+  <div class="hero-content container-page relative z-10 w-full max-w-3xl text-center">
     <h1 id="hero-title" class="hero-title font-display text-balance text-white hero-enter">
       <span class="sr-only">We sell, install and service AC and HVAC units.</span>
       <span aria-hidden="true" class="block">We <TextRotate texts={["sell", "install", "service"]} pillClass="bg-accent text-navy rounded-xl px-3 md:px-4 py-0.5 md:py-1" /></span>
@@ -120,7 +135,7 @@ const webpSrcSet = hero.widths.map((width) => `${hero.base}-${width}.webp ${widt
       </a>
     </div>
   </div>
-  <div class="hero-photo relative z-0 order-1 w-full lg:order-2 lg:mx-auto lg:-mt-16 lg:max-w-5xl">
+  <div class="hero-photo">
     <picture>
       <source type="image/avif" srcset={avifSrcSet} sizes={imageSizes} />
       <source type="image/webp" srcset={webpSrcSet} sizes={imageSizes} />
@@ -129,10 +144,11 @@ const webpSrcSet = hero.widths.map((width) => `${hero.base}-${width}.webp ${widt
         width={hero.width}
         height={hero.height}
         alt={hero.alt}
+        loading="eager"
         fetchpriority="high"
         decoding="async"
         sizes={imageSizes}
-        class="block h-full w-full object-cover object-[50%_30%] lg:object-top"
+        class="block h-full w-full object-cover object-[50%_35%]"
       />
     </picture>
   </div>

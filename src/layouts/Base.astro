@@ -36,6 +36,20 @@ const pagePath = Astro.props.path ?? Astro.url.pathname;
     <QuoteDialog client:idle whatsapp={SITE.whatsapp.replace(/\D/g, "")} />
     {!isAdminPage && <CookieNotice />}
     <script is:inline>
+      if (!/^\/admin(?:\/|$)/.test(window.location.pathname)) {
+        try {
+          window.sessionStorage.removeItem("thurstech-admin-session");
+          for (let index = window.localStorage.length - 1; index >= 0; index -= 1) {
+            const key = window.localStorage.key(index);
+            if (key?.startsWith("sb-") && key.endsWith("-auth-token")) {
+              window.localStorage.removeItem(key);
+            }
+          }
+        } catch {
+          // Storage may be disabled by the browser.
+        }
+      }
+
       const rotatorTimers = new Map();
       let revealObserver = null;
 

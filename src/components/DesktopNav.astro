@@ -470,6 +470,19 @@ const dropdownIsCurrent = (item: (typeof NAV)[number]) =>
     }
   }
 
+  @media (min-width: 1024px) and (max-width: 1180px) {
+    .nav-list {
+      gap: 0;
+      padding: 0.125rem;
+    }
+
+    .nav-trigger {
+      gap: 0.25rem;
+      padding-inline: 0.4rem;
+      font-size: 0.9375rem;
+    }
+  }
+
   @media (max-width: 899.98px) {
     .nav-panel-card {
       max-height: calc(100svh - 6rem);

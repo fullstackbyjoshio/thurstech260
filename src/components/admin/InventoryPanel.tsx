@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState, type FormEvent } from "react";
-import { adminClient, imageUrl } from "../../lib/supabase";
+import { adminClient, imageUrl, SUPABASE_URL } from "../../lib/supabase";
 import ProductForm from "./ProductForm";
 import type { AdminProduct, ProductBrand, ProductCategory } from "./types";
 
@@ -8,7 +8,15 @@ const PAGE_SIZE = 50;
 const MAX_PRODUCTS = 100;
 type Filter = "all" | "active" | "archived" | "low";
 
-export default function InventoryPanel({ isDark }: { isDark: boolean }) {
+function legacyImageUrl(path: string) {
+  if (/^https?:\/\//i.test(path)) return path;
+  if (/^[^/]+\/(?:detail|thumb)\.webp$/i.test(path)) {
+    return `${SUPABASE_URL}/storage/v1/object/public/product-images/${path.replace(/\/detail\.webp$/i, "/thumb.webp")}`;
+  }
+  return new URL(path, window.location.origin).href;
+}
+
+export default function InventoryPanel({ isDark, onSignOut }: { isDark: boolean; onSignOut: () => Promise<void> }) {
   const [products, setProducts] = useState<AdminProduct[]>([]);
   const [categories, setCategories] = useState<ProductCategory[]>([]);
   const [brands, setBrands] = useState<ProductBrand[]>([]);
@@ -34,7 +42,7 @@ export default function InventoryPanel({ isDark }: { isDark: boolean }) {
     try {
       const [{ data, error, count: total }, categoryResult, brandResult] = await Promise.all([
         sb.from("products")
-          .select("id,sku,slug,category_id,brand_id,name,description,model_number,short_description,warranty,display_size,sort_order,pricing_type,price,availability_mode,stock_qty,reorder_level,specs,is_featured,is_active,created_at,updated_at,brands(name,slug),categories(name,slug),product_images(id,storage_path,alt_text,width,height,sort_order)", { count: "exact" })
+          .select("id,sku,slug,category_id,brand_id,name,description,model_number,short_description,warranty,display_size,sort_order,pricing_type,price,availability_mode,stock_qty,reorder_level,specs,is_featured,is_active,images,created_at,updated_at,brands(name,slug),categories(name,slug),product_images(id,storage_path,alt_text,width,height,sort_order)", { count: "exact" })
           .order("created_at", { ascending: false })
           .range(start, end)
           .overrideTypes<AdminProduct[], { merge: false }>(),
@@ -156,13 +164,21 @@ export default function InventoryPanel({ isDark }: { isDark: boolean }) {
       <div className="grid gap-3 xl:grid-cols-2">
         {!loading && visibleProducts.map((product) => {
           const firstImage = [...product.product_images].sort((a, b) => a.sort_order - b.sort_order)[0];
+          const legacyImage = product.images?.find((image) => typeof image === "string" && image.trim());
+          const imageSrc = firstImage
+            ? imageUrl(firstImage.storage_path, "thumb")
+            : legacyImage
+              ? legacyImageUrl(legacyImage)
+              : null;
           return (
             <article key={product.id} className={`min-w-0 rounded-xl border p-4 shadow-sm ${isDark ? "border-[#1D4570] bg-[#0B2D50] text-[#B9CDE3]" : "border-slate-200 bg-white"}`}>
               <div className="flex min-w-0 gap-3">
-                {firstImage ? (
-                  <img src={imageUrl(firstImage.storage_path, "thumb")} alt={firstImage.alt_text ?? ""} width={96} height={80} loading="lazy" className="h-20 w-24 shrink-0 rounded-lg bg-slate-100 object-cover" />
+                {imageSrc ? (
+                  <div className="aspect-[6/5] h-20 w-24 shrink-0 overflow-hidden rounded-lg bg-slate-100">
+                    <img src={imageSrc} alt={firstImage?.alt_text ?? ""} width={96} height={80} loading="lazy" decoding="async" className="h-full w-full object-cover" />
+                  </div>
                 ) : (
-                  <div className="grid h-20 w-24 shrink-0 place-items-center rounded-lg bg-slate-100 text-xs text-slate-500">No image</div>
+                  <div className="grid aspect-[6/5] h-20 w-24 shrink-0 place-items-center rounded-lg bg-slate-100 text-xs text-slate-500">No image</div>
                 )}
                 <div className="min-w-0 flex-1">
                   <h3 className={`break-words font-bold ${isDark ? "text-white" : "text-navy"}`}>{product.name}</h3>
@@ -193,7 +209,21 @@ export default function InventoryPanel({ isDark }: { isDark: boolean }) {
                 <button type="button" className="btn btn-outline" onClick={() => { setFormProduct(product); setFormOpen(true); }}>Edit</button>
                 <button type="button" className="btn btn-outline" onClick={() => setAdjustingId((current) => current === product.id ? null : product.id)}>Adjust stock</button>
                 <button type="button" className="btn btn-outline" onClick={() => setConfirmProduct(product)}>{product.is_active ? "Archive" : "Restore"}</button>
-                <a className="btn btn-outline ml-auto" href={`/products/${product.slug}/`} target="_blank" rel="noopener noreferrer">View product</a>
+                <a
+                  className="btn btn-outline ml-auto"
+                  href={`/products/${product.slug}/`}
+                  onClick={async (event) => {
+                    event.preventDefault();
+                    try {
+                      await onSignOut();
+                      window.location.assign(`/products/${product.slug}/`);
+                    } catch {
+                      setMessage("Could not sign out. Please try again.");
+                    }
+                  }}
+                >
+                  View product
+                </a>
               </div>
             </article>
           );

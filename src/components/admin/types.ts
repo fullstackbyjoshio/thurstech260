@@ -31,6 +31,7 @@ export interface AdminProduct {
   specs: Record<string, string>;
   is_featured: boolean;
   is_active: boolean;
+  images: string[] | null;
   created_at: string;
   updated_at: string;
   brands: { name: string; slug: string } | null;
