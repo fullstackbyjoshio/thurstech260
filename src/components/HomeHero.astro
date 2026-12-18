@@ -89,6 +89,11 @@ const webpSrcSet = hero.widths.map((width) => `${hero.base}-${width}.webp ${widt
     gap: 0.5rem;
   }
 
+  .hero__badge,
+  .hero__chips {
+    display: none;
+  }
+
   @media (min-width: 768px) {
     .hero-trust-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0.75rem; }
   }
@@ -114,43 +119,248 @@ const webpSrcSet = hero.widths.map((width) => `${hero.base}-${width}.webp ${widt
     .hero-trust-item > span:last-child { flex: 0 0 100%; }
   }
 
+  /* mobile hero v2 */
+  @media (max-width: 767.98px) {
+    .home-hero {
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      min-height: 0;
+      padding: 0;
+      background: #0b2d50;
+    }
+
+    .hero__media {
+      position: relative;
+      order: 1;
+      height: 50vh;
+      height: clamp(280px, 50svh, 430px);
+      overflow: hidden;
+    }
+
+    .hero-photo {
+      position: relative;
+      inset: auto;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-photo picture {
+      position: static;
+      width: 100%;
+      height: 100%;
+    }
+
+    .hero-photo img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 50% 30%;
+    }
+
+    .hero-photo::after,
+    .hero-content::before {
+      display: none;
+    }
+
+    .hero__badge {
+      position: absolute;
+      z-index: 3;
+      bottom: 56px;
+      left: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: #fff;
+      box-shadow: 0 4px 14px rgb(11 45 80 / 18%);
+      color: #0b2d50;
+      font: 600 0.8125rem/1 Inter, system-ui, sans-serif;
+    }
+
+    .hero__sheet {
+      position: relative;
+      z-index: 2;
+      order: 2;
+      margin-top: -40px;
+      padding: 32px 20px 28px;
+      border-radius: 40px 40px 0 0;
+      background: #0b2d50;
+      box-shadow: 0 -10px 28px rgba(11, 45, 80, 0.28);
+      text-align: left;
+    }
+
+    .hero__sheet .hero-content {
+      width: 100%;
+      max-width: none;
+      margin: 0;
+      padding: 0;
+      text-align: left;
+    }
+
+    .hero__sheet .hero-title {
+      font-size: clamp(2rem, 9vw, 2.5rem);
+      letter-spacing: -0.005em;
+      line-height: 1.08;
+    }
+
+    .hero__sheet .hero-subtext {
+      max-width: 34rem;
+      margin: 12px 0 20px;
+      color: rgb(255 255 255 / 90%);
+      font-size: 0.9375rem;
+      font-weight: 500;
+      line-height: 1.5;
+      text-align: left;
+    }
+
+    .hero__sheet .hero-buttons {
+      display: flex;
+      gap: 10px;
+      width: 100%;
+      margin: 0;
+    }
+
+    .hero__sheet .hero-buttons > * {
+      flex: 1;
+      min-height: 48px;
+      justify-content: center;
+      border-radius: 999px;
+      font-family: Inter, system-ui, sans-serif;
+      font-size: 0.9375rem;
+      font-weight: 600;
+    }
+
+    .hero__sheet .hero-buttons a:focus-visible {
+      outline: 3px solid #fff;
+      outline-offset: 2px;
+    }
+
+    .hero__chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 20px;
+    }
+
+    .hero__chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border: 1px solid rgb(255 255 255 / 28%);
+      border-radius: 999px;
+      background: rgb(255 255 255 / 6%);
+      color: #fff;
+      font-family: Inter, system-ui, sans-serif;
+      font-size: 0.8125rem;
+      line-height: 1.25;
+    }
+
+    .hero__chip svg {
+      width: 16px;
+      height: 16px;
+      flex: 0 0 16px;
+    }
+
+    .hero-trust {
+      display: none;
+    }
+
+    .home-hero .hero-content .hero-enter {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @media (max-width: 340px) {
+    .hero__sheet .hero-buttons {
+      flex-direction: column;
+    }
+  }
+
+  @media (max-width: 767.98px) and (prefers-reduced-motion: no-preference) {
+    .hero__sheet {
+      animation: hero-sheet-in 550ms cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .hero__badge {
+      animation: hero-badge-in 500ms 250ms ease-out both;
+    }
+  }
+
+  @keyframes hero-sheet-in {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  @keyframes hero-badge-in {
+    from { opacity: 0; transform: translateY(8px); }
+    to { opacity: 1; transform: none; }
+  }
+
 </style>
 
 <section aria-labelledby="hero-title" class="home-hero relative isolate overflow-hidden text-white">
-  <div class="hero-content container-page relative z-10 w-full max-w-3xl text-center">
-    <h1 id="hero-title" class="hero-title font-display text-balance text-white hero-enter">
-      <span class="sr-only">We sell, install and service AC and HVAC units.</span>
-      <span aria-hidden="true" class="block">We <TextRotate texts={["sell", "install", "service"]} pillClass="bg-accent text-navy rounded-xl px-3 md:px-4 py-0.5 md:py-1" /></span>
-      <span aria-hidden="true" class="block">AC &amp; HVAC units.</span>
-    </h1>
-    <p class="hero-subtext hero-enter mx-auto mt-3 max-w-[34rem] text-white/95 sm:mt-4">
-      Pick your unit. Send an enquiry. Get a quote on WhatsApp.
-    </p>
-    <div class="hero-buttons hero-enter mt-5 grid w-full grid-cols-2 gap-3 lg:mx-auto lg:mt-8 lg:w-fit">
-      <a href="/products/" class="flow flow-on-navy inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-accent px-3 text-base font-bold text-navy transition-colors duration-[120ms] hover:bg-[#FF8A3D] lg:px-7">
-        <Flow>Browse units</Flow>
-      </a>
-      <a href="/contact/" data-quote="" class="flow flow-on-navy inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-white px-3 text-base font-bold text-navy transition-colors duration-[120ms] hover:bg-sky lg:px-7">
-        <Flow>Get a quote</Flow>
-      </a>
+  <div class="hero__sheet md:contents">
+    <div class="hero-content container-page relative z-10 w-full max-w-3xl text-center">
+      <h1 id="hero-title" class="hero-title font-display text-balance text-white hero-enter">
+        <span class="sr-only">We sell, install and service AC and HVAC units.</span>
+        <span aria-hidden="true" class="block">We <TextRotate texts={["sell", "install", "service"]} pillClass="bg-accent text-navy rounded-xl px-3 md:px-4 py-0.5 md:py-1" /></span>
+        <span aria-hidden="true" class="block">AC &amp; HVAC units.</span>
+      </h1>
+      <p class="hero-subtext hero-enter mx-auto mt-3 max-w-[34rem] text-white/95 sm:mt-4">
+        Pick your unit. Send an enquiry. Get a quote on WhatsApp.
+      </p>
+      <div class="hero-buttons hero-enter mt-5 grid w-full grid-cols-2 gap-3 lg:mx-auto lg:mt-8 lg:w-fit">
+        <a href="/products/" class="flow flow-on-navy inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-accent px-3 text-base font-bold text-navy transition-colors duration-[120ms] hover:bg-[#FF8A3D] lg:px-7">
+          <Flow>Browse units</Flow>
+        </a>
+        <a href="/contact/" data-quote="" class="flow flow-on-navy inline-flex min-h-[48px] w-full items-center justify-center rounded-full bg-white px-3 text-base font-bold text-navy transition-colors duration-[120ms] hover:bg-sky lg:px-7">
+          <Flow>Get a quote</Flow>
+        </a>
+      </div>
+    </div>
+    <div class="hero__chips" aria-label="Trust information">
+      <span class="hero__chip">
+        <Tag size={16} strokeWidth={2} aria-hidden="true" />
+        <span>Panasonic · LG · Hisense</span>
+      </span>
+      <span class="hero__chip">
+        <MapPin size={16} strokeWidth={2} aria-hidden="true" />
+        <span>Sagamu, Ogun State</span>
+      </span>
+      <span class="hero__chip">
+        <MessageCircle size={16} strokeWidth={2} aria-hidden="true" />
+        <span>Quotes on WhatsApp</span>
+      </span>
     </div>
   </div>
-  <div class="hero-photo">
-    <picture>
-      <source type="image/avif" srcset={avifSrcSet} sizes={imageSizes} />
-      <source type="image/webp" srcset={webpSrcSet} sizes={imageSizes} />
-      <img
-        src={`${hero.base}-${hero.width}.webp`}
-        width={hero.width}
-        height={hero.height}
-        alt={hero.alt}
-        loading="eager"
-        fetchpriority="high"
-        decoding="async"
-        sizes={imageSizes}
-        class="block h-full w-full object-cover object-[50%_35%]"
-      />
-    </picture>
+  <div class="hero__media md:contents">
+    <div class="hero-photo">
+      <picture>
+        <source type="image/avif" srcset={avifSrcSet} sizes={imageSizes} />
+        <source type="image/webp" srcset={webpSrcSet} sizes={imageSizes} />
+        <img
+          src={`${hero.base}-${hero.width}.webp`}
+          width={hero.width}
+          height={hero.height}
+          alt={hero.alt}
+          loading="eager"
+          fetchpriority="high"
+          decoding="async"
+          sizes={imageSizes}
+          class="block h-full w-full object-cover object-[50%_35%]"
+        />
+      </picture>
+    </div>
+    <span class="hero__badge">
+      <BadgeCheck size={16} strokeWidth={2} aria-hidden="true" />
+      <span>CAC RC 1577031</span>
+    </span>
   </div>
 </section>
 <style is:inline>
